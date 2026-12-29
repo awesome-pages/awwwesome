@@ -43,10 +43,10 @@ export const EXAMPLES: Example[] = [
 		description: 'Talks about how games are made',
 	},
 	{
-		repository: 'jaywcjlove/awesome-mac',
+		repository: '0PandaDEV/awesome-windows',
 		theme: 'desktop',
-		title: 'Awesome Mac',
-		description: 'High-quality software for macOS',
+		title: 'Awesome Windows',
+		description: 'The best applications and tools for Windows',
 	},
 	{
 		repository: 'sbilly/awesome-security',
