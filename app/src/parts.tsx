@@ -158,3 +158,38 @@ export function Footer() {
 		</footer>
 	);
 }
+
+/** A window over the page, that does not stop the use of the rest. */
+export function Panel({
+	title,
+	onClose,
+	children,
+}: {
+	title: string;
+	onClose(): void;
+	children: ReactNode;
+}) {
+	useEffect(() => {
+		const close = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') onClose();
+		};
+		document.addEventListener('keydown', close);
+		return () => document.removeEventListener('keydown', close);
+	}, [onClose]);
+	return (
+		<section className="panel file" aria-label={title}>
+			<div className="bar">
+				<h2>{title}</h2>
+				<button
+					type="button"
+					className="icon-button"
+					aria-label="Close"
+					onClick={onClose}
+				>
+					×
+				</button>
+			</div>
+			{children}
+		</section>
+	);
+}

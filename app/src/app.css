@@ -695,7 +695,43 @@ input[type="color"] {
 	bottom: 1rem;
 	left: 1rem;
 	z-index: 1;
+	max-height: calc(100dvh - 2rem);
+	overflow-y: auto;
 	box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.45);
+}
+.steps {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+.steps li {
+	display: grid;
+	grid-template-columns: 1.75rem minmax(0, 1fr);
+	gap: 0.5rem 0.75rem;
+	counter-increment: step;
+}
+.steps li::before {
+	content: counter(step);
+	display: grid;
+	place-items: center;
+	height: 1.75rem;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	font-size: 0.875rem;
+}
+.steps h3 {
+	font-size: 1rem;
+	line-height: 1.75rem;
+}
+.steps .actions {
+	grid-column: 2;
+}
+.steps a.button {
+	gap: 0.375em;
+	color: inherit;
 }
 .file pre {
 	max-height: 40dvh;

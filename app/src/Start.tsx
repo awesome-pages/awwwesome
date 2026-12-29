@@ -66,7 +66,7 @@ export function Start({
 						<ModeToggle />
 					</div>
 					<h1>Turn an awesome list into a website</h1>
-					<p>Pick a theme, adjust it and add one file to your repository.</p>
+					<p>Pick a theme, adjust it and publish it with GitHub Pages.</p>
 				</div>
 			</header>
 			<main className="wide start">

@@ -6,8 +6,11 @@ Try it with your list at [awwwesome.pages.dev](https://awwwesome.pages.dev).
 
 ## Publish your list
 
-1. Add `awwwesome.yml` beside the README. The [configurator](https://awwwesome.pages.dev) writes it for you, and without it the site uses the `classic` theme.
-2. Add `.github/workflows/site.yml`:
+The [configurator](https://awwwesome.pages.dev) leads you through these steps, with the files already filled in:
+
+1. In the settings of the repository, open **Pages** and choose **GitHub Actions** as the source.
+2. Add `awwwesome.yml` beside the README. Without it, the site uses the `classic` theme.
+3. Add `.github/workflows/site.yml`, which publishes the site as soon as it is there:
 
    ```yaml
    name: Site
@@ -35,8 +38,6 @@ Try it with your list at [awwwesome.pages.dev](https://awwwesome.pages.dev).
          - uses: actions/checkout@v7
          - uses: awesome-pages/awwwesome@v0
    ```
-
-3. In the settings of the repository, open **Pages** and choose **GitHub Actions** as the source.
 
 From then on, every change to the list updates the site. In pull requests the site is only built, which shows problems before they are merged.
 

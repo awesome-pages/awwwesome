@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { parseMarkdown } from '@awesome-pages/parser/core';
 import { JSDOM } from 'jsdom';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
 import { readAddress } from '../app/src/address';
 import {
 	findDuplicates,
@@ -10,13 +12,30 @@ import {
 	within,
 } from '../app/src/bookmarks';
 import { draftToYaml, startDraft } from '../app/src/draft';
-import { addressToAdd } from '../app/src/github';
+import { addressToAdd, siteAddress } from '../app/src/github';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
+import {
+	OTHER_WORKFLOW_FILE,
+	WORKFLOW_FILE,
+	writeWorkflow,
+} from '../app/src/workflow';
 import { readConfig, renderSite } from '../src';
 
 beforeAll(() => {
 	globalThis.DOMParser = new JSDOM('').window.DOMParser;
 });
+
+afterEach(() => vi.unstubAllGlobals());
+
+/** Answers with the given files, and with 404 for all the others */
+const serve = (files: Record<string, string | number | object>) =>
+	vi.stubGlobal('fetch', async (url: string) => {
+		const file = files[url];
+		if (file === 0) throw new TypeError('Failed to fetch');
+		if (typeof file === 'number') return new Response('', { status: file });
+		if (file === undefined) return new Response('', { status: 404 });
+		return new Response(typeof file === 'string' ? file : JSON.stringify(file));
+	});
 
 const FILE = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
@@ -204,20 +223,7 @@ describe('loading', () => {
 	const API = 'https://api.github.com/repos/o/r';
 	const TEXT = '# L\n## S\n- [A](https://a.dev) - One\n- [B](b.md) - Two\n';
 
-	/** Answers with the given files, and with 404 for all the others */
-	const serve = (files: Record<string, string | number | object>) =>
-		vi.stubGlobal('fetch', async (url: string) => {
-			const file = files[url];
-			if (file === 0) throw new TypeError('Failed to fetch');
-			if (typeof file === 'number') return new Response('', { status: file });
-			if (file === undefined) return new Response('', { status: 404 });
-			return new Response(
-				typeof file === 'string' ? file : JSON.stringify(file),
-			);
-		});
 	const load = async (input: string) => loadList(readAddress(input));
-
-	afterEach(() => vi.unstubAllGlobals());
 
 	it('should read the README of a folder and point the file to it', async () => {
 		serve({
@@ -345,6 +351,64 @@ describe('add to the repository', () => {
 		expect(addressToAdd('o/r', 'feat/a#1', yaml, true)).toBe(
 			'https://github.com/o/r/edit/feat/a%231/awwwesome.yml',
 		);
+	});
+});
+
+describe('workflow', () => {
+	it('should be the one of the README', () => {
+		const readme = readFileSync('README.md', 'utf8').replace(/^ {3}/gm, '');
+
+		expect(readme).toContain(`\`\`\`yaml\n${writeWorkflow()}\`\`\``);
+	});
+
+	it('should follow the branch and the file of the list', () => {
+		const { on } = parse(
+			writeWorkflow({ branch: 'feat/a#1', list: 'my docs/[a].md' }),
+		);
+
+		expect(on.push).toEqual({
+			branches: ['feat/a#1'],
+			paths: ['my docs/\\[a\\].md', 'awwwesome.yml', WORKFLOW_FILE],
+		});
+		expect(on).not.toHaveProperty('schedule');
+	});
+
+	it('should run every day for a list in another place', () => {
+		const { on } = parse(writeWorkflow({ list: 'https://a.dev/list.md' }));
+
+		expect(on.schedule).toHaveLength(1);
+		expect(on.push.paths).toEqual(['awwwesome.yml', WORKFLOW_FILE]);
+	});
+
+	const RAW = 'https://raw.githubusercontent.com/o/r/HEAD';
+	it.each([
+		['nothing', {}, WORKFLOW_FILE, false],
+		['the Action', { [WORKFLOW_FILE]: writeWorkflow() }, WORKFLOW_FILE, true],
+		[
+			'another workflow',
+			{ [WORKFLOW_FILE]: 'name: Other' },
+			OTHER_WORKFLOW_FILE,
+			false,
+		],
+	])('should look for it and find %s', async (_, files, file, exists) => {
+		serve({
+			[`${RAW}/README.md`]: '# A\n- [A](https://a.dev)',
+			...Object.fromEntries(
+				Object.entries(files).map(([path, text]) => [`${RAW}/${path}`, text]),
+			),
+		});
+
+		expect((await loadList(readAddress('o/r'))).workflow).toEqual({
+			file,
+			exists,
+		});
+	});
+
+	it.each([
+		['Owner/List', 'https://owner.github.io/List/'],
+		['owner/owner.github.io', 'https://owner.github.io/'],
+	])('should know where %s is published', (repository, address) => {
+		expect(siteAddress(repository)).toBe(address);
 	});
 });
 

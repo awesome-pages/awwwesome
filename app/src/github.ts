@@ -28,9 +28,30 @@ export function addressToAdd(
 	yaml: string,
 	exists: boolean,
 ): string {
-	const path = branch.split('/').map(encodeURIComponent).join('/');
-	const base = `https://github.com/${repository}`;
-	if (exists) return `${base}/edit/${path}/${CONFIG_FILE}`;
-	const query = new URLSearchParams({ filename: CONFIG_FILE, value: yaml });
-	return `${base}/new/${path}?${query}`;
+	return exists
+		? `https://github.com/${repository}/edit/${encodePath(branch)}/${CONFIG_FILE}`
+		: addressToCreate(repository, branch, CONFIG_FILE, yaml);
+}
+
+const encodePath = (path: string) =>
+	path.split('/').map(encodeURIComponent).join('/');
+
+export function addressToCreate(
+	repository: string,
+	branch: string,
+	file: string,
+	content: string,
+): string {
+	const query = new URLSearchParams({ filename: file, value: content });
+	return `https://github.com/${repository}/new/${encodePath(branch)}?${query}`;
+}
+
+export const pagesSettings = (repository: string) =>
+	`https://github.com/${repository}/settings/pages`;
+
+/** Where GitHub Pages publishes, unless the owner has a domain. */
+export function siteAddress(repository: string): string {
+	const [owner = '', name = ''] = repository.toLowerCase().split('/');
+	const host = `${owner}.github.io`;
+	return `https://${host}/${name === host ? '' : `${repository.split('/')[1]}/`}`;
 }

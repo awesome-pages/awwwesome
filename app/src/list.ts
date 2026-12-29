@@ -9,6 +9,12 @@ import { isRemote, isWebPage, toRaw } from '../../src/remote';
 import type { Address, Place } from './address';
 import { CONFIG_FILE, findBranch } from './github';
 import { ListProblem } from './problem';
+import { OTHER_WORKFLOW_FILE, usesAction, WORKFLOW_FILE } from './workflow';
+
+interface Workflow {
+	file: string;
+	exists: boolean;
+}
 
 /** A list ready to be configured, wherever it came from. */
 export interface List {
@@ -25,6 +31,8 @@ export interface List {
 	branch?: string;
 	/** The repository already has the file, even if it is not valid */
 	hasFile?: boolean;
+	/** The workflow that publishes the site, or where to create it */
+	workflow?: Workflow;
 	links: number;
 	sections: { title: string; links: number }[];
 	/** What the site shows when nothing is configured */
@@ -166,10 +174,14 @@ async function loadFromGitHub({
 	const chosen = rootFile?.draft?.source;
 	if (chosen && isRemote(chosen)) {
 		const url = toRaw(chosen);
-		const list = await loadUrl(url);
+		const [list, branch, workflow] = await Promise.all([
+			loadUrl(url),
+			branchOf(repository, first.ref),
+			findWorkflow(repository, first.ref),
+		]);
 		return withFile(
-			{ ...list, path: chosen, address: id, repository },
-			await branchOf(repository, first.ref),
+			{ ...list, path: chosen, address: id, repository, workflow },
+			branch,
 			rootFile,
 		);
 	}
@@ -183,7 +195,7 @@ async function loadFromGitHub({
 		throw await explainMissing(repository, wanted[0] ?? first, isExact);
 	}
 
-	const [described, file, branch] = await Promise.all([
+	const [described, file, branch, workflow] = await Promise.all([
 		describeList(
 			found.markdown,
 			`github:${repository}@${found.ref}:${found.path}`,
@@ -191,8 +203,13 @@ async function loadFromGitHub({
 		),
 		rootFile ?? readExisting(repository, found.ref),
 		branchOf(repository, found.ref),
+		findWorkflow(repository, found.ref),
 	]);
-	return withFile({ ...described, address: id, repository }, branch, file);
+	return withFile(
+		{ ...described, address: id, repository, workflow },
+		branch,
+		file,
+	);
 }
 
 const COMMIT = /^[0-9a-f]{40}$/;
@@ -217,6 +234,20 @@ async function settle(repository: string, places: Place[]): Promise<Place[]> {
 /** A commit cannot receive files, so they go to the main branch. */
 const branchOf = (repository: string, ref: string) =>
 	ref === 'HEAD' || COMMIT.test(ref) ? findBranch(repository) : ref;
+
+/** Never takes the place of a workflow that does something else. */
+async function findWorkflow(
+	repository: string,
+	ref: string,
+): Promise<Workflow> {
+	const read = (path: string) =>
+		fetchText(raw(repository, { ref, path })).catch(() => null);
+	const usual = await read(WORKFLOW_FILE);
+	if (usual === null) return { file: WORKFLOW_FILE, exists: false };
+	if (usesAction(usual)) return { file: WORKFLOW_FILE, exists: true };
+	const other = await read(OTHER_WORKFLOW_FILE);
+	return { file: OTHER_WORKFLOW_FILE, exists: other !== null };
+}
 
 interface Existing {
 	draft?: ConfigDraft;

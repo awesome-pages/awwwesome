@@ -1,11 +1,12 @@
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useCallback, useRef, useState } from 'react';
 import { BANDS, FONT_NAMES, type Settings, themes } from '../../src';
 import { type Draft, draftToYaml } from './draft';
 import { download } from './files';
 import { addressToAdd, CONFIG_FILE } from './github';
 import type { List } from './list';
 import { Preview } from './Preview';
-import { Brand, CopyButton, Field, Segmented } from './parts';
+import { PublishPanel } from './Publish';
+import { Brand, CopyButton, Field, Panel, Segmented } from './parts';
 import { titleOf } from './Start';
 
 const SWATCHES = ['#2563eb', '#0f766e', '#d97706', '#e11d48', '#7c3aed'];
@@ -29,7 +30,11 @@ export function Configurator({
 	draft: Draft;
 	onChange(draft: Draft): void;
 }) {
-	const [isFileOpen, setIsFileOpen] = useState(false);
+	const [panel, setPanel] = useState<'file' | 'publish' | null>(null);
+	const close = useCallback(() => setPanel(null), []);
+	const toggle = (name: 'file' | 'publish') =>
+		setPanel(panel === name ? null : name);
+	const isPublished = Boolean(list.hasFile && list.workflow?.exists);
 	const [tab, setTab] = useState<'settings' | 'preview'>('settings');
 	const appearance = useRef<HTMLElement>(null);
 	const yaml = draftToYaml(draft, list);
@@ -72,17 +77,29 @@ export function Configurator({
 				<div className="actions">
 					<button
 						type="button"
-						className={list.repository ? 'button' : 'button primary'}
-						aria-expanded={isFileOpen}
-						onClick={() => setIsFileOpen(!isFileOpen)}
+						className="button"
+						aria-expanded={panel === 'file'}
+						onClick={() => toggle('file')}
 					>
-						{list.address ? 'See the file' : 'Get the files'}
+						See the file
 					</button>
-					<AddButton
-						list={list}
-						yaml={yaml}
-						onClick={() => setIsFileOpen(true)}
-					/>
+					{list.repository && list.branch && isPublished ? (
+						<UpdateButton
+							repository={list.repository}
+							branch={list.branch}
+							yaml={yaml}
+							onClick={() => setPanel('file')}
+						/>
+					) : (
+						<button
+							type="button"
+							className="button primary"
+							aria-expanded={panel === 'publish'}
+							onClick={() => toggle('publish')}
+						>
+							{list.repository ? 'Add to my repository' : 'Publish'}
+						</button>
+					)}
 				</div>
 			</header>
 
@@ -315,118 +332,75 @@ export function Configurator({
 
 			<Preview list={list} yaml={yaml} />
 
-			{isFileOpen && (
-				<FilePanel
-					yaml={yaml}
-					list={list}
-					onClose={() => setIsFileOpen(false)}
-				/>
+			{panel === 'file' && (
+				<FilePanel yaml={yaml} isPublished={isPublished} onClose={close} />
+			)}
+			{panel === 'publish' && (
+				<PublishPanel list={list} yaml={yaml} onClose={close} />
 			)}
 		</div>
 	);
 }
 
-/** Leaves the change ready in GitHub, where the person reviews and confirms. */
-function AddButton({
-	list: { repository, branch, hasFile },
+/** With everything in place, a new version of the file is all it takes. */
+function UpdateButton({
+	repository,
+	branch,
 	yaml,
 	onClick,
 }: {
-	list: List;
+	repository: string;
+	branch: string;
 	yaml: string;
 	onClick(): void;
 }) {
-	if (!repository || !branch) return null;
 	return (
 		<a
 			className="button primary"
-			href={addressToAdd(repository, branch, yaml, Boolean(hasFile))}
+			href={addressToAdd(repository, branch, yaml, true)}
 			target="_blank"
 			rel="noopener"
 			onClick={() => {
 				// To paste there, as GitHub does not fill in a file that exists
-				if (hasFile) navigator.clipboard?.writeText(yaml).catch(() => {});
+				navigator.clipboard?.writeText(yaml).catch(() => {});
 				onClick();
 			}}
 		>
-			{hasFile ? 'Update my repository' : 'Add to my repository'}
+			Update my repository
 		</a>
 	);
 }
 
-const instructions = ({ address, repository, hasFile }: List) => {
-	if (!repository && address)
-		return 'Save this file in a repository of yours. The site reads the list from its address, so it can stay where it is.';
-	if (!repository)
-		return 'Save both files in the same folder of your repository.';
-	return hasFile
-		? 'Your repository already has this file. “Update my repository” copies the new one and opens the editor of GitHub: replace everything there with it.'
-		: '“Add to my repository” opens GitHub with this file filled in, and you confirm it there. If the list is not yours, GitHub offers to suggest it to the owner.';
-};
-
 function FilePanel({
 	yaml,
-	list,
+	isPublished,
 	onClose,
 }: {
 	yaml: string;
-	list: List;
+	isPublished: boolean;
 	onClose(): void;
 }) {
-	useEffect(() => {
-		const close = (event: KeyboardEvent) => {
-			if (event.key === 'Escape') onClose();
-		};
-		document.addEventListener('keydown', close);
-		return () => document.removeEventListener('keydown', close);
-	}, [onClose]);
 	return (
-		<section className="panel file" aria-label={CONFIG_FILE}>
-			<div className="bar">
-				<h2 className="mono">{CONFIG_FILE}</h2>
-				<button
-					type="button"
-					className="icon-button"
-					aria-label="Close"
-					onClick={onClose}
-				>
-					×
-				</button>
-			</div>
+		<Panel title={CONFIG_FILE} onClose={onClose}>
 			<pre>{yaml}</pre>
-			<p className="soft">
-				{instructions(list)} Then{' '}
-				<a
-					href="https://github.com/awesome-pages/awwwesome#publish-your-list"
-					target="_blank"
-					rel="noopener"
-				>
-					add the GitHub Action
-				</a>{' '}
-				that publishes the site.
-			</p>
+			{isPublished && (
+				<p className="soft">
+					“Update my repository” copies this file and opens the editor of
+					GitHub: replace everything there with it and commit. The site updates
+					by itself.
+				</p>
+			)}
 			<div className="actions">
 				<button
 					type="button"
-					className={list.repository ? 'button' : 'button primary'}
+					className="button"
 					onClick={() => download(CONFIG_FILE, yaml, 'application/yaml')}
 				>
 					Download
 				</button>
-				{!list.address && (
-					<button
-						type="button"
-						className="button"
-						onClick={() =>
-							download('README.md', list.markdown, 'text/markdown')
-						}
-					>
-						README.md
-					</button>
-				)}
 				<CopyButton text={yaml} />
 			</div>
-		</section>
+		</Panel>
 	);
 }
 
