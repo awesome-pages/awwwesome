@@ -18,6 +18,8 @@ const FONTS: Record<string, string> = {
 	'jetbrains-mono': 'JetBrains Mono',
 	archivo: 'Archivo',
 	'press-start-2p': 'Press Start 2P',
+	'playfair-display': 'Playfair Display',
+	bangers: 'Bangers',
 };
 
 export function Configurator({

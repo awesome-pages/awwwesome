@@ -5,9 +5,12 @@ import { bento } from './bento';
 import { board } from './board';
 import { classic } from './classic';
 import { columns } from './columns';
+import { comic } from './comic';
 import { desktop } from './desktop';
+import { elements } from './elements';
 import { guide } from './guide';
 import { minimal } from './minimal';
+import { newspaper } from './newspaper';
 import { poster } from './poster';
 import { swiss } from './swiss';
 import { table } from './table';
@@ -30,6 +33,9 @@ export const themes = [
 	swiss,
 	desktop,
 	arcade,
+	newspaper,
+	elements,
+	comic,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

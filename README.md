@@ -103,13 +103,16 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `swiss` | A strict grid with heavy type and numbered sections |
 | `desktop` | A computer of the nineties: folders, windows and a taskbar |
 | `arcade` | An 8-bit game where each section is a level |
+| `newspaper` | A front page with headlines, columns and short news |
+| `elements` | A periodic table where each link is an element |
+| `comic` | A comic book page with panels and speech bubbles |
 
 These settings mean the same in every theme, and each theme has its own defaults:
 
 | Setting | Values |
 | --- | --- |
 | `color` | A hexadecimal color, between quotes |
-| `font` | `system`, `serif`, `tahoma`, `inter`, `plus-jakarta-sans`, `jetbrains-mono`, `archivo`, `press-start-2p` |
+| `font` | `system`, `serif`, `tahoma`, `inter`, `plus-jakarta-sans`, `jetbrains-mono`, `archivo`, `press-start-2p`, `playfair-display`, `bangers` |
 | `mode` | `light`, `dark`, `auto` |
 | `groupBy` | `section`, `marker`, `none` |
 | `sortBy` | `original`, `name` |

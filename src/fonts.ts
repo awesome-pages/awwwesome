@@ -56,6 +56,24 @@ export const FONTS = {
 		},
 		descriptors: 'font-weight:400',
 	},
+	'playfair-display': {
+		stack: "'Playfair Display', Georgia, serif",
+		files: {
+			package: '@fontsource-variable/playfair-display',
+			prefix: 'playfair-display',
+			suffix: 'wght-normal',
+		},
+		descriptors: 'font-weight:400 900',
+	},
+	bangers: {
+		stack: `'Bangers', Impact, ${SANS}`,
+		files: {
+			package: '@fontsource/bangers',
+			prefix: 'bangers',
+			suffix: '400-normal',
+		},
+		descriptors: 'font-weight:400',
+	},
 } satisfies Record<string, Font>;
 
 export type FontName = keyof typeof FONTS;

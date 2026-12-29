@@ -6544,15 +6544,15 @@ var require_parser = __commonJS({
     var node_process = __require("process");
     var cst = require_cst();
     var lexer = require_lexer();
-    function includesToken(list13, type) {
-      for (let i = 0; i < list13.length; ++i)
-        if (list13[i].type === type)
+    function includesToken(list15, type) {
+      for (let i = 0; i < list15.length; ++i)
+        if (list15[i].type === type)
           return true;
       return false;
     }
-    function findNonEmptyIndex(list13) {
-      for (let i = 0; i < list13.length; ++i) {
-        switch (list13[i].type) {
+    function findNonEmptyIndex(list15) {
+      for (let i = 0; i < list15.length; ++i) {
+        switch (list15[i].type) {
           case "space":
           case "comment":
           case "newline":
@@ -14306,9 +14306,9 @@ var ZodSet = class _ZodSet extends ZodType {
       }
     }
     const valueType = this._def.valueType;
-    function finalizeSet(elements2) {
+    function finalizeSet(elements3) {
       const parsedSet = /* @__PURE__ */ new Set();
-      for (const element2 of elements2) {
+      for (const element2 of elements3) {
         if (element2.status === "aborted")
           return INVALID;
         if (element2.status === "dirty")
@@ -14317,11 +14317,11 @@ var ZodSet = class _ZodSet extends ZodType {
       }
       return { status: status.value, value: parsedSet };
     }
-    const elements = [...ctx.data.values()].map((item, i) => valueType._parse(new ParseInputLazyPath(ctx, item, ctx.path, i)));
+    const elements2 = [...ctx.data.values()].map((item, i) => valueType._parse(new ParseInputLazyPath(ctx, item, ctx.path, i)));
     if (ctx.common.async) {
-      return Promise.all(elements).then((elements2) => finalizeSet(elements2));
+      return Promise.all(elements2).then((elements3) => finalizeSet(elements3));
     } else {
-      return finalizeSet(elements);
+      return finalizeSet(elements2);
     }
   }
   min(minSize, message) {
@@ -15462,10 +15462,10 @@ function remarkFrontmatter(options) {
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-find-and-replace@3.0.2/node_modules/mdast-util-find-and-replace/lib/index.js
-function findAndReplace(tree, list13, options) {
+function findAndReplace(tree, list15, options) {
   const settings = options || {};
   const ignored = convert(settings.ignore || []);
-  const pairs = toPairs(list13);
+  const pairs = toPairs(list15);
   let pairIndex = -1;
   while (++pairIndex < pairs.length) {
     visitParents(tree, "text", visitor);
@@ -15549,10 +15549,10 @@ function toPairs(tupleOrList) {
   if (!Array.isArray(tupleOrList)) {
     throw new TypeError("Expected find and replace tuple or list of tuples");
   }
-  const list13 = !tupleOrList[0] || Array.isArray(tupleOrList[0]) ? tupleOrList : [tupleOrList];
+  const list15 = !tupleOrList[0] || Array.isArray(tupleOrList[0]) ? tupleOrList : [tupleOrList];
   let index2 = -1;
-  while (++index2 < list13.length) {
-    const tuple = list13[index2];
+  while (++index2 < list15.length) {
+    const tuple = list15[index2];
     result.push([toExpression(tuple[0]), toFunction(tuple[1])]);
   }
   return result;
@@ -15901,7 +15901,7 @@ function markdownTable(table3, options) {
   let mostCellsPerRow = 0;
   let rowIndex = -1;
   while (++rowIndex < table3.length) {
-    const row12 = [];
+    const row15 = [];
     const sizes2 = [];
     let columnIndex2 = -1;
     if (table3[rowIndex].length > mostCellsPerRow) {
@@ -15916,9 +15916,9 @@ function markdownTable(table3, options) {
           longestCellByColumn[columnIndex2] = size;
         }
       }
-      row12.push(cell);
+      row15.push(cell);
     }
-    cellMatrix[rowIndex] = row12;
+    cellMatrix[rowIndex] = row15;
     sizeMatrix[rowIndex] = sizes2;
   }
   let columnIndex = -1;
@@ -15933,7 +15933,7 @@ function markdownTable(table3, options) {
     }
   }
   columnIndex = -1;
-  const row11 = [];
+  const row14 = [];
   const sizes = [];
   while (++columnIndex < mostCellsPerRow) {
     const code4 = alignments[columnIndex];
@@ -15959,19 +15959,19 @@ function markdownTable(table3, options) {
       }
       sizes[columnIndex] = size;
     }
-    row11[columnIndex] = cell;
+    row14[columnIndex] = cell;
   }
-  cellMatrix.splice(1, 0, row11);
+  cellMatrix.splice(1, 0, row14);
   sizeMatrix.splice(1, 0, sizes);
   rowIndex = -1;
   const lines = [];
   while (++rowIndex < cellMatrix.length) {
-    const row12 = cellMatrix[rowIndex];
+    const row15 = cellMatrix[rowIndex];
     const sizes2 = sizeMatrix[rowIndex];
     columnIndex = -1;
     const line = [];
     while (++columnIndex < mostCellsPerRow) {
-      const cell = row12[columnIndex] || "";
+      const cell = row15[columnIndex] || "";
       let before = "";
       let after = "";
       if (settings.alignDelimiters !== false) {
@@ -16048,16 +16048,16 @@ function map(line, _, blank) {
 function patternInScope(stack, pattern) {
   return listInScope(stack, pattern.inConstruct, true) && !listInScope(stack, pattern.notInConstruct, false);
 }
-function listInScope(stack, list13, none) {
-  if (typeof list13 === "string") {
-    list13 = [list13];
+function listInScope(stack, list15, none) {
+  if (typeof list15 === "string") {
+    list15 = [list15];
   }
-  if (!list13 || list13.length === 0) {
+  if (!list15 || list15.length === 0) {
     return none;
   }
   let index2 = -1;
-  while (++index2 < list13.length) {
-    if (stack.includes(list13[index2])) {
+  while (++index2 < list15.length) {
+    if (stack.includes(list15[index2])) {
       return true;
     }
   }
@@ -19253,8 +19253,8 @@ function gfmTableToMarkdown(options) {
     return serializeData(handleTableAsData(node2, state, info), node2.align);
   }
   function handleTableRow(node2, _, state, info) {
-    const row11 = handleTableRowAsData(node2, state, info);
-    const value2 = serializeData([row11]);
+    const row14 = handleTableRowAsData(node2, state, info);
+    const value2 = serializeData([row14]);
     return value2.slice(0, value2.indexOf("\n"));
   }
   function handleTableCell(node2, _, state, info) {
@@ -19407,8 +19407,8 @@ function gfmToMarkdown(options) {
 }
 
 // ../parser/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/index.js
-function splice(list13, start, remove, items) {
-  const end = list13.length;
+function splice(list15, start, remove, items) {
+  const end = list15.length;
   let chunkStart = 0;
   let parameters;
   if (start < 0) {
@@ -19420,22 +19420,22 @@ function splice(list13, start, remove, items) {
   if (items.length < 1e4) {
     parameters = Array.from(items);
     parameters.unshift(start, remove);
-    list13.splice(...parameters);
+    list15.splice(...parameters);
   } else {
-    if (remove) list13.splice(start, remove);
+    if (remove) list15.splice(start, remove);
     while (chunkStart < items.length) {
       parameters = items.slice(chunkStart, chunkStart + 1e4);
       parameters.unshift(start, 0);
-      list13.splice(...parameters);
+      list15.splice(...parameters);
       chunkStart += 1e4;
       start += 1e4;
     }
   }
 }
-function push(list13, items) {
-  if (list13.length > 0) {
-    splice(list13, list13.length, 0, items);
-    return list13;
+function push(list15, items) {
+  if (list15.length > 0) {
+    splice(list15, list15.length, 0, items);
+    return list15;
   }
   return items;
 }
@@ -19470,12 +19470,12 @@ function syntaxExtension(all3, extension2) {
     }
   }
 }
-function constructs(existing, list13) {
+function constructs(existing, list15) {
   let index2 = -1;
   const before = [];
-  while (++index2 < list13.length) {
+  while (++index2 < list15.length) {
     ;
-    (list13[index2].add === "after" ? existing : before).push(list13[index2]);
+    (list15[index2].add === "after" ? existing : before).push(list15[index2]);
   }
   splice(existing, 0, 0, before);
 }
@@ -20797,13 +20797,13 @@ var SpliceBuffer = class {
     }
   }
 };
-function chunkedPush(list13, right) {
+function chunkedPush(list15, right) {
   let chunkStart = 0;
   if (right.length < 1e4) {
-    list13.push(...right);
+    list15.push(...right);
   } else {
     while (chunkStart < right.length) {
-      list13.push(...right.slice(chunkStart, chunkStart + 1e4));
+      list15.push(...right.slice(chunkStart, chunkStart + 1e4));
       chunkStart += 1e4;
     }
   }
@@ -24045,11 +24045,11 @@ function initializeFactory(field) {
       if (code4 === null) {
         return true;
       }
-      const list13 = constructs2[code4];
+      const list15 = constructs2[code4];
       let index2 = -1;
-      if (list13) {
-        while (++index2 < list13.length) {
-          const item = list13[index2];
+      if (list15) {
+        while (++index2 < list15.length) {
+          const item = list15[index2];
           if (!item.previous || item.previous.call(self2, self2.previous)) {
             return true;
           }
@@ -24386,22 +24386,22 @@ function createTokenizer(parser, initialize, from) {
         function start(code4) {
           const left = code4 !== null && map3[code4];
           const all3 = code4 !== null && map3.null;
-          const list13 = [
+          const list15 = [
             // To do: add more extension tests.
             /* c8 ignore next 2 */
             ...Array.isArray(left) ? left : left ? [left] : [],
             ...Array.isArray(all3) ? all3 : all3 ? [all3] : []
           ];
-          return handleListOfConstructs(list13)(code4);
+          return handleListOfConstructs(list15)(code4);
         }
       }
-      function handleListOfConstructs(list13) {
-        listOfConstructs = list13;
+      function handleListOfConstructs(list15) {
+        listOfConstructs = list15;
         constructIndex = 0;
-        if (list13.length === 0) {
+        if (list15.length === 0) {
           return bogusState;
         }
-        return handleConstruct(list13[constructIndex]);
+        return handleConstruct(list15[constructIndex]);
       }
       function handleConstruct(construct) {
         return start;
@@ -24725,8 +24725,8 @@ function compiler(options) {
       link: opener2(link4),
       listItem: opener2(listItem3),
       listItemValue: onenterlistitemvalue,
-      listOrdered: opener2(list13, onenterlistordered),
-      listUnordered: opener2(list13),
+      listOrdered: opener2(list15, onenterlistordered),
+      listUnordered: opener2(list15),
       paragraph: opener2(paragraph3),
       reference: onenterreference,
       referenceString: buffer,
@@ -25282,7 +25282,7 @@ function compiler(options) {
       children: []
     };
   }
-  function list13(token) {
+  function list15(token) {
     return {
       type: "list",
       ordered: token.type === "listOrdered",
@@ -27542,13 +27542,13 @@ function createReader(context) {
     if (first && !hasWebLink(first)) {
       if (hasAnchor(first)) {
         section2.isContents = true;
-        for (const list13 of nested) readList2(list13, section2);
+        for (const list15 of nested) readList2(list15, section2);
         return;
       }
       if (nested.some(hasWebLink)) {
         const label = collapse(textOf(first)).replace(/\s*[:：]$/, "");
         const group = createDraft(label, section2.level + 1);
-        for (const list13 of nested) readList2(list13, group);
+        for (const list15 of nested) readList2(list15, group);
         section2.children.push(group);
         return;
       }
@@ -27566,13 +27566,13 @@ function createReader(context) {
         format: "list"
       });
     }
-    for (const list13 of nested) {
-      if (entry?.url && !hasWebLink(list13)) continue;
-      readList2(list13, section2);
+    for (const list15 of nested) {
+      if (entry?.url && !hasWebLink(list15)) continue;
+      readList2(list15, section2);
     }
   }
-  function detailsOf(list13) {
-    return list13.children.flatMap((item, index2) => {
+  function detailsOf(list15) {
+    return list15.children.flatMap((item, index2) => {
       const paragraph3 = item.children.find((node2) => node2.type === "paragraph");
       if (!paragraph3) return [];
       return index2 === 0 ? paragraph3.children : [{ type: "text", value: " \xB7 " }, ...paragraph3.children];
@@ -27597,8 +27597,8 @@ function createReader(context) {
       markers: [.../* @__PURE__ */ new Set([...entry.markers, ...read.markers])]
     };
   }
-  function readList2(list13, section2) {
-    for (const item of list13.children) readListItem(item, section2);
+  function readList2(list15, section2) {
+    for (const item of list15.children) readListItem(item, section2);
   }
   function readTable(table3, section2) {
     const [header, ...rows] = table3.children;
@@ -27606,15 +27606,15 @@ function createReader(context) {
     const descriptionColumn = titles.findIndex(
       (title) => /desc|about|summary|what|notes?$|说明|描述|简介|介绍/i.test(title)
     );
-    for (const row11 of rows) {
-      const column = row11.children.findIndex(hasWebLink);
+    for (const row14 of rows) {
+      const column = row14.children.findIndex(hasWebLink);
       if (column === -1) continue;
-      const cell = row11.children[column];
-      const name = row11.children[0];
+      const cell = row14.children[column];
+      const name = row14.children[0];
       const linkText = collapse(textOf(cell));
       const isNamedElsewhere = column > 0 && collapse(textOf(name)) !== "" && !hasAnchor(name);
       const own11 = [...cell.children];
-      const others = row11.children.filter(
+      const others = row14.children.filter(
         (_, index2) => index2 !== column && !(isNamedElsewhere && index2 === 0) && (descriptionColumn === -1 || descriptionColumn === column || index2 === descriptionColumn)
       );
       const rest = others.flatMap(
@@ -27693,14 +27693,14 @@ function mdastToDomain(tree, opts) {
   );
   const topLevel = Math.min(
     ...blocks.flatMap(
-      (block) => block.heading && block !== titleBlock ? [block.heading.depth] : []
+      (block2) => block2.heading && block2 !== titleBlock ? [block2.heading.depth] : []
     )
   );
   const root4 = createDraft("", -1);
   const ancestors = [root4];
-  for (const [index2, block] of blocks.entries()) {
-    const { heading: heading3, nodes } = block;
-    const isNamed = heading3 !== null && block !== titleBlock;
+  for (const [index2, block2] of blocks.entries()) {
+    const { heading: heading3, nodes } = block2;
+    const isNamed = heading3 !== null && block2 !== titleBlock;
     const level2 = isNamed ? heading3.depth - topLevel : -1;
     if (isNamed) {
       while (ancestors[ancestors.length - 1].level >= level2) ancestors.pop();
@@ -31249,9 +31249,9 @@ var ZodSet2 = class _ZodSet extends ZodType2 {
       }
     }
     const valueType = this._def.valueType;
-    function finalizeSet(elements2) {
+    function finalizeSet(elements3) {
       const parsedSet = /* @__PURE__ */ new Set();
-      for (const element2 of elements2) {
+      for (const element2 of elements3) {
         if (element2.status === "aborted")
           return INVALID2;
         if (element2.status === "dirty")
@@ -31260,11 +31260,11 @@ var ZodSet2 = class _ZodSet extends ZodType2 {
       }
       return { status: status.value, value: parsedSet };
     }
-    const elements = [...ctx.data.values()].map((item, i) => valueType._parse(new ParseInputLazyPath2(ctx, item, ctx.path, i)));
+    const elements2 = [...ctx.data.values()].map((item, i) => valueType._parse(new ParseInputLazyPath2(ctx, item, ctx.path, i)));
     if (ctx.common.async) {
-      return Promise.all(elements).then((elements2) => finalizeSet(elements2));
+      return Promise.all(elements2).then((elements3) => finalizeSet(elements3));
     } else {
-      return finalizeSet(elements);
+      return finalizeSet(elements2);
     }
   }
   min(minSize, message) {
@@ -32120,6 +32120,24 @@ var FONTS = {
       suffix: "400-normal"
     },
     descriptors: "font-weight:400"
+  },
+  "playfair-display": {
+    stack: "'Playfair Display', Georgia, serif",
+    files: {
+      package: "@fontsource-variable/playfair-display",
+      prefix: "playfair-display",
+      suffix: "wght-normal"
+    },
+    descriptors: "font-weight:400 900"
+  },
+  bangers: {
+    stack: `'Bangers', Impact, ${SANS}`,
+    files: {
+      package: "@fontsource/bangers",
+      prefix: "bangers",
+      suffix: "400-normal"
+    },
+    descriptors: "font-weight:400"
   }
 };
 var FONT_NAMES = Object.keys(FONTS);
@@ -32473,14 +32491,62 @@ ${empty3}
 </div>`
 };
 
+// raw:src/themes/comic.css?raw
+var comic_default = ':root{--radius: 0;--page: light-dark(#ffffff, #17171c);--line: light-dark(#111114, #f4f4f5);--ink: light-dark(#111114, #f4f4f5);--soft: light-dark(#46464f, #c3c3cc);--gap: .875rem}body{max-width:92rem;margin:0 auto;padding:clamp(.625rem,1.5vw,1.25rem);background:var(--page);color:var(--ink);font-size:.9375rem;font-weight:500}.panel{border:4px solid var(--line)}header,.actions,.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}header{justify-content:space-between;gap:1rem 2rem;padding:1rem clamp(1rem,2.5vw,2rem) 1.25rem;background:var(--accent);color:var(--on-accent)}h1,h2,h3,.cover{font-family:var(--display);font-weight:400;letter-spacing:.03em;text-transform:uppercase}h1{font-size:clamp(2.75rem,7vw,5.5rem);line-height:.95;overflow-wrap:anywhere;transform:rotate(-1.5deg)}.title p{display:inline-block;margin-top:.75rem;padding:.25rem .75rem;background:#fff;color:#111114;border:3px solid #111114;font-weight:600}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.5rem;padding:0 .875rem;background:#fff;color:#111114;border:3px solid #111114;font-size:.875rem;font-weight:700;text-decoration:none}.export{background:#d81e1e;color:#fff}.mode{justify-content:center;width:2.5rem;padding:0}.tools{margin-top:var(--gap);padding:.625rem}.search{flex:1 1 14rem;min-width:0;height:2.5rem;padding:0 .75rem;background:none;border:3px solid var(--line);border-radius:0;font-weight:600}.search::placeholder{color:var(--soft)}.filter[aria-pressed=true]{background:#1546c0;color:#fff}.count{padding:0 .5rem;font-weight:700}main{display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:var(--gap)}main>.panel{flex:1 1 18rem;min-width:0;container-type:inline-size;padding:0 1rem 1.25rem;background:radial-gradient(rgb(0 0 0 / .2) 22%,transparent 24%) 0 0 / .625rem .625rem var(--tone)}@media(min-width:56rem){main>.panel{flex:var(--size) 1 calc(var(--size) / 12 * 100% - var(--gap))}}.ink-0{--tone: light-dark(#2563eb, #17357e)}.ink-1{--tone: light-dark(#e02d2d, #7d1919)}.ink-2{--tone: light-dark(#ffd60a, #6d5a00)}.ink-3{--tone: light-dark(#12a594, #0b5149)}.ink-4{--tone: light-dark(#f472b6, #7a2454)}h2{display:inline-flex;align-items:baseline;gap:.625rem;max-width:100%;margin:0 0 1rem -1rem;padding:.375rem 1rem .25rem;background:#ffe45c;color:#111114;border:solid var(--line);border-width:0 4px 4px 0;font-size:1.625rem;line-height:1.15;overflow-wrap:anywhere}.number{flex:none;font-family:var(--font);font-size:.875rem;font-weight:800;letter-spacing:0}h3{display:inline-block;margin:1.25rem 0 .75rem;padding:.125rem .625rem 0;background:#fff;color:#111114;border:3px solid #111114;font-size:1.125rem}.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}.strip li{padding:.75rem 1.125rem .875rem;background:var(--page);border:3px solid var(--line);border-radius:1.5rem;margin-bottom:.625rem}.strip li:before,.strip li:after{content:"";position:absolute;top:100%;left:1.75rem;width:1.25rem;height:.9375rem;background:var(--line);clip-path:polygon(0 0,100% 0,0 100%)}.strip li:after{top:calc(100% - 1px);left:calc(1.75rem + 3px);width:.8125rem;height:.5625rem;background:var(--page)}.top{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}.cover{font-size:1.25rem;line-height:1.15;text-decoration:none}li:hover .cover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.markers{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .625rem;flex:none;max-width:55%;font-size:.75rem;font-weight:700}.text{margin-top:.25rem;line-height:1.4}.empty{width:100%;padding:4rem 0;font-size:1.25rem;text-align:center}.empty button{margin-top:.75rem;padding:.625rem 1.25rem;background:#ffe45c;color:#111114;border:3px solid var(--line);font-weight:800}';
+
+// src/themes/comic.ts
+var INKS = 5;
+var COLUMNS = 12;
+function sizeOf(groups, index2) {
+  const other = groups[index2 % 2 === 0 ? index2 + 1 : index2 - 1];
+  const own11 = groups[index2]?.count ?? 0;
+  if (!other) return COLUMNS;
+  if (own11 === other.count) return index2 % 4 < 2 === (index2 % 2 === 0) ? 7 : 5;
+  const share = Math.round(own11 / (own11 + other.count) * COLUMNS);
+  return Math.min(
+    8,
+    Math.max(4, share === 6 ? own11 > other.count ? 7 : 5 : share)
+  );
+}
+var row5 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div>${item.descriptionHtml && html8`<p class="text">${description(item)}</p>`}</li>`;
+var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="strip">${group.items.map((item) => row5(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list8(child, site)}</section>`
+)}`;
+var comic = {
+  name: "comic",
+  description: "A comic book page with panels and speech bubbles",
+  defaults: {
+    color: "#ffd60a",
+    font: "plus-jakarta-sans",
+    mode: "light",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  surfaces: { light: "#ffffff", dark: "#17171c" },
+  display: "bangers",
+  css: comic_default,
+  render: (site) => html8`<header class="panel">
+<div class="title"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</header>
+<div class="panel tools" data-js>${searchField()}${markerFilters(site)}${count(site)}</div>
+<main>
+${site.groups.map(
+    (group, index2) => html8`<section class="panel ink-${index2 % INKS}" style="--size:${sizeOf(site.groups, index2)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list8(group, site)}</section>`
+  )}
+${empty3}
+</main>`
+};
+
 // raw:src/themes/desktop.css?raw
 var desktop_default = ':root{--radius: 0;--desk: light-dark(#008080, #0c2f33);--page: light-dark(#c0c0c0, #3a3a3a);--paper: light-dark(#ffffff, #1c1c1c);--ink: light-dark(#000000, #f0f0f0);--soft: light-dark(#404040, #c4c4c4);--line: light-dark(#808080, #6a6a6a);--shine: light-dark(#ffffff, #6e6e6e);--shade: light-dark(#404040, #101010);--raised: inset 1px 1px var(--shine), inset -1px -1px var(--shade), inset -2px -2px var(--line);--sunken: inset 1px 1px var(--line), inset -1px -1px var(--shine)}body{background:var(--desk);color:var(--ink);font-size:.8125rem;-webkit-font-smoothing:auto}.screen{display:grid;align-content:start;gap:1rem;padding:1rem .75rem 4rem}nav{max-height:18rem;overflow-y:auto}nav ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(6rem,1fr));gap:.75rem .25rem}nav a{display:grid;justify-items:center;gap:.25rem;padding:.25rem;color:#fff;line-height:1.25;text-align:center;text-decoration:none;font-size:.75rem;hyphens:auto;overflow-wrap:break-word}nav :focus-visible{outline:1px dotted #fff}nav a[aria-current]>span:not(.number){background:navy;outline:1px dotted #fff}nav .number{position:absolute;clip-path:inset(50%)}.window{min-width:0;padding:.1875rem;background:var(--page);box-shadow:var(--raised)}.bar{padding:.25rem .5rem;background:var(--accent);color:var(--on-accent);font-weight:700}h1{font-size:.875rem}.menu{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;padding:.5rem .375rem}.menu p{flex:1 1 14rem}.repository,.export,.mode,.start,.empty button{display:inline-flex;align-items:center;min-height:1.875rem;padding:0 .75rem;background:var(--page);color:var(--ink);border:0;box-shadow:var(--raised);font-weight:700;text-decoration:none}.repository:active,.export:active,.mode:active,.empty button:active{box-shadow:var(--sunken)}main{padding:.75rem;background:var(--paper);box-shadow:var(--sunken)}h2{padding-bottom:.5rem;font-size:1rem}h3{padding:1rem 0 .375rem;font-size:.8125rem}.links li{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1.5rem;padding:.5rem .25rem;border-bottom:1px dotted var(--line)}.cover{color:var(--accent-ink);font-weight:700}.markers{display:flex;flex:none;flex-wrap:wrap;gap:0 .75rem;max-width:40%}.status{padding:.375rem .5rem .25rem}.fields{display:grid;gap:.625rem;padding:.75rem .5rem}.search{width:100%;height:2rem;padding:0 .5rem;background:var(--paper);border:0;border-radius:0;box-shadow:var(--sunken)}.search::placeholder{color:var(--soft)}.filters{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .75rem}.filter{display:flex;align-items:center;gap:.375rem;min-height:1.75rem;padding:0;background:none;border:0;text-align:left}.filter:before{content:"";flex:none;width:.875rem;height:.875rem;background:var(--paper);box-shadow:var(--sunken);font-size:.75rem;font-weight:700;line-height:.875rem;text-align:center}.filter[aria-pressed=true]:before{content:"\\2713"}footer{position:fixed;inset:auto 0 0;z-index:3;display:flex;justify-content:space-between;gap:.5rem;padding:.25rem;background:var(--page);box-shadow:inset 0 1px var(--shine)}.start{gap:.5rem;min-width:0;overflow:hidden;white-space:nowrap}.start svg{flex:none;width:1.25rem;height:1rem}.mode{flex:none}.empty{padding:1rem .25rem}.empty button{margin-top:.75rem}@media(max-width:40rem){.links li{flex-direction:column}.markers{max-width:none}.find{grid-row:1}}@media(min-width:60rem){.screen{grid-template-columns:minmax(0,1fr) 17rem;align-items:start;gap:1.5rem;height:100vh;padding:1.5rem 1.5rem 4rem}.screen:has(>nav){grid-template-columns:13rem minmax(0,1fr) 17.5rem}.screen{grid-template-rows:minmax(0,1fr)}nav{max-height:100%}nav ul{grid-template-columns:1fr 1fr}.browser{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-width:56rem;max-height:100%}.browser main{overflow-y:auto}.find{align-self:end}}';
 
 // src/themes/desktop.ts
 var folder = html8`<svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><path d="M1 4h11l3 3h16v18H1z" fill="#ffcf33" stroke="#000"/><path d="M2 9h28" stroke="#fff3c0"/></svg>`;
-var row5 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
-var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row5(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list8(child, site)}</section>`
+var row6 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
+var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row6(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list9(child, site)}</section>`
 )}`;
 var desktop = {
   name: "desktop",
@@ -32502,7 +32568,7 @@ ${isGrouped(site) && html8`<nav aria-label="Sections">${sheetMenu(site.groups, f
 <div class="menu">${site.description && html8`<p>${site.description}</p>`}${repositoryLink(site)}${exportButton}</div>
 <main>
 ${site.groups.map(
-    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list8(group, site)}</section>`
+    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list9(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -32514,6 +32580,59 @@ ${empty3}
 </div>
 <footer><span class="start">${folder}${site.title}</span>${modeToggle}</footer>
 </div>`
+};
+
+// raw:src/themes/elements.css?raw
+var elements_default = ":root{--radius: .375rem;--page: light-dark(#f8fafc, #0c1017);--card: light-dark(#ffffff, #161c26);--line: light-dark(#d3dbe6, #2c3543);--ink: light-dark(#0f172a, #f1f5f9);--soft: light-dark(#4b5768, #a8b3c4)}body{max-width:100rem;margin:0 auto;padding:1.25rem clamp(1rem,2.5vw,2rem) 3rem;background:var(--page);color:var(--ink);font-size:.9375rem}header,.title,.actions,.tools,.filters,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}header{justify-content:space-between;gap:.75rem 2rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}.title{align-items:baseline;gap:0 1rem}h1{font-size:clamp(1.625rem,3vw,2.25rem);font-weight:750;line-height:1.15;letter-spacing:-.03em;overflow-wrap:anywhere}.title p,.count{color:var(--soft)}.repository,.export,.filter,.mode,.legend button{display:inline-flex;align-items:center;gap:.375em;min-height:2.25rem;padding:0 .75rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:.875rem;text-decoration:none}.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650}.mode{justify-content:center;width:2.25rem;padding:0}.tools{margin-top:1rem}.search{flex:0 1 20rem;min-width:0;height:2.25rem;padding:0 .75rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}.search::placeholder{color:var(--soft)}.count{margin-left:auto;font-variant-numeric:tabular-nums}.legend{margin-top:.5rem}[style*=--hue]{--tone: light-dark( oklch(.93 .045 var(--hue)), oklch(.32 .055 var(--hue)) );--edge: light-dark(oklch(.82 .07 var(--hue)), oklch(.45 .08 var(--hue)))}.legend button[style]{min-height:2rem;background:var(--tone);border-color:var(--edge);text-align:left}.filter[aria-pressed=true],.legend button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.panes{margin-top:1.25rem}main{min-width:0}main section+section{margin-top:1.5rem}h2{padding-bottom:.5rem;font-size:.9375rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}main ul{display:grid;gap:.375rem}main li{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;gap:0 .875rem;padding:.625rem;background:var(--tone);border:1px solid var(--edge);border-radius:var(--radius)}.symbol{display:grid;line-height:1}.symbol:before{content:attr(data-number);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums}.symbol:after{content:attr(data-symbol);font-size:1.75rem;font-weight:750;letter-spacing:-.03em}li>.symbol{grid-row:span 2;align-content:space-between}.cover{font-weight:650;text-decoration:none}li>.detail{grid-column:2 / -1;font-size:.875rem}li>.detail>:not(.text){display:none}aside{display:none}.empty{padding:4rem 0;text-align:center}.empty button{margin-top:.75rem;padding:.625rem 1.25rem;background:var(--ink);color:var(--page);border:0;border-radius:var(--radius);font-weight:650}@media(max-width:40rem){.legend{flex-wrap:nowrap;overflow-x:auto}.legend button{flex:none}}@media(min-width:60rem){.js .panes{display:grid;grid-template-columns:minmax(0,1fr) 21rem;align-items:start;gap:1.25rem}.js main{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.375rem}.js main section,.js main ul{display:contents}.js main h2{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}.js main li{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:0;aspect-ratio:1;min-width:0;padding:.625rem}.js li>.symbol{grid-row:1;grid-template-rows:auto 1fr;align-content:stretch}.js li>.symbol:after{align-self:center;font-size:2.25rem}.js li>.symbols{grid-area:1 / 2;font-size:.8125rem;line-height:1}.js li>.cover{min-height:2.5em;grid-column:1 / -1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.8125rem;line-height:1.25}.js li>.detail{display:none}.js li[data-selected]{outline:2px solid var(--ink);outline-offset:-1px}.js .empty{grid-column:1 / -1}.js aside{position:sticky;top:1.25rem;display:grid;gap:.75rem;max-height:calc(100vh - 2.5rem);padding:1.25rem;background:var(--accent);color:var(--on-accent);border:1px solid var(--line);border-radius:var(--radius);overflow-y:auto}aside:empty{visibility:hidden}.sample{width:7rem;padding:.75rem;background:var(--tone);color:var(--ink);border-radius:var(--radius)}.sample .symbol{gap:.75rem}.sample .symbol:after{font-size:2.75rem}.detail-name{font-size:1.375rem;font-weight:700;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}.path{margin-top:-.375rem;font-size:.875rem}aside .text{font-size:1rem}aside .markers{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.875rem}.end{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.875rem;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}.host{min-width:0;font-size:.875rem;overflow-wrap:anywhere}.visit{flex:none;padding:.5rem 1rem;background:var(--on-accent);color:var(--accent);border-radius:var(--radius);font-weight:650;text-decoration:none}}";
+
+// src/themes/elements.ts
+function symbolOf(name) {
+  const words = name.replace(new RegExp("(\\p{Ll})(\\p{Lu})", "gu"), "$1 $2").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const [first = "?", second] = words;
+  const [one3 = "", two = ""] = first;
+  return one3.toUpperCase() + (second?.[0] ?? two).toLowerCase();
+}
+var tile = (item, number3) => html8`<span class="symbol" aria-hidden="true" data-symbol="${symbolOf(item.title)}" data-number="${number3}"></span>`;
+var row7 = (item, number3, site) => html8`<li ${itemAttributes(item, site)} style="${hue(item.sections[0]?.index ?? 0)}">
+${tile(item, number3)}${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
+<div class="detail" data-detail>
+<div class="sample" style="${hue(item.sections[0]?.index ?? 0)}">${tile(item, number3)}</div>
+<p class="detail-name">${item.title}</p>
+<p class="path">${item.sections.map(({ title }) => title).join(" / ")}</p>
+<p class="text">${description(item)}</p>
+${markerList(item)}
+<div class="end"><span class="host">${item.host}</span><a class="visit" href="${item.url}" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span></a></div>
+</div>
+</li>`;
+var block = (group, numbers, site) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul>${group.items.map((item) => row7(item, numbers.get(item.id) ?? 0, site))}</ul></section>`;
+var elements = {
+  name: "elements",
+  description: "A periodic table where each link is an element",
+  defaults: {
+    color: "#1e293b",
+    font: "inter",
+    mode: "light",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  surfaces: { light: "#f8fafc", dark: "#0c1017" },
+  css: elements_default,
+  render: (site) => {
+    const numbers = new Map(site.items.map(({ id }, index2) => [id, index2 + 1]));
+    return html8`<header>
+<div class="title"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</header>
+<div class="tools" data-js>${searchField()}${markerFilters(site)}${count(site)}</div>
+${site.sections.length > 1 && html8`<div class="legend" role="group" aria-label="Section" data-js><button type="button" data-section-filter value="" aria-pressed="true">All</button>${site.sections.map(
+      ({ id, title, count: count2 }, index2) => html8`<button type="button" data-section-filter value="${id}" aria-pressed="false" style="${hue(index2)}">${title} (${count2})</button>`
+    )}</div>`}
+<div class="panes">
+<main>${flattenPaths(site.groups).map((group) => block(group, numbers, site))}${empty3}</main>
+<aside data-pane data-js aria-label="Selected link"></aside>
+</div>`;
+  }
 };
 
 // raw:src/themes/guide.css?raw
@@ -32568,12 +32687,12 @@ ${empty3}
 var minimal_default = ':root{--radius: 0;--page: light-dark(#ffffff, #121212);--ink: light-dark(#000000, #e8e8e8);--soft: light-dark(#555555, #ababab);--line: light-dark(#999999, #666666)}body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 5rem;background:var(--page);color:var(--ink);font-size:1.0625rem}h1{font-size:1.75rem;line-height:1.2}header p{margin-top:.375rem}.tools,.filters{display:flex;flex-wrap:wrap;gap:.25rem 1rem}.repository,.link,.export,.filter,.mode,.empty button{padding:0;background:none;border:0;color:var(--accent-ink);text-decoration:underline}.repository:hover,.link:hover,.export:hover,.filter:hover{text-decoration-thickness:2px}.mode:after{content:"Light / dark"}.mode svg{display:none}.search{width:100%;height:2.5rem;margin:1rem 0 .75rem;padding:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}.search::placeholder{color:var(--soft)}.filter[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:none}.count{color:var(--soft)}h2{margin-top:2rem;font-size:1.1875rem}h3{margin-top:1rem;font-size:1.0625rem;font-style:italic}.links{margin-top:.375rem}.links li{padding:.1875rem 0}.markers{color:var(--soft);font-size:.875em}.marker{white-space:nowrap}.marker+.marker:before{content:" \\b7  "}.empty{padding:2rem 0}@media(pointer:coarse){.links li{padding:.5rem 0}.tools{line-height:2.25}}';
 
 // src/themes/minimal.ts
-var row6 = (item, site) => {
+var row8 = (item, site) => {
   const text7 = description(item);
   return html8`<li ${itemAttributes(item, site)}>${link3(item, "link")}${text7 && html8` — <span class="text">${text7}</span>`} ${markerList(item)}</li>`;
 };
-var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row6(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list9(child, site)}</section>`
+var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row8(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list10(child, site)}</section>`
 )}`;
 var minimal = {
   name: "minimal",
@@ -32597,7 +32716,46 @@ ${searchField("Search\u2026")}
 </header>
 <main>
 ${site.groups.map(
-    (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} (<span data-group-count>${group.count}</span>)</h2>`}${list9(group, site)}</section>`
+    (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} (<span data-group-count>${group.count}</span>)</h2>`}${list10(group, site)}</section>`
+  )}
+${empty3}
+</main>`
+};
+
+// raw:src/themes/newspaper.css?raw
+var newspaper_default = ':root{--radius: 0;--page: light-dark(#f6f3ea, #181715);--box: light-dark(#ece5d6, #24221f);--line: light-dark(#cfc7b0, #45413a);--ink: light-dark(#141311, #f1ede2);--soft: light-dark(#57524a, #b9b2a4);--gap: 1.5rem}body{max-width:88rem;margin:0 auto;padding:1rem clamp(1rem,3vw,2.5rem) 3rem;background:var(--page);color:var(--ink);font-size:1rem;overflow-x:clip}.edition,.actions,.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.edition,.tools{justify-content:space-between}.edition{padding-bottom:.75rem;border-bottom:1px solid var(--ink)}.count{font-size:.9375rem;font-style:italic}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.25rem;padding:0 .75rem;background:none;border:1px solid var(--ink);border-radius:0;font-size:.9375rem;text-decoration:none}.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}.mode{justify-content:center;width:2.25rem;padding:0}.masthead{padding:1.25rem 0 1.125rem;border-bottom:4px solid var(--ink);text-align:center}h1,h2,h3{font-family:var(--display);overflow-wrap:anywhere}h1{font-size:clamp(2.5rem,7.5vw,5.5rem);font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balance}.masthead p{max-width:60ch;margin:.75rem auto 0;font-size:1.1875rem;font-style:italic;text-wrap:balance}.tools{margin-top:3px;padding:.625rem 0;border-block:1px solid var(--ink)}.search{flex:0 1 20rem;min-width:0;height:2.25rem;padding:0 .75rem;background:var(--box);border:1px solid var(--ink);border-radius:0}.search::placeholder{color:var(--soft)}.filter{border-color:var(--line)}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}nav ul{display:contents}nav a{display:inline-block;padding-block:.125rem;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.25em}main{display:flex;flex-wrap:wrap;gap:2.5rem calc(var(--gap) * 2);margin-top:1.75rem;overflow-x:clip}.story{position:relative;flex:1 1 18rem;min-width:0;scroll-margin-top:1rem}.story:before{content:"";position:absolute;inset:0 auto 0 calc(var(--gap) * -1);border-left:1px solid var(--line)}@media(min-width:64rem){.wide-2{flex:2 1 calc(60% - var(--gap))}.wide-3{flex-basis:100%}}h2{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.375rem;border-bottom:2px solid var(--ink);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800;line-height:1.15;letter-spacing:-.01em}.story:first-child h2{border-color:var(--accent-ink)}.number{color:var(--accent-ink);font-family:var(--font);font-size:1rem;font-weight:400;letter-spacing:0}h3{margin-top:1.25rem;color:var(--accent-ink);font-size:1.1875rem;font-weight:700;line-height:1.25}.news{columns:18rem;column-gap:calc(var(--gap) * 2);column-rule:1px solid var(--line)}.news li{padding:.75rem 0;border-bottom:1px solid var(--line);break-inside:avoid}.top{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem}.cover{font-family:var(--display);font-size:1.125rem;font-weight:700;line-height:1.25;text-decoration:none}li:hover .cover{color:var(--accent-ink)}.markers{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .75rem;flex:none;max-width:50%;color:var(--soft);font-size:.875rem}.text{margin-top:.25rem;line-height:1.45;text-align:justify;hyphens:auto}.empty{width:100%;padding:4rem 0;font-size:1.25rem;text-align:center}.empty button{margin-top:.75rem;padding:.5rem 1.25rem;background:var(--ink);color:var(--page);border:0}';
+
+// src/themes/newspaper.ts
+var row9 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div><p class="text">${description(item)}</p></li>`;
+var list11 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="news">${group.items.map((item) => row9(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list11(child, site)}</section>`
+)}`;
+var widthOf = (group, site) => !isGrouped(site) || group.count > 14 ? 3 : group.count > 6 ? 2 : 1;
+var newspaper = {
+  name: "newspaper",
+  description: "A front page with headlines, columns and short news",
+  defaults: {
+    color: "#b91c1c",
+    font: "serif",
+    mode: "light",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  surfaces: { light: "#f6f3ea", dark: "#181715" },
+  display: "playfair-display",
+  css: newspaper_default,
+  render: (site) => html8`<header>
+<div class="edition">${count(site)}<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div></div>
+<div class="masthead"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="tools" data-js>${searchField()}${markerFilters(site)}</div>
+</header>
+${isGrouped(site) && site.groups.length > 1 && html8`<nav aria-label="Sections"><strong>In this edition</strong><ul>${site.groups.map(
+    (group) => html8`<li><a href="#${group.id}" data-nav>${group.title}</a></li>`
+  )}</ul></nav>`}
+<main>
+${site.groups.map(
+    (group) => html8`<section class="story wide-${widthOf(group, site)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list11(group, site)}</section>`
   )}
 ${empty3}
 </main>`
@@ -32643,7 +32801,7 @@ var links = (group, site) => html8`${group.items.length > 0 && html8`<ul>${group
 )}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${links(child, site)}</section>`
 )}`;
-var widthOf = (text7) => [...text7.toUpperCase()].reduce(
+var widthOf2 = (text7) => [...text7.toUpperCase()].reduce(
   (width, letter) => width + (/[MW]/.test(letter) ? 1.25 : /[I\s]/.test(letter) ? 0.5 : 0.9),
   0
 );
@@ -32665,8 +32823,8 @@ var poster = {
   render: (site, settings) => {
     const bands = settings.bands ?? [settings.color, ...BANDS];
     const longest = Math.max(
-      ...site.title.split(/\s+/).map(widthOf),
-      site.title.length <= 14 ? widthOf(site.title) : 0
+      ...site.title.split(/\s+/).map(widthOf2),
+      site.title.length <= 14 ? widthOf2(site.title) : 0
     );
     return html8`<header>
 <div class="bar">${count(site)}<div>${exportButton}${repositoryLink(site)}${modeToggle}</div></div>
@@ -32689,9 +32847,9 @@ var swiss_default = ":root{--radius: 0;--page: light-dark(#ffffff, #111111);--in
 
 // src/themes/swiss.ts
 var number2 = (index2) => String(index2 + 1).padStart(2, "0");
-var row7 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</li>`;
-var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row7(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list10(child, site)}</section>`
+var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</li>`;
+var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
 )}`;
 var swiss = {
   name: "swiss",
@@ -32717,7 +32875,7 @@ ${isGrouped(site) && html8`<details open data-folded><summary>Sections</summary>
   )}</ul></nav></details>`}
 <main>
 ${site.groups.map(
-    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number2(index2)}">${group.title}</h2>`}${list10(group, site)}</section>`
+    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number2(index2)}">${group.title}</h2>`}${list12(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -32728,7 +32886,7 @@ ${empty3}
 var table_default = ':root{--radius: .5rem;--page: light-dark(#ffffff, #111513);--raised: light-dark(#f4f7f6, #1a201d);--line: light-dark(#dbe3e0, #2c3531);--ink: light-dark(#17201d, #edf2f0);--soft: light-dark(#55625d, #a3b0ab)}body{background:var(--page);color:var(--ink);font-size:.875rem}header{display:grid;gap:1rem;padding:1.25rem}.title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem}h1{font-size:1.625rem;line-height:1.2;letter-spacing:-.025em}.title p{color:var(--soft);font-size:1rem}.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.search{flex:0 1 20rem;height:2.25rem;padding:0 .75rem;background:var(--raised);border:1px solid var(--line);border-radius:.375rem}.search::placeholder{color:var(--soft)}.filter,.export,.mode{min-height:2.25rem;padding:0 .75rem;background:none;border:1px solid var(--line);border-radius:.375rem}.filter[aria-pressed=true],.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.export{font-weight:600}.mode{display:grid;place-items:center;width:2.25rem;padding:0}.count{margin-right:auto;color:var(--soft);font-variant-numeric:tabular-nums}.repository{padding:0 .5rem;color:var(--accent-ink);font-weight:600;text-underline-offset:.2em}table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}th,td{padding:.5625rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}th:first-child,td:first-child{padding-left:1.25rem}thead th{position:sticky;top:0;z-index:2;padding-block:0;background:var(--raised);border-top:1px solid var(--line)}th button{width:100%;padding:.5rem 0;background:none;border:0;font-size:.8125rem;font-weight:600;text-align:left}:root:not(.js) th button{pointer-events:none}.js th button:after{content:"\\2195";margin-left:.375rem;color:var(--soft);font-weight:400}.js th[aria-sort=ascending] button:after{content:"\\2191";color:var(--accent-ink)}.js th[aria-sort=descending] button:after{content:"\\2193";color:var(--accent-ink)}th.name{width:19%}th.section{width:17%}th.marker{width:12%}th.address{width:16%}tbody tr[data-item]:hover{background:var(--raised)}.link{font-weight:650;text-decoration:none}.link:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:.2em}td.description,td.address{color:var(--soft)}td.address{font-family:ui-monospace,monospace;font-size:.8125rem}td.section span{color:light-dark(oklch(.45 .13 var(--hue)),oklch(.82 .1 var(--hue)))}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem}.heading td{padding:1.75rem 1.25rem .5rem}h2{font-size:1.0625rem;letter-spacing:-.01em}.number{margin-left:.375rem;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}.empty{padding:4rem 1.25rem;color:var(--soft)}.empty button{margin-top:.75rem;padding:.5rem 1rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:.375rem;font-weight:600}@media(max-width:60rem){.address{display:none}}@media(max-width:48rem){table,tbody{display:block}thead,td.section{display:none}.heading,.heading td{display:block}tr[data-item]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;padding:.75rem 1.25rem;border-bottom:1px solid var(--line)}tr[data-item] td{padding:0;border:0}tr[data-item] .description{grid-row:2;grid-column:1 / -1}.title{padding-right:3rem}.mode{position:absolute;top:1.25rem;right:1.25rem}.search{flex-basis:100%}}';
 
 // src/themes/table.ts
-var row8 = (item, site, withMarkers) => {
+var row11 = (item, site, withMarkers) => {
   const section2 = item.sections.at(-1);
   return html8`<tr ${itemAttributes(item, site)}>
 <td class="name">${link3(item, "link")}</td>
@@ -32770,7 +32928,7 @@ var table2 = {
       (title) => html8`<th scope="col" class="${title.toLowerCase()}"><button type="button" data-sort-column>${title}</button></th>`
     )}</tr></thead>
 ${flattenPaths(site.groups).map(
-      (group) => html8`<tbody id="${group.id}" data-group>${isGrouped(site) && html8`<tr class="heading"><td colspan="${columns2.length}"><h2>${group.path} <span class="number" data-group-count>${group.count}</span></h2></td></tr>`}${group.items.map((item) => row8(item, site, withMarkers))}</tbody>`
+      (group) => html8`<tbody id="${group.id}" data-group>${isGrouped(site) && html8`<tr class="heading"><td colspan="${columns2.length}"><h2>${group.path} <span class="number" data-group-count>${group.count}</span></h2></td></tr>`}${group.items.map((item) => row11(item, site, withMarkers))}</tbody>`
     )}
 </table>
 ${empty3}
@@ -32782,7 +32940,7 @@ ${empty3}
 var terminal_default = ':root{--radius: 0px;--page: light-dark(#faf9f6, #0d0e10);--raised: light-dark(#f1efe9, #15171a);--line: light-dark(#d9d5ca, #2b2e33);--ink: light-dark(#1d1e20, #e8e6e1);--soft: light-dark(#5e5d58, #a09e98)}body{background:var(--page);color:var(--ink);font-size:.875rem}.window{max-width:84rem;margin:0 auto;padding:0 1.25rem 4rem}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;padding:1.25rem 0}h1{font-size:1.25rem;line-height:1.3}header p{flex:1 1 20rem;color:var(--soft)}.repository{color:var(--soft);text-underline-offset:.25em}.repository:hover{color:var(--accent-ink)}.mode{align-self:center;display:grid;place-items:center;width:2.25rem;height:2.25rem;background:none;border:1px solid var(--line)}.command{background:var(--raised);border:1px solid var(--line)}.command:focus-within{border-color:var(--accent)}.command label{display:flex;align-items:center;gap:.875rem;padding:0 1.125rem;border-bottom:1px solid var(--line)}.prompt{color:var(--accent-ink);font-size:1.25rem;font-weight:700}.search{flex:1;min-width:0;height:3.75rem;padding:0;background:none;border:0;outline:0;font-size:1.125rem;caret-color:var(--accent-ink)}.search::placeholder{color:var(--soft)}.keys{color:var(--soft);font-size:.75rem;white-space:nowrap}kbd{margin-left:.625rem;padding:.125rem .375rem;font:inherit;color:var(--ink);border:1px solid var(--line)}.options{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.625rem 1.125rem;font-size:.8125rem}.filters,.tabs{display:flex;flex-wrap:wrap;gap:.375rem}.filter,.export,.tabs button{min-height:2.125rem;padding:0 .75rem;background:none;border:1px solid var(--line);font-size:.8125rem}.filter:hover,.export:hover,.tabs button:hover{border-color:var(--soft)}.filter[aria-pressed=true],.tabs [aria-pressed=true]{border-color:var(--accent-ink);color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 12%,transparent)}.count{margin-left:auto;color:var(--soft)}.tabs{margin:.75rem 0}.panes{margin-top:.75rem;border:1px solid var(--line)}h2{padding:1.25rem 1.125rem .5rem;color:var(--accent-ink);font-size:.875rem}h2:before{content:attr(data-level) " "}main li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem 1rem;padding:.5625rem 1.125rem;border-left:2px solid transparent;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 2.5rem}main .cover{font-weight:500;text-decoration:none;outline-offset:-2px}.markers{display:flex;flex-wrap:wrap;gap:0 .875rem;color:var(--soft);font-size:.8125rem}.detail{flex-basis:100%}main .detail>:not(.text){display:none}.text{color:var(--soft);max-width:65ch}.empty{padding:2rem 1.125rem;color:var(--soft)}.empty button{margin-top:.75rem;padding:.5rem 1rem;background:none;border:1px solid var(--accent-ink);color:var(--accent-ink)}aside{display:none}@media(max-width:60rem){.keys{display:none}}@media(max-width:40rem){.search{font-size:1rem}.tabs{flex-wrap:nowrap;margin-inline:-1.25rem;padding-inline:1.25rem;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}}@media(min-width:60rem){.js .panes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.js main{border-right:1px solid var(--line)}.js main .detail{display:none}.js main [data-selected]{background:color-mix(in srgb,var(--accent) 12%,transparent);border-left-color:var(--accent)}.js main [data-selected] .cover{color:var(--accent-ink)}aside{position:sticky;top:0;display:grid;gap:1rem;padding:1.5rem}aside:empty{display:none}.path,.host{color:var(--soft);font-size:.8125rem}.name{font-size:1.375rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}aside .text{color:var(--ink);font-size:.9375rem;line-height:1.65}.open{justify-self:start;padding:.625rem 1rem;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}}';
 
 // src/themes/terminal.ts
-var row9 = (item, site) => html8`<li ${itemAttributes(item, site)}>
+var row12 = (item, site) => html8`<li ${itemAttributes(item, site)}>
 ${link3(item, "cover")}${markerList(item)}
 <div class="detail" data-detail>
 <p class="path">${item.sections.map(({ title }) => title).join(" / ")}</p>
@@ -32793,7 +32951,7 @@ ${markerList(item)}
 <a class="open" href="${item.url}" target="_blank" rel="noopener">Open link <span aria-hidden="true">↗</span></a>
 </div>
 </li>`;
-var list11 = (group, site) => html8`<section id="${group.id}" ${group.children.length === 0 && html8`data-group`}>${isGrouped(site) && html8`<h2 data-level="${"#".repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html8`<ul>${group.items.map((item) => row9(item, site))}</ul>`}</section>`;
+var list13 = (group, site) => html8`<section id="${group.id}" ${group.children.length === 0 && html8`data-group`}>${isGrouped(site) && html8`<h2 data-level="${"#".repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html8`<ul>${group.items.map((item) => row12(item, site))}</ul>`}</section>`;
 var terminal = {
   name: "terminal",
   description: "A keyboard-driven list with a panel for the details",
@@ -32817,7 +32975,7 @@ ${site.sections.length > 1 && html8`<div class="tabs" role="group" aria-label="S
     ({ id, title, count: count2 }) => html8`<button type="button" data-section-filter value="${id}" aria-pressed="false">${title} ${count2}</button>`
   )}</div>`}
 <div class="panes">
-<main>${flatten(site.groups).map((group) => list11(group, site))}${empty3}</main>
+<main>${flatten(site.groups).map((group) => list13(group, site))}${empty3}</main>
 <aside data-pane data-js aria-label="Selected link"></aside>
 </div>
 </div>`
@@ -32840,9 +32998,9 @@ var paint = (colors) => ["strip", "odd", "even"].map((name, index2) => {
   const color2 = colors[index2] ?? SLATE_OLIVE;
   return `--${name}:${color2};--${name}-ink:${textOn(color2) === "#ffffff" ? NAPLES_YELLOW : "#111111"}`;
 }).join(";");
-var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
-var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
+var row13 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
+var list14 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row13(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list14(child, site)}</section>`
 )}`;
 var wada = {
   name: "wada",
@@ -32869,7 +33027,7 @@ ${count(site)}
 </header>
 <main>
 ${site.groups.map(
-      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list12(group, site)}</div></section>`
+      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list14(group, site)}</div></section>`
     )}
 ${empty3}
 </main>
@@ -32891,7 +33049,10 @@ var themes = [
   minimal,
   swiss,
   desktop,
-  arcade
+  arcade,
+  newspaper,
+  elements,
+  comic
 ];
 function findTheme(name) {
   const theme = themes.find((candidate) => candidate.name === name);
@@ -33177,9 +33338,9 @@ async function locate({ path: name, module }) {
   );
 }
 async function readList(directory, file, repository, folder2 = "") {
-  const list13 = path2.join(directory, file);
-  const markdown = await readFile(list13, "utf8").catch(() => {
-    throw new Error(`source: the list ${list13} could not be read`);
+  const list15 = path2.join(directory, file);
+  const markdown = await readFile(list15, "utf8").catch(() => {
+    throw new Error(`source: the list ${list15} could not be read`);
   });
   const place = path2.posix.join(folder2, file);
   return {

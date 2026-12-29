@@ -6,6 +6,7 @@ import { renderSite } from '../src/render';
 import { describe as describeSite, seoFiles, toAddress } from '../src/seo';
 import type { Site } from '../src/site';
 import { themes } from '../src/themes';
+import { symbolOf } from '../src/themes/elements';
 
 const LIST = `# My list
 
@@ -283,6 +284,18 @@ it('should move the cursor of the arcade with the keyboard', async () => {
 	expect(document.activeElement?.textContent).toBe('Ace');
 	document.querySelectorAll<HTMLElement>('[data-open]')[1]?.click();
 	expect(selected()).toBe('Blog');
+});
+
+it.each([
+	['Broken Link Checker', 'Bl'],
+	['lychee', 'Ly'],
+	['AnswerLens', 'Al'],
+	['awesome-lint', 'Al'],
+	['Élan', 'Él'],
+	['C', 'C'],
+	['🚀', '?'],
+])('should make an element of %s', (name, symbol) => {
+	expect(symbolOf(name)).toBe(symbol);
 });
 
 it('should bring the font of the titles besides the chosen one', async () => {
