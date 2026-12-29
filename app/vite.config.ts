@@ -37,7 +37,12 @@ function themeFonts(): Plugin {
 export default defineConfig({
 	base: './',
 	plugins: [react(), themeFonts()],
-	build: { outDir: '../dist-app', emptyOutDir: true },
+	build: {
+		outDir: '../dist-app',
+		emptyOutDir: true,
+		// Not "assets": browsers may have kept wrong answers from that folder
+		assetsDir: 'static',
+	},
 	server: { port: 5301, host: '127.0.0.1', strictPort: true },
 	preview: {
 		port: 5302,

@@ -1,10 +1,9 @@
+# No long cache here: right after a deploy, the browser would keep the answer
+# for a file that has not arrived yet. Cloudflare already sends an ETag.
+
 # The preview runs isolated from the page, so its fonts come from "another" origin
 /fonts/*
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=604800
-
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
 
 /*
   X-Content-Type-Options: nosniff
