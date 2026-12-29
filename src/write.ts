@@ -13,17 +13,27 @@ export interface ConfigDraft {
 	settings: Record<string, unknown>;
 }
 
-const COMMON = ['color', 'font', 'mode', 'groupBy', 'sortBy'] as const;
+const COMMON = [
+	'color',
+	'font',
+	'mode',
+	'groupBy',
+	'sortBy',
+	'decorations',
+] as const;
 
 /** Writes awwwesome.yml with only what differs from the defaults. */
 export function writeConfig(draft: ConfigDraft): string {
 	const theme = findTheme(draft.theme);
 	const settings: Record<string, unknown> = {};
+	const defaults: Record<string, unknown> = {
+		...theme.defaults,
+		decorations: false,
+	};
 	for (const key of [...COMMON, ...Object.keys(theme.extras)]) {
 		const value = draft.settings[key];
-		const standard = (theme.defaults as Record<string, unknown>)[key];
 		if (value === undefined || value === '') continue;
-		if (String(value).toLowerCase() === String(standard)) continue;
+		if (String(value).toLowerCase() === String(defaults[key])) continue;
 		settings[key] = value;
 	}
 

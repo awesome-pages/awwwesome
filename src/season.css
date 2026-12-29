@@ -1,0 +1,122 @@
+.season,
+.season [data-of] {
+	display: none;
+}
+@media screen {
+	:root[data-season] {
+		position: relative;
+		min-height: 100%;
+	}
+	[data-season] .season,
+	[data-season="halloween"] [data-of="halloween"],
+	[data-season="christmas"] [data-of="christmas"] {
+		display: block;
+	}
+}
+.season {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	color: var(--ink);
+	overflow: clip;
+	pointer-events: none;
+}
+.season svg {
+	display: block;
+}
+.season-web {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 4.5rem;
+	opacity: 0.35;
+}
+.season-spider {
+	position: absolute;
+	top: 0;
+	left: 4.25rem;
+	width: 0.875rem;
+	transform-origin: top;
+	animation: season-swing 5s ease-in-out infinite alternate;
+}
+.season-bats {
+	position: absolute;
+	top: 0.25rem;
+	left: 50%;
+	width: 8rem;
+	transform: translateX(-50%);
+}
+.season-end {
+	position: absolute;
+	right: clamp(0.5rem, 2vw, 2rem);
+	bottom: 0.25rem;
+	display: flex;
+	align-items: end;
+}
+.season-pumpkin {
+	width: 4.5rem;
+}
+.season-pumpkin + .season-pumpkin {
+	width: 3rem;
+	margin-left: -0.5rem;
+}
+.season-tree {
+	width: 5rem;
+}
+.season-ground {
+	position: absolute;
+	inset: auto 0 0;
+	width: 100%;
+	height: 1.25rem;
+}
+.season-lights {
+	height: 1.5rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 2Q60 24 120 2Q180 24 240 2' fill='none' stroke='%2364748b' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='11' r='4' fill='%23ef4444'/%3E%3Ccircle cx='60' cy='14' r='4' fill='%2322c55e'/%3E%3Ccircle cx='92' cy='11' r='4' fill='%23facc15'/%3E%3Ccircle cx='148' cy='11' r='4' fill='%233b82f6'/%3E%3Ccircle cx='180' cy='14' r='4' fill='%23ef4444'/%3E%3Ccircle cx='212' cy='11' r='4' fill='%2322c55e'/%3E%3C/svg%3E")
+		repeat-x;
+}
+.season-snow {
+	position: fixed;
+	inset: 0;
+	overflow: clip;
+}
+/* One tile taller than the window, that falls by one tile */
+.season-snow i {
+	--flake: light-dark(#8aa4c8, #ffffff);
+	position: absolute;
+	inset: -26rem 0 0;
+	background:
+		radial-gradient(circle at 12% 20%, var(--flake) 0 2px, transparent 3px),
+		radial-gradient(circle at 48% 8%, var(--flake) 0 1.5px, transparent 2.5px),
+		radial-gradient(circle at 78% 42%, var(--flake) 0 2.5px, transparent 3.5px),
+		radial-gradient(circle at 30% 66%, var(--flake) 0 1.5px, transparent 2.5px),
+		radial-gradient(circle at 92% 84%, var(--flake) 0 2px, transparent 3px);
+	background-size: 26rem 26rem;
+	opacity: 0.7;
+	animation: season-fall 22s linear infinite;
+}
+@keyframes season-fall {
+	to {
+		transform: translateY(26rem);
+	}
+}
+@keyframes season-swing {
+	from {
+		transform: rotate(-3deg);
+	}
+	to {
+		transform: rotate(3deg);
+	}
+}
+@media (max-width: 40rem) {
+	.season-spider {
+		display: none;
+	}
+	.season-end {
+		zoom: 0.75;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.season * {
+		animation: none;
+	}
+}

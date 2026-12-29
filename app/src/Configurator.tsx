@@ -36,6 +36,7 @@ export function Configurator({
 	const close = useCallback(() => setPanel(null), []);
 	const toggle = (name: 'file' | 'publish') =>
 		setPanel(panel === name ? null : name);
+	const [season, setSeason] = useState<'halloween' | 'christmas'>('halloween');
 	const isPublished = Boolean(list.hasFile && list.workflow?.exists);
 	const [tab, setTab] = useState<'settings' | 'preview'>('settings');
 	const appearance = useRef<HTMLElement>(null);
@@ -200,6 +201,33 @@ export function Configurator({
 							onChange={(bands) => set('bands', bands)}
 						/>
 					)}
+					<div className="field">
+						<label className="check">
+							<input
+								type="checkbox"
+								checked={Boolean(settings.decorations)}
+								onChange={(event) =>
+									set('decorations', event.target.checked || undefined)
+								}
+							/>
+							Seasonal decorations
+						</label>
+						<p className="soft">
+							For Halloween, in October, and for Christmas, from December 1 to
+							January 6. The rest of the year, nothing changes.
+						</p>
+					</div>
+					{settings.decorations && (
+						<Segmented
+							label="See it as in"
+							options={[
+								['halloween', 'October'],
+								['christmas', 'December'],
+							]}
+							value={season}
+							onChange={(next) => setSeason(next)}
+						/>
+					)}
 				</section>
 
 				<section className="group">
@@ -332,7 +360,11 @@ export function Configurator({
 				</button>
 			</div>
 
-			<Preview list={list} yaml={yaml} />
+			<Preview
+				list={list}
+				yaml={yaml}
+				season={settings.decorations ? season : undefined}
+			/>
 
 			{panel === 'file' && (
 				<FilePanel yaml={yaml} isPublished={isPublished} onClose={close} />

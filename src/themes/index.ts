@@ -57,6 +57,7 @@ export const settingsSchema = ({ defaults, extras }: Theme) =>
 			mode: commonSettings.mode.default(defaults.mode),
 			groupBy: commonSettings.groupBy.default(defaults.groupBy),
 			sortBy: commonSettings.sortBy.default(defaults.sortBy),
+			decorations: commonSettings.decorations.default(false),
 			...extras,
 		})
 		.strict() as unknown as z.ZodType<Settings, z.ZodTypeDef, unknown>;

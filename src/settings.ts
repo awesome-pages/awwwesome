@@ -18,6 +18,11 @@ export const commonSettings = {
 	mode: z.enum(['light', 'dark', 'auto']),
 	groupBy: z.enum(['section', 'marker', 'none']),
 	sortBy: z.enum(['original', 'name']),
+	/** Drawings that show up by themselves near some dates */
+	decorations: z.boolean(),
 };
 
 export type Settings = z.infer<z.ZodObject<typeof commonSettings>>;
+
+/** What a theme decides. Decorations are always up to the owner. */
+export type ThemeDefaults = Omit<Settings, 'decorations'>;

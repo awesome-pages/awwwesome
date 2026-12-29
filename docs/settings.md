@@ -48,5 +48,6 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `mode` | `light`, `dark`, `auto` |
 | `groupBy` | `section`, `marker`, `none` |
 | `sortBy` | `original`, `name` |
+| `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 
 Some themes have settings of their own: `icon` in `classic` (an emoji) and `bands` in `poster` (a list of colors).

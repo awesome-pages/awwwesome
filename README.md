@@ -17,6 +17,7 @@
 <p align="center">
   <a href="https://awwwesome.pages.dev">Create your site</a> ·
   <a href="https://awwwesome.pages.dev/#/showcase">See the showcase</a> ·
+  <a href="https://youtu.be/pjGB3dbmlYA">Watch the video</a> ·
   <a href="https://awesome-pages.github.io/awesome-list-tools/">Visit a real one</a> ·
   <a href="docs/publishing.md">How to publish</a>
 </p>
@@ -29,6 +30,7 @@ search, filters and the look you chose. When the list changes, the site changes 
 - **16 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
 - **Yours in a few clicks:** color, font, light or dark, grouping and order, with a live preview.
 - **No format to learn.** It understands sections, descriptions and markers such as 🔓 and 💰, and turns them into filters.
+- **Dressed for the season:** optional decorations for Halloween and Christmas, over any theme, that come and go by themselves.
 - **Published by GitHub.** A GitHub Action updates the site after every change, in GitHub Pages. No server and no account.
 - **Bookmarks in and out.** Start a list from the bookmarks of your browser, and let visitors export the links to theirs.
 - **Ready for search engines:** every link is in the page, with title, description, structured data and sitemap.
@@ -42,6 +44,8 @@ search, filters and the look you chose. When the list changes, the site changes 
 | Newspaper | Elements | Arcade |
 | --- | --- | --- |
 | ![Awesome Security as the front page of a newspaper](app/public/showcase/newspaper.jpg) | ![Awesome Astronomy as a periodic table](app/public/showcase/elements.jpg) | ![Awesome Pixel Art as an 8-bit game](app/public/showcase/arcade.jpg) |
+
+[![Watch the 58-second demo on YouTube](docs/images/video-thumb.jpg)](https://youtu.be/pjGB3dbmlYA)
 
 ## Table of Contents
 

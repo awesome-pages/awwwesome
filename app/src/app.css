@@ -245,6 +245,20 @@ input[type="checkbox"] {
 .field > label {
 	padding-bottom: 0;
 }
+.field > .check {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--ink);
+	font-size: 0.9375rem;
+	cursor: pointer;
+}
+.check input {
+	width: 1.125rem;
+	height: 1.125rem;
+	margin: 0;
+	accent-color: var(--accent);
+}
 .segmented {
 	display: flex;
 	padding: 0.1875rem;

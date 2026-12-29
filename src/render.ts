@@ -1,10 +1,11 @@
 import { parseMarkdown } from '@awesome-pages/parser/core';
 import client from './client/client.js?raw';
 import head from './client/head.js?raw';
-import { readable, textOn } from './color';
+import { textOn } from './color';
 import type { Config } from './config';
 import { FONTS, type FontFile, fontFaces, fontFiles } from './fonts';
 import { html, raw } from './html';
+import { colorVariables, seasonCss, seasonLayer, seasonScript } from './season';
 import { seoTags } from './seo';
 import { toSite } from './site';
 import baseCss from './themes/base.css?raw';
@@ -32,14 +33,12 @@ export async function renderSite(
 	const domain = await parseMarkdown(markdown, { source, read });
 	const site = toSite(domain, settings, { title, description });
 
-	const { color } = settings;
+	const { color, decorations } = settings;
 	const fonts = [...new Set([settings.font, theme.display ?? settings.font])];
 	const variables = [
 		`--font:${FONTS[settings.font].stack}`,
 		`--display:${FONTS[theme.display ?? settings.font].stack}`,
-		`--accent:${color}`,
-		`--on-accent:${textOn(color)}`,
-		`--accent-ink:light-dark(${readable(color, theme.surfaces.light)},${readable(color, theme.surfaces.dark)})`,
+		...colorVariables(color, theme),
 	].join(';');
 	const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${color}"/><path d="M9 11h14M9 16h14M9 21h9" stroke="${textOn(color)}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 
@@ -50,12 +49,13 @@ export async function renderSite(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${seoTags(site, url)}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
-<script>${raw(head)}</script>
-<style>${raw(fonts.map((font) => fontFaces(font, fontsBase)).join('') + baseCss)}:root{${raw(variables)}}${raw(theme.css)}</style>
+<script>${raw(head)}${decorations && raw(seasonScript)}</script>
+<style>${raw(fonts.map((font) => fontFaces(font, fontsBase)).join('') + baseCss)}:root{${raw(variables)}}${raw(theme.css)}${decorations && raw(seasonCss(theme))}</style>
 </head>
 <body>
 ${theme.render(site, settings)}
 ${exportDialog(site)}
+${decorations && seasonLayer}
 <script>${raw(client)}</script>
 </body>
 </html>

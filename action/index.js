@@ -1197,14 +1197,14 @@ var require_foldFlowLines = __commonJS({
     var FOLD_FLOW = "flow";
     var FOLD_BLOCK = "block";
     var FOLD_QUOTED = "quoted";
-    function foldFlowLines(text7, indent2, mode = "flow", { indentAtStart, lineWidth = 80, minContentWidth = 20, onFold, onOverflow } = {}) {
+    function foldFlowLines(text8, indent2, mode = "flow", { indentAtStart, lineWidth = 80, minContentWidth = 20, onFold, onOverflow } = {}) {
       if (!lineWidth || lineWidth < 0)
-        return text7;
+        return text8;
       if (lineWidth < minContentWidth)
         minContentWidth = 0;
       const endStep = Math.max(1 + minContentWidth, 1 + lineWidth - indent2.length);
-      if (text7.length <= endStep)
-        return text7;
+      if (text8.length <= endStep)
+        return text8;
       const folds = [];
       const escapedFolds = {};
       let end = lineWidth - indent2.length;
@@ -1221,14 +1221,14 @@ var require_foldFlowLines = __commonJS({
       let escStart = -1;
       let escEnd = -1;
       if (mode === FOLD_BLOCK) {
-        i = consumeMoreIndentedLines(text7, i, indent2.length);
+        i = consumeMoreIndentedLines(text8, i, indent2.length);
         if (i !== -1)
           end = i + endStep;
       }
-      for (let ch; ch = text7[i += 1]; ) {
+      for (let ch; ch = text8[i += 1]; ) {
         if (mode === FOLD_QUOTED && ch === "\\") {
           escStart = i;
-          switch (text7[i + 1]) {
+          switch (text8[i + 1]) {
             case "x":
               i += 3;
               break;
@@ -1245,12 +1245,12 @@ var require_foldFlowLines = __commonJS({
         }
         if (ch === "\n") {
           if (mode === FOLD_BLOCK)
-            i = consumeMoreIndentedLines(text7, i, indent2.length);
+            i = consumeMoreIndentedLines(text8, i, indent2.length);
           end = i + indent2.length + endStep;
           split = void 0;
         } else {
           if (ch === " " && prev && prev !== " " && prev !== "\n" && prev !== "	") {
-            const next = text7[i + 1];
+            const next = text8[i + 1];
             if (next && next !== " " && next !== "\n" && next !== "	")
               split = i;
           }
@@ -1262,12 +1262,12 @@ var require_foldFlowLines = __commonJS({
             } else if (mode === FOLD_QUOTED) {
               while (prev === " " || prev === "	") {
                 prev = ch;
-                ch = text7[i += 1];
+                ch = text8[i += 1];
                 overflow = true;
               }
               const j = i > escEnd + 1 ? i - 2 : escStart - 1;
               if (escapedFolds[j])
-                return text7;
+                return text8;
               folds.push(j);
               escapedFolds[j] = true;
               end = j + endStep;
@@ -1282,39 +1282,39 @@ var require_foldFlowLines = __commonJS({
       if (overflow && onOverflow)
         onOverflow();
       if (folds.length === 0)
-        return text7;
+        return text8;
       if (onFold)
         onFold();
-      let res = text7.slice(0, folds[0]);
+      let res = text8.slice(0, folds[0]);
       for (let i2 = 0; i2 < folds.length; ++i2) {
         const fold = folds[i2];
-        const end2 = folds[i2 + 1] || text7.length;
+        const end2 = folds[i2 + 1] || text8.length;
         if (fold === 0)
           res = `
-${indent2}${text7.slice(0, end2)}`;
+${indent2}${text8.slice(0, end2)}`;
         else {
           if (mode === FOLD_QUOTED && escapedFolds[fold])
-            res += `${text7[fold]}\\`;
+            res += `${text8[fold]}\\`;
           res += `
-${indent2}${text7.slice(fold + 1, end2)}`;
+${indent2}${text8.slice(fold + 1, end2)}`;
         }
       }
       return res;
     }
-    function consumeMoreIndentedLines(text7, i, indent2) {
+    function consumeMoreIndentedLines(text8, i, indent2) {
       let end = i;
       let start = i + 1;
-      let ch = text7[start];
+      let ch = text8[start];
       while (ch === " " || ch === "	") {
         if (i < start + indent2) {
-          ch = text7[++i];
+          ch = text8[++i];
         } else {
           do {
-            ch = text7[++i];
+            ch = text8[++i];
           } while (ch && ch !== "\n");
           end = i;
           start = i + 1;
-          ch = text7[start];
+          ch = text8[start];
         }
       }
       return end;
@@ -10230,13 +10230,13 @@ function image(state, node2) {
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/inline-code.js
 function inlineCode(state, node2) {
-  const text7 = { type: "text", value: node2.value.replace(/\r?\n|\r/g, " ") };
-  state.patch(node2, text7);
+  const text8 = { type: "text", value: node2.value.replace(/\r?\n|\r/g, " ") };
+  state.patch(node2, text8);
   const result = {
     type: "element",
     tagName: "code",
     properties: {},
-    children: [text7]
+    children: [text8]
   };
   state.patch(node2, result);
   return state.applyData(node2, result);
@@ -10402,14 +10402,14 @@ function strong(state, node2) {
 var pointEnd = point("end");
 var pointStart = point("start");
 function point(type) {
-  return point4;
-  function point4(node2) {
-    const point5 = node2 && node2.position && node2.position[type] || {};
-    if (typeof point5.line === "number" && point5.line > 0 && typeof point5.column === "number" && point5.column > 0) {
+  return point5;
+  function point5(node2) {
+    const point6 = node2 && node2.position && node2.position[type] || {};
+    if (typeof point6.line === "number" && point6.line > 0 && typeof point6.column === "number" && point6.column > 0) {
       return {
-        line: point5.line,
-        column: point5.column,
-        offset: typeof point5.offset === "number" && point5.offset > -1 ? point5.offset : void 0
+        line: point6.line,
+        column: point6.column,
+        offset: typeof point6.offset === "number" && point6.offset > -1 ? point6.offset : void 0
       };
     }
   }
@@ -16679,12 +16679,12 @@ function linkReference2(node2, _, state, info) {
   let subexit = state.enter("label");
   const tracker = state.createTracker(info);
   let value2 = tracker.move("[");
-  const text7 = state.containerPhrasing(node2, {
+  const text8 = state.containerPhrasing(node2, {
     before: value2,
     after: "]",
     ...tracker.current()
   });
-  value2 += tracker.move(text7 + "][");
+  value2 += tracker.move(text8 + "][");
   subexit();
   const stack = state.stack;
   state.stack = [];
@@ -16697,7 +16697,7 @@ function linkReference2(node2, _, state, info) {
   subexit();
   state.stack = stack;
   exit3();
-  if (type === "full" || !text7 || text7 !== reference) {
+  if (type === "full" || !text8 || text8 !== reference) {
     value2 += tracker.move(reference + "]");
   } else if (type === "shortcut") {
     value2 = value2.slice(0, -1);
@@ -19846,7 +19846,7 @@ function resolveAllAttention(events, context) {
   let index2 = -1;
   let open;
   let group;
-  let text7;
+  let text8;
   let openingSequence;
   let closingSequence;
   let use;
@@ -19884,7 +19884,7 @@ function resolveAllAttention(events, context) {
             },
             end
           };
-          text7 = {
+          text8 = {
             type: use > 1 ? "strongText" : "emphasisText",
             start: {
               ...events[open][1].end
@@ -19912,9 +19912,9 @@ function resolveAllAttention(events, context) {
           if (events[open][1].end.offset - events[open][1].start.offset) {
             nextEvents = push(nextEvents, [["enter", events[open][1], context], ["exit", events[open][1], context]]);
           }
-          nextEvents = push(nextEvents, [["enter", group, context], ["enter", openingSequence, context], ["exit", openingSequence, context], ["enter", text7, context]]);
+          nextEvents = push(nextEvents, [["enter", group, context], ["enter", openingSequence, context], ["exit", openingSequence, context], ["enter", text8, context]]);
           nextEvents = push(nextEvents, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + 1, index2), context));
-          nextEvents = push(nextEvents, [["exit", text7, context], ["enter", closingSequence, context], ["exit", closingSequence, context], ["exit", group, context]]);
+          nextEvents = push(nextEvents, [["exit", text8, context], ["enter", closingSequence, context], ["exit", closingSequence, context], ["exit", group, context]]);
           if (events[index2][1].end.offset - events[index2][1].start.offset) {
             offset = 2;
             nextEvents = push(nextEvents, [["enter", events[index2][1], context], ["exit", events[index2][1], context]]);
@@ -19961,10 +19961,10 @@ function tokenizeAttention(effects, ok3) {
     return ok3(code4);
   }
 }
-function movePoint(point4, offset) {
-  point4.column += offset;
-  point4.offset += offset;
-  point4._bufferIndex += offset;
+function movePoint(point5, offset) {
+  point5.column += offset;
+  point5.offset += offset;
+  point5._bufferIndex += offset;
 }
 
 // ../parser/node_modules/.pnpm/micromark-core-commonmark@2.0.3/node_modules/micromark-core-commonmark/lib/autolink.js
@@ -21384,7 +21384,7 @@ function resolveHeadingAtx(events, context) {
   let contentEnd = events.length - 2;
   let contentStart = 3;
   let content3;
-  let text7;
+  let text8;
   if (events[contentStart][1].type === "whitespace") {
     contentStart += 2;
   }
@@ -21400,13 +21400,13 @@ function resolveHeadingAtx(events, context) {
       start: events[contentStart][1].start,
       end: events[contentEnd][1].end
     };
-    text7 = {
+    text8 = {
       type: "chunkText",
       start: events[contentStart][1].start,
       end: events[contentEnd][1].end,
       contentType: "text"
     };
-    splice(events, contentStart, contentEnd - contentStart + 1, [["enter", content3, context], ["enter", text7, context], ["exit", text7, context], ["exit", content3, context]]);
+    splice(events, contentStart, contentEnd - contentStart + 1, [["enter", content3, context], ["enter", text8, context], ["exit", text8, context], ["exit", content3, context]]);
   }
   return events;
 }
@@ -22296,7 +22296,7 @@ function resolveToLabelEnd(events, context) {
       ...events[close2][1].end
     }
   };
-  const text7 = {
+  const text8 = {
     type: "labelText",
     start: {
       ...events[open + offset + 2][1].end
@@ -22307,9 +22307,9 @@ function resolveToLabelEnd(events, context) {
   };
   media = [["enter", group, context], ["enter", label, context]];
   media = push(media, events.slice(open + 1, open + offset + 3));
-  media = push(media, [["enter", text7, context]]);
+  media = push(media, [["enter", text8, context]]);
   media = push(media, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + offset + 4, close2 - 3), context));
-  media = push(media, [["exit", text7, context], events[close2 - 2], events[close2 - 1], ["exit", label, context]]);
+  media = push(media, [["exit", text8, context], events[close2 - 2], events[close2 - 1], ["exit", label, context]]);
   media = push(media, events.slice(close2 + 1));
   media = push(media, [["exit", group, context]]);
   splice(events, open, events.length, media);
@@ -22689,7 +22689,7 @@ var setextUnderline = {
 function resolveToSetextUnderline(events, context) {
   let index2 = events.length;
   let content3;
-  let text7;
+  let text8;
   let definition3;
   while (index2--) {
     if (events[index2][0] === "enter") {
@@ -22698,7 +22698,7 @@ function resolveToSetextUnderline(events, context) {
         break;
       }
       if (events[index2][1].type === "paragraph") {
-        text7 = index2;
+        text8 = index2;
       }
     } else {
       if (events[index2][1].type === "content") {
@@ -22718,9 +22718,9 @@ function resolveToSetextUnderline(events, context) {
       ...events[events.length - 1][1].end
     }
   };
-  events[text7][1].type = "setextHeadingText";
+  events[text8][1].type = "setextHeadingText";
   if (definition3) {
-    events.splice(text7, 0, ["enter", heading3, context]);
+    events.splice(text8, 0, ["enter", heading3, context]);
     events.splice(definition3 + 1, 0, ["exit", events[content3][1], context]);
     events[content3][1].end = {
       ...events[definition3][1].end
@@ -23085,17 +23085,17 @@ function gfmStrikethrough(options) {
               start: Object.assign({}, events[open][1].start),
               end: Object.assign({}, events[index2][1].end)
             };
-            const text7 = {
+            const text8 = {
               type: "strikethroughText",
               start: Object.assign({}, events[open][1].end),
               end: Object.assign({}, events[index2][1].start)
             };
-            const nextEvents = [["enter", strikethrough2, context], ["enter", events[open][1], context], ["exit", events[open][1], context], ["enter", text7, context]];
+            const nextEvents = [["enter", strikethrough2, context], ["enter", events[open][1], context], ["exit", events[open][1], context], ["enter", text8, context]];
             const insideSpan2 = context.parser.constructs.insideSpan.null;
             if (insideSpan2) {
               splice(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events.slice(open + 1, index2), context));
             }
-            splice(nextEvents, nextEvents.length, 0, [["exit", text7, context], ["enter", events[index2][1], context], ["exit", events[index2][1], context], ["exit", strikethrough2, context]]);
+            splice(nextEvents, nextEvents.length, 0, [["exit", text8, context], ["enter", events[index2][1], context], ["exit", events[index2][1], context], ["exit", strikethrough2, context]]);
             splice(events, open - 1, index2 - open + 3, nextEvents);
             index2 = open + nextEvents.length - 2;
             break;
@@ -23817,10 +23817,10 @@ function initializeDocument(effects) {
       }
       const indexBeforeExits = self2.events.length;
       let indexBeforeFlow = indexBeforeExits;
-      let point4;
+      let point5;
       while (indexBeforeFlow--) {
         if (self2.events[indexBeforeFlow][0] === "exit" && self2.events[indexBeforeFlow][1].type === "chunkFlow") {
-          point4 = self2.events[indexBeforeFlow][1].end;
+          point5 = self2.events[indexBeforeFlow][1].end;
           break;
         }
       }
@@ -23828,7 +23828,7 @@ function initializeDocument(effects) {
       let index2 = indexBeforeExits;
       while (index2 < self2.events.length) {
         self2.events[index2][1].end = {
-          ...point4
+          ...point5
         };
         index2++;
       }
@@ -23925,11 +23925,11 @@ function initializeDocument(effects) {
       const indexBeforeExits = self2.events.length;
       let indexBeforeFlow = indexBeforeExits;
       let seen;
-      let point4;
+      let point5;
       while (indexBeforeFlow--) {
         if (self2.events[indexBeforeFlow][0] === "exit" && self2.events[indexBeforeFlow][1].type === "chunkFlow") {
           if (seen) {
-            point4 = self2.events[indexBeforeFlow][1].end;
+            point5 = self2.events[indexBeforeFlow][1].end;
             break;
           }
           seen = true;
@@ -23939,7 +23939,7 @@ function initializeDocument(effects) {
       index2 = indexBeforeExits;
       while (index2 < self2.events.length) {
         self2.events[index2][1].end = {
-          ...point4
+          ...point5
         };
         index2++;
       }
@@ -24019,10 +24019,10 @@ function initializeFactory(field) {
   function initializeText(effects) {
     const self2 = this;
     const constructs2 = this.parser.constructs[field];
-    const text7 = effects.attempt(constructs2, start, notText);
+    const text8 = effects.attempt(constructs2, start, notText);
     return start;
     function start(code4) {
-      return atBreak(code4) ? text7(code4) : notText(code4);
+      return atBreak(code4) ? text8(code4) : notText(code4);
     }
     function notText(code4) {
       if (code4 === null) {
@@ -24036,7 +24036,7 @@ function initializeFactory(field) {
     function data2(code4) {
       if (atBreak(code4)) {
         effects.exit("data");
-        return text7(code4);
+        return text8(code4);
       }
       effects.consume(code4);
       return data2;
@@ -24221,7 +24221,7 @@ var disable = {
 
 // ../parser/node_modules/.pnpm/micromark@4.0.2/node_modules/micromark/lib/create-tokenizer.js
 function createTokenizer(parser, initialize, from) {
-  let point4 = {
+  let point5 = {
     _bufferIndex: -1,
     _index: 0,
     line: from && from.line || 1,
@@ -24284,7 +24284,7 @@ function createTokenizer(parser, initialize, from) {
       line,
       column,
       offset
-    } = point4;
+    } = point5;
     return {
       _bufferIndex,
       _index,
@@ -24299,15 +24299,15 @@ function createTokenizer(parser, initialize, from) {
   }
   function main2() {
     let chunkIndex;
-    while (point4._index < chunks.length) {
-      const chunk = chunks[point4._index];
+    while (point5._index < chunks.length) {
+      const chunk = chunks[point5._index];
       if (typeof chunk === "string") {
-        chunkIndex = point4._index;
-        if (point4._bufferIndex < 0) {
-          point4._bufferIndex = 0;
+        chunkIndex = point5._index;
+        if (point5._bufferIndex < 0) {
+          point5._bufferIndex = 0;
         }
-        while (point4._index === chunkIndex && point4._bufferIndex < chunk.length) {
-          go(chunk.charCodeAt(point4._bufferIndex));
+        while (point5._index === chunkIndex && point5._bufferIndex < chunk.length) {
+          go(chunk.charCodeAt(point5._bufferIndex));
         }
       } else {
         go(chunk);
@@ -24321,24 +24321,24 @@ function createTokenizer(parser, initialize, from) {
   }
   function consume(code4) {
     if (markdownLineEnding(code4)) {
-      point4.line++;
-      point4.column = 1;
-      point4.offset += code4 === -3 ? 2 : 1;
+      point5.line++;
+      point5.column = 1;
+      point5.offset += code4 === -3 ? 2 : 1;
       accountForPotentialSkip();
     } else if (code4 !== -1) {
-      point4.column++;
-      point4.offset++;
+      point5.column++;
+      point5.offset++;
     }
-    if (point4._bufferIndex < 0) {
-      point4._index++;
+    if (point5._bufferIndex < 0) {
+      point5._index++;
     } else {
-      point4._bufferIndex++;
-      if (point4._bufferIndex === // Points w/ non-negative `_bufferIndex` reference
+      point5._bufferIndex++;
+      if (point5._bufferIndex === // Points w/ non-negative `_bufferIndex` reference
       // strings.
       /** @type {string} */
-      chunks[point4._index].length) {
-        point4._bufferIndex = -1;
-        point4._index++;
+      chunks[point5._index].length) {
+        point5._bufferIndex = -1;
+        point5._index++;
       }
     }
     context.previous = code4;
@@ -24462,7 +24462,7 @@ function createTokenizer(parser, initialize, from) {
       restore
     };
     function restore() {
-      point4 = startPoint;
+      point5 = startPoint;
       context.previous = startPrevious;
       context.currentConstruct = startCurrentConstruct;
       context.events.length = startEventsIndex;
@@ -24471,9 +24471,9 @@ function createTokenizer(parser, initialize, from) {
     }
   }
   function accountForPotentialSkip() {
-    if (point4.line in columnStart && point4.column < 2) {
-      point4.column = columnStart[point4.line];
-      point4.offset += columnStart[point4.line] - 1;
+    if (point5.line in columnStart && point5.column < 2) {
+      point5.column = columnStart[point5.line];
+      point5.offset += columnStart[point5.line] - 1;
     }
   }
 }
@@ -24670,8 +24670,8 @@ function stringifyPosition(value2) {
   }
   return "";
 }
-function point2(point4) {
-  return index(point4 && point4.line) + ":" + index(point4 && point4.column);
+function point2(point5) {
+  return index(point5 && point5.line) + ":" + index(point5 && point5.column);
 }
 function position2(pos) {
   return point2(pos && pos.start) + "-" + point2(pos && pos.end);
@@ -25066,7 +25066,7 @@ function compiler(options) {
     const siblings2 = node2.children;
     let tail = siblings2[siblings2.length - 1];
     if (!tail || tail.type !== "text") {
-      tail = text7();
+      tail = text8();
       tail.position = {
         start: point3(token.start),
         // @ts-expect-error: we’ll add `end` later.
@@ -25311,7 +25311,7 @@ function compiler(options) {
       children: []
     };
   }
-  function text7() {
+  function text8() {
     return {
       type: "text",
       value: ""
@@ -27172,7 +27172,7 @@ function textOf(node2) {
   }
   return "";
 }
-var clean2 = (text7) => text7.replace(/\s+/g, " ").trim();
+var clean2 = (text8) => text8.replace(/\s+/g, " ").trim();
 function hrefOf(node2, context) {
   if (node2.type === "link") return node2.url;
   if (node2.type === "linkReference") {
@@ -27284,13 +27284,13 @@ function trimEdges(nodes) {
   return result;
 }
 function toDescription(nodes) {
-  const { clean: text7, tags } = extractInlineTags_default(
+  const { clean: text8, tags } = extractInlineTags_default(
     clean2(nodes.map(textOf).join(""))
   );
-  if (!text7) return { description: null, descriptionHtml: null, tags };
+  if (!text8) return { description: null, descriptionHtml: null, tags };
   const hast = toHast({ type: "paragraph", children: nodes });
   return {
-    description: text7,
+    description: text8,
     descriptionHtml: hast ? toHtml(hast) : null,
     tags
   };
@@ -27300,10 +27300,10 @@ function readEntry(content3, context) {
   const candidates = nodes.filter(
     (node2) => node2.type === "link" || node2.type === "linkReference"
   );
-  const web = candidates.filter(
+  const web2 = candidates.filter(
     (node2) => resolveUrl(hrefOf(node2, context) ?? "", context.baseUrl)
   );
-  const main2 = web.find((node2) => clean2(textOf(node2))) ?? web[0] ?? candidates[0];
+  const main2 = web2.find((node2) => clean2(textOf(node2))) ?? web2[0] ?? candidates[0];
   if (!main2) {
     const own11 = sanitize(nodes, context);
     const markers22 = takeMarkers(own11, context.markers);
@@ -27347,7 +27347,7 @@ function readEntry(content3, context) {
   }
   if (!title && url) title = new URL(url).hostname.replace(/^www\./, "");
   if (!title) return null;
-  const links2 = web.flatMap((node2) => {
+  const links2 = web2.flatMap((node2) => {
     const href = resolveUrl(hrefOf(node2, context) ?? "", context.baseUrl);
     const label = clean2(textOf(node2)) || clean2(altOf(node2));
     return node2 !== main2 && href && label ? [{ title: label, url: href }] : [];
@@ -27510,7 +27510,7 @@ var DomainV1Schema = external_exports.object({
     }
   }
 });
-var collapse = (text7) => text7.replace(/\s+/g, " ").trim();
+var collapse = (text8) => text8.replace(/\s+/g, " ").trim();
 var comparable = (title) => title.toLowerCase().replace(/:[a-z0-9_+-]+:/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 function toBlocks(tree) {
   const blocks = [{ heading: null, nodes: [] }];
@@ -27710,11 +27710,11 @@ function mdastToDomain(tree, opts) {
     const next = blocks[index2 + 1]?.heading;
     if (isNamed && hasWebLink(heading3) && !structured && !(next && next.depth > heading3.depth)) {
       const entry = readEntry(heading3.children, context);
-      const text7 = nodes.find(
+      const text8 = nodes.find(
         (node2) => node2.type === "paragraph" && textOf(node2).trim() !== ""
       );
       if (entry) {
-        const details = !entry.description && text7?.type === "paragraph" ? describeWith(text7.children, entry) : {};
+        const details = !entry.description && text8?.type === "paragraph" ? describeWith(text8.children, entry) : {};
         parent.entries.push({ ...entry, ...details, format: "heading" });
         continue;
       }
@@ -27827,12 +27827,12 @@ var ISO_639_3_TO_BCP_47 = {
   msa: "ms",
   fas: "fa"
 };
-function detectLanguage(text7, minConfidence = 0.5) {
-  if (!text7 || text7.trim().length < 30) {
+function detectLanguage(text8, minConfidence = 0.5) {
+  if (!text8 || text8.trim().length < 30) {
     return "en";
   }
   try {
-    const results = francAll(text7, { minLength: 3 });
+    const results = francAll(text8, { minLength: 3 });
     if (results.length === 0 || results[0][0] === "und") {
       return "en";
     }
@@ -27913,7 +27913,7 @@ function extractText(node2) {
     return node2.value;
   }
   if ("children" in node2 && Array.isArray(node2.children)) {
-    return node2.children.map((child) => extractText(child)).filter((text7) => text7.length > 0).join("");
+    return node2.children.map((child) => extractText(child)).filter((text8) => text8.length > 0).join("");
   }
   return "";
 }
@@ -27937,7 +27937,7 @@ function parseFrontmatter(yamlContent) {
     return null;
   }
 }
-var collapse2 = (text7) => text7.replace(/\s+/g, " ").trim();
+var collapse2 = (text8) => text8.replace(/\s+/g, " ").trim();
 function findIntroduction(nodes) {
   for (const node2 of nodes) {
     if (node2.type === "heading") return null;
@@ -28004,7 +28004,7 @@ async function markdownToAst(markdown, sourceId) {
     language: frontmatterLanguage
   } = extractMetadata(fullTree, sourceId);
   const language = frontmatterLanguage || detectLanguage(
-    [title, description2].filter((text7) => text7 !== null).join(" ") || markdown
+    [title, description2].filter((text8) => text8 !== null).join(" ") || markdown
   );
   const transformedTree = await processor.run(fullTree);
   return {
@@ -32177,7 +32177,9 @@ var commonSettings = {
   font: external_exports2.enum(FONT_NAMES),
   mode: external_exports2.enum(["light", "dark", "auto"]),
   groupBy: external_exports2.enum(["section", "marker", "none"]),
-  sortBy: external_exports2.enum(["original", "name"])
+  sortBy: external_exports2.enum(["original", "name"]),
+  /** Drawings that show up by themselves near some dates */
+  decorations: external_exports2.boolean()
 };
 
 // src/html.ts
@@ -32197,7 +32199,7 @@ var ENTITIES = {
   '"': "&quot;",
   "'": "&#39;"
 };
-var escapeText = (text7) => text7.replace(/[&<>"']/g, (char) => ENTITIES[char] ?? char);
+var escapeText = (text8) => text8.replace(/[&<>"']/g, (char) => ENTITIES[char] ?? char);
 function toMarkup(value2) {
   if (value2 === false || value2 === null || value2 === void 0) return "";
   if (value2 instanceof Html) return value2.value;
@@ -32688,8 +32690,8 @@ var minimal_default = ':root{--radius: 0;--page: light-dark(#ffffff, #121212);--
 
 // src/themes/minimal.ts
 var row8 = (item, site) => {
-  const text7 = description(item);
-  return html8`<li ${itemAttributes(item, site)}>${link3(item, "link")}${text7 && html8` — <span class="text">${text7}</span>`} ${markerList(item)}</li>`;
+  const text8 = description(item);
+  return html8`<li ${itemAttributes(item, site)}>${link3(item, "link")}${text8 && html8` — <span class="text">${text8}</span>`} ${markerList(item)}</li>`;
 };
 var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row8(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list10(child, site)}</section>`
@@ -32801,7 +32803,7 @@ var links = (group, site) => html8`${group.items.length > 0 && html8`<ul>${group
 )}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${links(child, site)}</section>`
 )}`;
-var widthOf2 = (text7) => [...text7.toUpperCase()].reduce(
+var widthOf2 = (text8) => [...text8.toUpperCase()].reduce(
   (width, letter) => width + (/[MW]/.test(letter) ? 1.25 : /[I\s]/.test(letter) ? 0.5 : 0.9),
   0
 );
@@ -33069,6 +33071,7 @@ var settingsSchema = ({ defaults, extras }) => external_exports2.object({
   mode: commonSettings.mode.default(defaults.mode),
   groupBy: commonSettings.groupBy.default(defaults.groupBy),
   sortBy: commonSettings.sortBy.default(defaults.sortBy),
+  decorations: commonSettings.decorations.default(false),
   ...extras
 }).strict();
 
@@ -33108,8 +33111,8 @@ var toRaw = (url) => url.replace(
   /^https?:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/([^?#]+).*$/i,
   "https://raw.githubusercontent.com/$1/$2"
 );
-var isWebPage = (text7) => /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)?<(?:!doctype html|html[\s>])/i.test(
-  text7
+var isWebPage = (text8) => /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)?<(?:!doctype html|html[\s>])/i.test(
+  text8
 );
 
 // raw:src/client/client.js?raw
@@ -33118,15 +33121,71 @@ var client_default = '(()=>{const b=document.documentElement,f=(e,n=document)=>[
 // raw:src/client/head.js?raw
 var head_default = 'const root=document.documentElement;root.classList.add("js");try{const t=localStorage.getItem("awwwesome:mode");(t==="light"||t==="dark")&&(root.dataset.mode=t)}catch{}';
 
+// raw:src/client/season.js?raw
+var season_default = '{const{dataset:t}=document.documentElement,n=new Date,e=(n.getMonth()+1)*100+n.getDate();t.season||(e>=1001&&e<=1031&&(t.season="halloween"),(e>=1201||e<=106)&&(t.season="christmas"))}';
+
+// raw:src/season.css?raw
+var season_default2 = `.season,.season [data-of]{display:none}@media screen{:root[data-season]{position:relative;min-height:100%}[data-season] .season,[data-season=halloween] [data-of=halloween],[data-season=christmas] [data-of=christmas]{display:block}}.season{position:absolute;inset:0;z-index:2;color:var(--ink);overflow:clip;pointer-events:none}.season svg{display:block}.season-web{position:absolute;top:0;left:0;width:4.5rem;opacity:.35}.season-spider{position:absolute;top:0;left:4.25rem;width:.875rem;transform-origin:top;animation:season-swing 5s ease-in-out infinite alternate}.season-bats{position:absolute;top:.25rem;left:50%;width:8rem;transform:translate(-50%)}.season-end{position:absolute;right:clamp(.5rem,2vw,2rem);bottom:.25rem;display:flex;align-items:end}.season-pumpkin{width:4.5rem}.season-pumpkin+.season-pumpkin{width:3rem;margin-left:-.5rem}.season-tree{width:5rem}.season-ground{position:absolute;inset:auto 0 0;width:100%;height:1.25rem}.season-lights{height:1.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 2Q60 24 120 2Q180 24 240 2' fill='none' stroke='%2364748b' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='11' r='4' fill='%23ef4444'/%3E%3Ccircle cx='60' cy='14' r='4' fill='%2322c55e'/%3E%3Ccircle cx='92' cy='11' r='4' fill='%23facc15'/%3E%3Ccircle cx='148' cy='11' r='4' fill='%233b82f6'/%3E%3Ccircle cx='180' cy='14' r='4' fill='%23ef4444'/%3E%3Ccircle cx='212' cy='11' r='4' fill='%2322c55e'/%3E%3C/svg%3E") repeat-x}.season-snow{position:fixed;inset:0;overflow:clip}.season-snow i{--flake: light-dark(#8aa4c8, #ffffff);position:absolute;inset:-26rem 0 0;background:radial-gradient(circle at 12% 20%,var(--flake) 0 2px,transparent 3px),radial-gradient(circle at 48% 8%,var(--flake) 0 1.5px,transparent 2.5px),radial-gradient(circle at 78% 42%,var(--flake) 0 2.5px,transparent 3.5px),radial-gradient(circle at 30% 66%,var(--flake) 0 1.5px,transparent 2.5px),radial-gradient(circle at 92% 84%,var(--flake) 0 2px,transparent 3px);background-size:26rem 26rem;opacity:.7;animation:season-fall 22s linear infinite}@keyframes season-fall{to{transform:translateY(26rem)}}@keyframes season-swing{0%{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@media(max-width:40rem){.season-spider{display:none}.season-end{zoom:.75}}@media(prefers-reduced-motion:reduce){.season *{animation:none}}`;
+
+// src/season.ts
+var COLORS = { halloween: "#ea580c", christmas: "#15803d" };
+var SEASONS = Object.keys(COLORS);
+var colorVariables = (color2, { surfaces }) => [
+  `--accent:${color2}`,
+  `--on-accent:${textOn(color2)}`,
+  `--accent-ink:light-dark(${readable(color2, surfaces.light)},${readable(color2, surfaces.dark)})`
+];
+var point4 = (radius, step) => {
+  const angle = step * Math.PI / 8;
+  return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+};
+var text7 = (values) => values.map((value2) => value2.toFixed(1)).join(" ");
+var web = [0, 1, 2, 3, 4].map((step) => `M0 0L${text7(point4(150, step))}`).concat(
+  [38, 70, 104, 138].flatMap(
+    (radius) => [0, 1, 2, 3].map(
+      (step) => `M${text7(point4(radius, step))}Q${text7(point4(radius * 0.84, step + 0.5))} ${text7(point4(radius, step + 1))}`
+    )
+  )
+).join("");
+var BAT = "M20 5l2-3 1 3c3-3 8-4 16-3-4 2-6 5-6 8-3-2-6-1-8 1l-5 5-5-5c-2-2-5-3-8-1 0-3-2-6-6-8 8-1 13 0 16 3l1-3z";
+var pumpkin = raw2(
+  '<path d="M46 14c0-6 3-10 8-11l3 5c-3 1-4 3-4 7z" fill="#4d7c0f"/><g fill="#ea580c" stroke="#9a3412" stroke-width="1.5"><ellipse cx="24" cy="45" rx="20" ry="30"/><ellipse cx="76" cy="45" rx="20" ry="30"/><ellipse cx="37" cy="45" rx="20" ry="32"/><ellipse cx="63" cy="45" rx="20" ry="32"/><ellipse cx="50" cy="45" rx="17" ry="33"/></g><path d="M26 40l9-13 9 13zM56 40l9-13 9 13zM20 50l10 5 6-4 7 7 7-6 7 6 7-7 6 4 10-5c-4 14-16 21-30 21s-26-7-30-21z" fill="#1c0a00"/>'
+);
+var halloween = html8`<div data-of="halloween">
+<svg class="season-web" viewBox="0 0 150 150"><path d="${web}" fill="none" stroke="currentColor"/></svg>
+<svg class="season-spider" viewBox="0 0 40 130"><path d="M20 0v98M17 104l-9-6-5 5M17 107l-11-1-4 6M17 111l-9 4-2 8M23 104l9-6 5 5M23 107l11-1 4 6M23 111l9 4 2 8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="101" r="4" fill="currentColor"/><ellipse cx="20" cy="110" rx="6" ry="8" fill="#ea580c" stroke="currentColor" stroke-width="1.4"/></svg>
+<svg class="season-bats" viewBox="0 0 260 44">${[
+  [0, 14, 0.9],
+  [58, 2, 0.7],
+  [108, 16, 1],
+  [166, 0, 0.75],
+  [214, 14, 0.9]
+].map(
+  ([x, y, scale], index2) => html8`<path d="${BAT}" transform="translate(${x ?? 0} ${y ?? 0}) scale(${scale ?? 1})" fill="${index2 % 2 ? "#ea580c" : "currentColor"}"/>`
+)}</svg>
+<div class="season-end"><svg class="season-pumpkin" viewBox="0 0 100 80">${pumpkin}</svg><svg class="season-pumpkin" viewBox="0 0 100 80">${pumpkin}</svg></div>
+</div>`;
+var christmas = html8`<div data-of="christmas">
+<div class="season-lights"></div>
+<div class="season-snow"><i></i></div>
+<div class="season-end"><svg class="season-tree" viewBox="0 0 100 130"><path d="M44 108h12v18H44z" fill="#78350f"/><path d="M50 14l24 34H62l20 30H68l22 32H10l22-32H18l20-30H26z" fill="#15803d"/><path d="M50 14l24 34q-12 5-24 0t-24 0zM38 48h24l6 9q-9 4-18 0t-18 0zM32 78h36l6 9q-12 4-24 0t-24 0z" fill="#f8fafc"/><path d="M50 2l3.5 8 8.5.7-6.5 5.6 2 8.4L50 20l-7.5 4.7 2-8.4L38 10.7l8.5-.7z" fill="#facc15"/><g fill="#dc2626"><circle cx="40" cy="68" r="3.5"/><circle cx="66" cy="98" r="4"/></g><g fill="#facc15"><circle cx="58" cy="71" r="3.5"/><circle cx="32" cy="101" r="4"/></g><circle cx="49" cy="96" r="4" fill="#60a5fa"/></svg></div>
+<svg class="season-ground" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V16Q100 2 220 13T470 12T700 15T930 9T1200 15V30z" fill="#f8fafc" stroke="#cbd5e1" vector-effect="non-scaling-stroke"/></svg>
+</div>`;
+var seasonScript = season_default;
+var seasonCss = (theme) => season_default2 + SEASONS.map(
+  (season) => `:root[data-season=${season}]{${colorVariables(COLORS[season], theme).join(";")}}`
+).join("");
+var seasonLayer = html8`<div class="season" aria-hidden="true">${halloween}${christmas}</div>`;
+
 // src/seo.ts
 var MAX_DESCRIPTION = 160;
 function describe({ title, description: description2, items, sections }) {
-  const text7 = description2?.replace(/\s+/g, " ").trim() || [
+  const text8 = description2?.replace(/\s+/g, " ").trim() || [
     `${title}: ${items.length} links`,
     sections.length > 1 && ` in ${sections.length} sections, such as ${sections.slice(0, 3).map((section2) => section2.title).join(", ")}`
   ].filter(Boolean).join("");
-  if (text7.length <= MAX_DESCRIPTION) return text7;
-  return `${text7.slice(0, MAX_DESCRIPTION).replace(/\s+\S*$/, "")}\u2026`;
+  if (text8.length <= MAX_DESCRIPTION) return text8;
+  return `${text8.slice(0, MAX_DESCRIPTION).replace(/\s+\S*$/, "")}\u2026`;
 }
 function toAddress(url) {
   const address = new URL(url);
@@ -33284,14 +33343,12 @@ var base_default = '*,:before,:after{box-sizing:border-box}:root{color-scheme:li
 async function renderSite(markdown, { theme, settings, title, description: description2, read }, source, fontsBase = "", url) {
   const domain2 = await parseMarkdown(markdown, { source, read });
   const site = toSite(domain2, settings, { title, description: description2 });
-  const { color: color2 } = settings;
+  const { color: color2, decorations } = settings;
   const fonts = [.../* @__PURE__ */ new Set([settings.font, theme.display ?? settings.font])];
   const variables = [
     `--font:${FONTS[settings.font].stack}`,
     `--display:${FONTS[theme.display ?? settings.font].stack}`,
-    `--accent:${color2}`,
-    `--on-accent:${textOn(color2)}`,
-    `--accent-ink:light-dark(${readable(color2, theme.surfaces.light)},${readable(color2, theme.surfaces.dark)})`
+    ...colorVariables(color2, theme)
   ].join(";");
   const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${color2}"/><path d="M9 11h14M9 16h14M9 21h9" stroke="${textOn(color2)}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
   const page = html8`<!doctype html>
@@ -33301,12 +33358,13 @@ async function renderSite(markdown, { theme, settings, title, description: descr
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${seoTags(site, url)}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
-<script>${raw2(head_default)}</script>
-<style>${raw2(fonts.map((font) => fontFaces(font, fontsBase)).join("") + base_default)}:root{${raw2(variables)}}${raw2(theme.css)}</style>
+<script>${raw2(head_default)}${decorations && raw2(seasonScript)}</script>
+<style>${raw2(fonts.map((font) => fontFaces(font, fontsBase)).join("") + base_default)}:root{${raw2(variables)}}${raw2(theme.css)}${decorations && raw2(seasonCss(theme))}</style>
 </head>
 <body>
 ${theme.render(site, settings)}
 ${exportDialog(site)}
+${decorations && seasonLayer}
 <script>${raw2(client_default)}</script>
 </body>
 </html>

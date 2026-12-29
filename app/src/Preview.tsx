@@ -17,7 +17,16 @@ const ANCHORS = `<script>addEventListener('click', (event) => {
 })</script>`;
 
 /** Renders the site with the same file that will be downloaded. */
-export function Preview({ list, yaml }: { list: List; yaml: string }) {
+export function Preview({
+	list,
+	yaml,
+	season,
+}: {
+	list: List;
+	yaml: string;
+	/** The decorations to show, whatever the date */
+	season?: string;
+}) {
 	const [html, setHtml] = useState('');
 	const [problem, setProblem] = useState('');
 	const [isMobile, setIsMobile] = useState(
@@ -37,7 +46,11 @@ export function Preview({ list, yaml }: { list: List; yaml: string }) {
 					new URL('.', location.href).href,
 				);
 				if (!isCurrent) return;
-				setHtml(site.html);
+				setHtml(
+					season
+						? site.html.replace('<html ', `<html data-season="${season}" `)
+						: site.html,
+				);
 				setProblem('');
 			} catch (error) {
 				if (isCurrent) setProblem((error as Error).message);
@@ -47,7 +60,7 @@ export function Preview({ list, yaml }: { list: List; yaml: string }) {
 			isCurrent = false;
 			clearTimeout(timer);
 		};
-	}, [list, yaml]);
+	}, [list, yaml, season]);
 
 	useEffect(() => {
 		if (!frame.current) return;
