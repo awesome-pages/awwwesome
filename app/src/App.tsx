@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { readAddress } from './address';
 import { Configurator } from './Configurator';
 import { type Draft, startDraft } from './draft';
+import { applyExample, findExample } from './examples';
 import { type Bookmarks, Import } from './Import';
 import { describeList, type List, loadList } from './list';
 import { Brand, Problem } from './parts';
+import { Showcase } from './Showcase';
 import { Start } from './Start';
 import { useSession } from './useSession';
 
@@ -28,7 +30,10 @@ interface Work {
 	draft: Draft;
 }
 
-/** Routes: "", "import", "configure" and "configure/<address>". */
+/**
+ * Routes: "", "showcase", "example/<theme>", "import", "configure" and
+ * "configure/<address>".
+ */
 export function App() {
 	const route = useRoute();
 	const [bookmarks, setBookmarks] = useSession<Bookmarks | null>(
@@ -47,6 +52,24 @@ export function App() {
 		},
 		[setWork],
 	);
+
+	const example = findExample(route.match(/^example\/(.+)$/)?.[1] ?? '');
+	useEffect(() => {
+		if (!example) return;
+		let isCurrent = true;
+		setProblem(undefined);
+		loadList(readAddress(example.repository))
+			.then((list) => {
+				if (!isCurrent) return;
+				setWork({ list, draft: applyExample(startDraft(list), example) });
+				// Going back leads to the showcase, and not to the example again
+				location.replace(`#/configure/${list.address}`);
+			})
+			.catch((error) => isCurrent && setProblem(error));
+		return () => {
+			isCurrent = false;
+		};
+	}, [example, setWork]);
 
 	const wanted = route.match(/^configure\/(.+)$/)?.[1];
 	const isMissing = wanted !== undefined && work?.list.address !== wanted;
@@ -81,17 +104,21 @@ export function App() {
 		);
 	}
 
-	if (isMissing) {
+	if (route === 'showcase') return <Showcase onAddress={openAddress} />;
+
+	if (isMissing || example) {
 		return (
 			<main className="wide waiting">
 				<Brand />
 				{problem ? (
 					<>
 						<Problem error={problem} />
-						<a href="#/">Choose another list</a>
+						<a href={example ? './examples' : '#/'}>
+							{example ? 'Back to the showcase' : 'Choose another list'}
+						</a>
 					</>
 				) : (
-					<p>Loading {wanted}…</p>
+					<p>Loading {example?.repository ?? wanted}…</p>
 				)}
 			</main>
 		);

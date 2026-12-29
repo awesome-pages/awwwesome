@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseMarkdown } from '@awesome-pages/parser/core';
 import { JSDOM } from 'jsdom';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -12,6 +12,7 @@ import {
 	within,
 } from '../app/src/bookmarks';
 import { draftToYaml, startDraft } from '../app/src/draft';
+import { applyExample, countOf, EXAMPLES } from '../app/src/examples';
 import { addressToAdd, siteAddress } from '../app/src/github';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
 import {
@@ -19,7 +20,7 @@ import {
 	WORKFLOW_FILE,
 	writeWorkflow,
 } from '../app/src/workflow';
-import { readConfig, renderSite } from '../src';
+import { readConfig, renderSite, themes } from '../src';
 
 beforeAll(() => {
 	globalThis.DOMParser = new JSDOM('').window.DOMParser;
@@ -487,5 +488,32 @@ describe('configuration', () => {
 
 		expect(startDraft({ ...list, existing: readDraft(yaml) })).toEqual(draft);
 		expect(() => readDraft('theme: { name: neon }')).toThrow('neon');
+	});
+});
+
+describe('showcase', () => {
+	it('should have an example of every theme', () => {
+		expect(EXAMPLES.map(({ theme }) => theme).sort()).toEqual(
+			themes.map(({ name }) => name).sort(),
+		);
+	});
+
+	it.each(EXAMPLES)('should have the picture of $title', (example) => {
+		expect(existsSync(`app/public/showcase/${example.theme}.jpg`)).toBe(true);
+		expect(countOf(example)).toBeGreaterThan(0);
+	});
+
+	it('should show the list with the theme and the texts of the example', async () => {
+		const list = await describeList(LIST, 'github:o/r@HEAD:README.md');
+		const draft = applyExample(startDraft(list), {
+			repository: 'o/r',
+			theme: 'wada',
+			title: 'Better',
+		});
+
+		expect(readDraft(draftToYaml(draft, list))).toMatchObject({
+			title: 'Better',
+			theme: 'wada',
+		});
 	});
 });

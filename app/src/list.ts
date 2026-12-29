@@ -107,13 +107,15 @@ async function findReadme(
 	repository: string,
 	folders: Place[],
 ): Promise<Found | null> {
-	const usual = folders.map(({ ref, path }) => ({
-		ref,
-		path: path ? `${path.replace(/\/$/, '')}/README.md` : 'README.md',
-	}));
+	const usual = ['README.md', 'readme.md'].flatMap((name) =>
+		folders.map(({ ref, path }) => ({
+			ref,
+			path: path ? `${path.replace(/\/$/, '')}/${name}` : name,
+		})),
+	);
 	const found = await findFile(repository, usual);
 	if (found) return found;
-	// Another name, such as readme.md: only the API knows which
+	// Another name, such as README.markdown: only the API knows which
 	for (const { ref, path } of folders) {
 		const folder = path.split('/').map(encodeURIComponent).join('/');
 		const readme = await askGitHub(

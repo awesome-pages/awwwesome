@@ -414,6 +414,47 @@ body:has(.footer) #root > * {
 	margin-top: 0.75rem;
 	font-size: 1rem;
 }
+.showcase {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 2rem 1.25rem;
+}
+.showcase > li:first-child {
+	grid-column: 1 / -1;
+}
+.shot {
+	display: block;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	overflow: clip;
+}
+.shot:hover {
+	border-color: var(--accent-ink);
+}
+.shot img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.showcase > li:first-child img {
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+	object-position: top;
+}
+.showcase .bar {
+	align-items: start;
+	margin-top: 0.75rem;
+}
+.showcase h2 {
+	font-size: 1rem;
+}
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	font-size: 0.875rem;
+}
 .waiting {
 	display: grid;
 	justify-items: start;

@@ -130,6 +130,7 @@ export function Problem({ error }: { error: Error }) {
 }
 
 const LINKS = [
+	['Showcase', '#/showcase'],
 	['Example', 'https://awesome-pages.github.io/awesome-list-tools/'],
 	[
 		'How to publish',
@@ -138,6 +139,19 @@ const LINKS = [
 	['GitHub', 'https://github.com/awesome-pages/awwwesome'],
 	['Report a problem', 'https://github.com/awesome-pages/awwwesome/issues'],
 ];
+
+/** The top of the pages that are not the configurator. */
+export function Header() {
+	return (
+		<div className="bar">
+			<Brand />
+			<nav className="links" aria-label="Main">
+				<a href="#/showcase">Showcase</a>
+				<ModeToggle />
+			</nav>
+		</div>
+	);
+}
 
 export function Footer() {
 	return (
