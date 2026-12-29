@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AddressForm } from './AddressForm';
 import { countOf, EXAMPLES, type Example } from './examples';
 import { Footer, Header } from './parts';
@@ -8,6 +9,7 @@ export function Showcase({
 }: {
 	onAddress(input: string): Promise<void>;
 }) {
+	const [address, setAddress] = useState('');
 	return (
 		<>
 			<header className="hero small">
@@ -28,6 +30,8 @@ export function Showcase({
 				<AddressForm
 					title="See your list here"
 					button="Preview my list"
+					address={address}
+					onChange={setAddress}
 					onAddress={onAddress}
 				/>
 				<p className="soft">
@@ -61,7 +65,7 @@ function Card({ example }: { example: Example }) {
 						{countOf(example).toLocaleString('en')} links · {titleOf(theme)}
 					</p>
 				</div>
-				<div className="links">
+				<div className="shortcuts">
 					{site && (
 						<a href={site} aria-label={`Open the site of ${title}`}>
 							Open site

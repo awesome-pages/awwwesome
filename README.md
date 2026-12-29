@@ -1,153 +1,148 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="app/public/logo-dark.svg"><img src="app/public/logo-light.svg" alt="awwwesome" height="40"></picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="app/public/logo-dark.svg">
+    <img src="app/public/logo-light.svg" alt="awwwesome!" width="420">
+  </picture>
+</p>
 
-Turns the README of an awesome list into a website.
+<p align="center">
+  <a href="https://github.com/awesome-pages/awwwesome/actions/workflows/release.yml"><img src="https://github.com/awesome-pages/awwwesome/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="https://github.com/awesome-pages/awwwesome/releases"><img src="https://img.shields.io/github/v/release/awesome-pages/awwwesome?color=db2777" alt="Latest version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0891b2" alt="MIT license"></a>
+  <a href="https://awwwesome.pages.dev"><img src="https://img.shields.io/badge/live-awwwesome.pages.dev-d97706" alt="Live at awwwesome.pages.dev"></a>
+</p>
 
-Try it with your list at [awwwesome.pages.dev](https://awwwesome.pages.dev).
+<p align="center"><strong>Turn an awesome list into a website. Pick a theme, and your README does the rest.</strong></p>
 
-## Publish your list
+<p align="center">
+  <a href="https://awwwesome.pages.dev">Create your site</a> ·
+  <a href="https://awwwesome.pages.dev/#/showcase">See the showcase</a> ·
+  <a href="https://awesome-pages.github.io/awesome-list-tools/">Visit a real one</a> ·
+  <a href="docs/publishing.md">How to publish</a>
+</p>
 
-The [configurator](https://awwwesome.pages.dev) leads you through these steps, with the files already filled in:
+![Sixteen awesome lists, each one in a different theme](docs/images/themes.jpg)
 
-1. In the settings of the repository, open **Pages** and choose **GitHub Actions** as the source.
-2. Add `awwwesome.yml` beside the README. Without it, the site uses the `classic` theme.
-3. Add `.github/workflows/site.yml`, which publishes the site as soon as it is there:
+You keep writing your list in Markdown, as always. awwwesome reads it and publishes a site with
+search, filters and the look you chose. When the list changes, the site changes too.
 
-   ```yaml
-   name: Site
-   on:
-     push:
-       branches: [main]
-       paths: [README.md, awwwesome.yml, .github/workflows/site.yml]
-     pull_request:
-       paths: [README.md, awwwesome.yml, .github/workflows/site.yml]
-     workflow_dispatch:
+- **16 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
+- **Yours in a few clicks:** color, font, light or dark, grouping and order, with a live preview.
+- **No format to learn.** It understands sections, descriptions and markers such as 🔓 and 💰, and turns them into filters.
+- **Published by GitHub.** A GitHub Action updates the site after every change, in GitHub Pages. No server and no account.
+- **Bookmarks in and out.** Start a list from the bookmarks of your browser, and let visitors export the links to theirs.
+- **Ready for search engines:** every link is in the page, with title, description, structured data and sitemap.
+- **Works without JavaScript,** on phones and with the keyboard.
+- **No ads, no trackers, no third-party scripts.**
 
-   permissions:
-     contents: read
-     pages: write
-     id-token: write
-
-   concurrency:
-     group: site-${{ github.ref }}
-
-   jobs:
-     site:
-       runs-on: ubuntu-latest
-       environment: ${{ github.event_name != 'pull_request' && 'github-pages' || '' }}
-       steps:
-         - uses: actions/checkout@v7
-         - uses: awesome-pages/awwwesome@v0
-   ```
-
-From then on, every change to the list updates the site. In pull requests the site is only built, which shows problems before they are merged.
-
-The list can be any Markdown file. Say which one in `awwwesome.yml`, and add it to the `paths` of the workflow:
-
-```yaml
-source: docs/README.md # or the full address of a file, such as https://example.com/list.md
-```
-
-A list that is in another place does not start the workflow when it changes. Add a `schedule` to update the site from time to time.
-
-| Input | Meaning |
+| Choose a theme and see your own list in it | Publish it in three steps |
 | --- | --- |
-| `folder` | Folder with the README and `awwwesome.yml`. The root by default |
-| `url` | Address of the site, if it is not the one of GitHub Pages |
-| `deploy` | `false` only builds the site, in the folder of the output `folder`, to publish it elsewhere |
+| ![The configurator, with the themes on the left and the site on the right](docs/images/configurator.jpg) | ![The three steps to publish, each with a button that opens GitHub](docs/images/publish.jpg) |
 
-## Command line
+| Newspaper | Elements | Arcade |
+| --- | --- | --- |
+| ![Awesome Security as the front page of a newspaper](app/public/showcase/newspaper.jpg) | ![Awesome Astronomy as a periodic table](app/public/showcase/elements.jpg) | ![Awesome Pixel Art as an 8-bit game](app/public/showcase/arcade.jpg) |
 
-> The package is not on npm yet.
+## Table of Contents
 
-```sh
-awwwesome build path/to/the/list --out dist
-```
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Install](#install)
+- [Documentation](#documentation)
+- [Maintainers](#maintainers)
+- [Thanks](#thanks)
+- [Contributing](#contributing)
+- [License](#license)
 
-It writes an `index.html` and its fonts, ready for GitHub Pages or any other host. Every link is in the page itself, so it can be read without JavaScript.
+## Quick start
 
-Visitors can search, filter and export the links, all or only the filtered ones, to a file that Chrome and other browsers import as bookmarks.
+1. Open [awwwesome.pages.dev](https://awwwesome.pages.dev) and paste the address of your list.
+2. Pick a theme and adjust it.
+3. Click **Add to my repository** and follow the three steps. GitHub opens with each file already filled in.
 
-## Settings
-
-Everything is optional. They go in `awwwesome.yml`, beside the README:
+About a minute later your site is live. Everything you chose is in one small file, `awwwesome.yml`,
+beside your README:
 
 ```yaml
 title: Awesome List Tools
-read:
-  hide: [Contents, Contributing]
-  markers:
-    "💻": Command line
-    "🤖": GitHub Action
 theme:
-  name: classic
-  color: "#3B82F6"
+  name: newspaper
+  color: "#0f766e"
 ```
 
-See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-list-tools) and in [its website](https://awesome-pages.github.io/awesome-list-tools/).
+## How it works
 
-`read` says how to understand the list, and `theme` how to show it. They are independent: any theme shows any list.
+```mermaid
+flowchart LR
+  readme["README.md: your list"]
+  yaml["awwwesome.yml: your choices"]
+  subgraph action["GitHub Action"]
+    parser["Parser: Markdown to JSON"]
+    theme["Theme: JSON to HTML"]
+  end
+  pages["GitHub Pages: your site"]
+  app["Configurator: awwwesome.pages.dev"]
 
-### Themes
-
-| Name | Look |
-| --- | --- |
-| `classic` | A grid of cards under a header with search and filters |
-| `guide` | A side menu of sections and one line for each link |
-| `terminal` | A keyboard-driven list with a panel for the details |
-| `poster` | A huge title and a band of solid color for each section |
-| `table` | A table with sortable columns, for long lists |
-| `board` | A board with one column of cards for each section |
-| `columns` | Three panes: sections, links and details |
-| `bento` | Pastel tiles of different sizes, one for each section |
-| `wada` | Vertical strips in a color combination by Sanzo Wada |
-| `minimal` | Only text and blue links, like the first pages of the web |
-| `swiss` | A strict grid with heavy type and numbered sections |
-| `desktop` | A computer of the nineties: folders, windows and a taskbar |
-| `arcade` | An 8-bit game where each section is a level |
-| `newspaper` | A front page with headlines, columns and short news |
-| `elements` | A periodic table where each link is an element |
-| `comic` | A comic book page with panels and speech bubbles |
-
-These settings mean the same in every theme, and each theme has its own defaults:
-
-| Setting | Values |
-| --- | --- |
-| `color` | A hexadecimal color, between quotes |
-| `font` | `system`, `serif`, `tahoma`, `inter`, `plus-jakarta-sans`, `jetbrains-mono`, `archivo`, `press-start-2p`, `playfair-display`, `bangers` |
-| `mode` | `light`, `dark`, `auto` |
-| `groupBy` | `section`, `marker`, `none` |
-| `sortBy` | `original`, `name` |
-
-Some themes have settings of their own: `icon` in `classic` (an emoji) and `bands` in `poster` (a list of colors).
-
-## Search engines
-
-Every theme writes the same title, description, structured data and tags for social networks, one main heading, sections as headings and every link in the page itself.
-
-The canonical address, `sitemap.xml` and `robots.txt` need to know where the site will be:
-
-```sh
-awwwesome build path/to/the/list --out dist --url https://owner.github.io/list/
+  app -->|"writes"| yaml
+  readme --> parser
+  yaml --> parser
+  parser --> theme
+  yaml --> theme
+  theme --> pages
 ```
 
-## Configurator
+- **The list and the look are independent.** Any theme shows any list, and changing the theme never touches your README.
+- **The preview is the real thing.** The configurator and the Action run the same code.
+- **Your list stays yours.** The configurator reads public files from your browser. Bookmarks are never uploaded.
 
-The page in `app` writes `awwwesome.yml` for you. It starts from a public repository or from the bookmarks file that browsers export, which it turns into a `README.md` without sending it anywhere. The preview is made from the same file, and **Add to my repository** opens GitHub with it filled in.
+## Install
 
-```sh
-pnpm app         # http://127.0.0.1:5301
-pnpm app:build   # static files in dist-app
-```
-
-## Development
-
-The list is read by [@awesome-pages/parser](https://github.com/awesome-pages/parser), which for now is linked from `../parser` and has to be built there first.
+There is nothing to install to publish a list. To work on the code you need Node 22 and pnpm 10, and
+for now the [parser](https://github.com/awesome-pages/parser) in the folder beside this one:
 
 ```sh
+git clone https://github.com/awesome-pages/parser.git
+git clone https://github.com/awesome-pages/awwwesome.git
+(cd parser && pnpm install && pnpm build)
+cd awwwesome
 pnpm install
-pnpm test
-pnpm build     # also writes the files of the action, which are committed
-pnpm preview   # the example in every theme, at http://127.0.0.1:5300
 ```
 
-A theme is a file in `src/themes` with its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes.
+| Command | What it does |
+| --- | --- |
+| `pnpm app` | Configurator at `127.0.0.1:5301` |
+| `pnpm preview` | One list in every theme, at `127.0.0.1:5300` |
+| `pnpm test` | Tests (Vitest) |
+| `pnpm lint` · `pnpm typecheck` | Biome and types |
+| `pnpm build` | Command line and GitHub Action |
+
+## Documentation
+
+| Document | What's in it |
+| --- | --- |
+| [Publish your list](docs/publishing.md) | The steps, the workflow and the inputs of the Action |
+| [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 16 themes |
+| [Command line](docs/command-line.md) | Building the site without the Action, and search engines |
+| [Development](docs/development.md) | How the code is organized, and how to make a theme |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+
+## Maintainers
+
+[José Teles](https://github.com/teles)
+
+## Thanks
+
+- The authors of the lists in the showcase. They are previews made from public READMEs, and their authors have no connection with awwwesome.
+- Sanzo Wada, for the color combinations of the `wada` theme.
+- Fonts: Inter, Plus Jakarta Sans, JetBrains Mono, Archivo, Press Start 2P, Playfair Display and Bangers, under the SIL Open Font License, packaged by [Fontsource](https://fontsource.org).
+
+## Contributing
+
+Issues and pull requests are welcome, and a new theme is a great first one. Before opening a pull
+request, run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`, and commit the `action`
+folder that the build writes. Commit messages follow Conventional Commits: versions and the
+[changelog](CHANGELOG.md) come from them.
+
+## License
+
+[MIT](LICENSE) © Awesome Pages. The fonts keep their own license.

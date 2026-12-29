@@ -405,10 +405,47 @@ body:has(.footer) #root > * {
 	gap: 1.5rem 1rem;
 	margin-top: 1rem;
 }
-.gallery img {
+.gallery button {
+	display: block;
 	width: 100%;
+	padding: 0;
+	background: none;
 	border: 1px solid var(--line);
 	border-radius: 0.625rem;
+	overflow: clip;
+}
+.gallery button:hover {
+	border-color: var(--accent-ink);
+}
+.gallery button[aria-pressed="true"] {
+	outline: 3px solid var(--accent-ink);
+	outline-offset: 2px;
+}
+.gallery button[aria-pressed="true"]:focus-visible {
+	outline-color: var(--ink);
+}
+.gallery li:has([aria-pressed="true"]) h3 {
+	color: var(--accent-ink);
+}
+.gallery img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+dialog {
+	width: min(34rem, 100vw - 2rem);
+	padding: 0;
+	background: none;
+	border: 0;
+	color: inherit;
+}
+dialog::backdrop {
+	background: rgb(2 6 23 / 0.7);
+}
+dialog > .icon-button {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
 }
 .gallery h3 {
 	margin-top: 0.75rem;
@@ -448,12 +485,16 @@ body:has(.footer) #root > * {
 .showcase h2 {
 	font-size: 1rem;
 }
-.links {
+.shortcuts {
 	display: flex;
+	flex: none;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.25rem 1rem;
 	font-size: 0.875rem;
+}
+nav.shortcuts {
+	font-size: 1rem;
 }
 .waiting {
 	display: grid;

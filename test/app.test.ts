@@ -356,10 +356,13 @@ describe('add to the repository', () => {
 });
 
 describe('workflow', () => {
-	it('should be the one of the README', () => {
-		const readme = readFileSync('README.md', 'utf8').replace(/^ {3}/gm, '');
+	it('should be the one of the documentation', () => {
+		const guide = readFileSync('docs/publishing.md', 'utf8').replace(
+			/^ {3}/gm,
+			'',
+		);
 
-		expect(readme).toContain(`\`\`\`yaml\n${writeWorkflow()}\`\`\``);
+		expect(guide).toContain(`\`\`\`yaml\n${writeWorkflow()}\`\`\``);
 	});
 
 	it('should follow the branch and the file of the list', () => {
@@ -488,6 +491,23 @@ describe('configuration', () => {
 
 		expect(startDraft({ ...list, existing: readDraft(yaml) })).toEqual(draft);
 		expect(() => readDraft('theme: { name: neon }')).toThrow('neon');
+	});
+});
+
+describe('theme chosen before the list', () => {
+	it.each([
+		[null, 'table', { color: '#123456' }],
+		['table', 'table', { color: '#123456' }],
+		['wada', 'wada', {}],
+	])('should start with %s as %s', async (chosen, theme, settings) => {
+		const list = await describeList(LIST, 'github:o/r@HEAD:README.md');
+		const existing = { theme: 'table', settings: { color: '#123456' } };
+
+		expect(startDraft({ ...list, existing }, chosen)).toMatchObject({
+			theme,
+			settings,
+		});
+		expect(startDraft(list, chosen).theme).toBe(chosen ?? 'classic');
 	});
 });
 

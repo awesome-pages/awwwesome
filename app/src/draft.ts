@@ -11,8 +11,11 @@ export interface Draft {
 	settings: Record<string, unknown>;
 }
 
-export function startDraft(list: List): Draft {
+/** A theme that the person chose wins over the one that the repository has. */
+export function startDraft(list: List, chosen?: string | null): Draft {
 	const { existing } = list;
+	const current = existing?.theme ?? 'classic';
+	const theme = chosen ?? current;
 	const markers = existing?.markers ?? list.markers;
 	return {
 		title: existing?.title ?? list.title,
@@ -22,8 +25,8 @@ export function startDraft(list: List): Draft {
 			label: label === symbol ? '' : label,
 		})),
 		hide: existing?.hide ?? list.hidden,
-		theme: existing?.theme ?? 'classic',
-		settings: existing?.settings ?? {},
+		theme,
+		settings: theme === current ? (existing?.settings ?? {}) : {},
 	};
 }
 

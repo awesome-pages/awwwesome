@@ -1,4 +1,4 @@
-import { type DragEvent, useState } from 'react';
+import { type DragEvent, useRef, useState } from 'react';
 import { themes } from '../../src';
 import { AddressForm } from './AddressForm';
 import { type Collection, readBookmarks } from './bookmarks';
@@ -7,14 +7,27 @@ import { Footer, Header, Problem } from './parts';
 export const titleOf = (name: string) => name[0]?.toUpperCase() + name.slice(1);
 
 export function Start({
+	theme,
+	onTheme,
 	onAddress,
 	onBookmarks,
 }: {
+	theme: string | null;
+	onTheme(theme: string | null): void;
 	onAddress(input: string): Promise<void>;
 	onBookmarks(collection: Collection): void;
 }) {
+	const dialog = useRef<HTMLDialogElement>(null);
+	const [address, setAddress] = useState('');
 	const [isOver, setIsOver] = useState(false);
 	const [problem, setProblem] = useState<Error>();
+
+	const choose = (name: string) => {
+		if (address.trim()) return onTheme(name === theme ? null : name);
+		// A theme does nothing without a list, so this is what comes next
+		onTheme(name);
+		dialog.current?.showModal();
+	};
 
 	const open = async (file: File | undefined) => {
 		if (!file) return;
@@ -54,6 +67,13 @@ export function Start({
 					<AddressForm
 						title="From a list you have"
 						button="Load list"
+						hint={
+							theme
+								? `With the ${titleOf(theme)} theme`
+								: 'A repository, a folder or a .md file'
+						}
+						address={address}
+						onChange={setAddress}
 						onAddress={onAddress}
 					/>
 					<section className="panel">
@@ -94,18 +114,50 @@ export function Start({
 					<ul className="gallery">
 						{themes.map(({ name, description }) => (
 							<li key={name}>
-								<img
-									src={`./themes/${name}.jpg`}
-									alt=""
-									width="640"
-									height="400"
-								/>
-								<h3>{titleOf(name)}</h3>
+								<button
+									type="button"
+									aria-pressed={name === theme}
+									aria-labelledby={`theme-${name}`}
+									onClick={() => choose(name)}
+								>
+									<img
+										src={`./themes/${name}.jpg`}
+										alt=""
+										width="640"
+										height="400"
+									/>
+								</button>
+								<h3 id={`theme-${name}`}>{titleOf(name)}</h3>
 								<p className="soft">{description}</p>
 							</li>
 						))}
 					</ul>
 				</section>
+				{/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes it */}
+				<dialog
+					ref={dialog}
+					aria-label="Address of your list"
+					onClick={({ target, currentTarget }) => {
+						if (target === currentTarget) currentTarget.close();
+					}}
+				>
+					<AddressForm
+						title="Which list is it for?"
+						button="Load list"
+						hint={`With the ${titleOf(theme ?? 'classic')} theme`}
+						address={address}
+						onChange={setAddress}
+						onAddress={onAddress}
+					/>
+					<button
+						type="button"
+						className="icon-button"
+						aria-label="Close"
+						onClick={() => dialog.current?.close()}
+					>
+						×
+					</button>
+				</dialog>
 			</main>
 			<Footer />
 		</>

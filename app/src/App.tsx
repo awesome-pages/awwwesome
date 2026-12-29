@@ -43,11 +43,14 @@ export function App() {
 	const [work, setWork] = useSession<Work | null>('work', null);
 	const [problem, setProblem] = useState<Error>();
 
+	/** Chosen in the first page, before there is a list */
+	const [theme, setTheme] = useState<string | null>(null);
+
 	const openAddress = useCallback(
-		async (input: string) => {
+		async (input: string, theme?: string | null) => {
 			const address = readAddress(input);
 			const list = await loadList(address);
-			setWork({ list, draft: startDraft(list) });
+			setWork({ list, draft: startDraft(list, theme) });
 			location.hash = `#/configure/${address.id}`;
 		},
 		[setWork],
@@ -96,7 +99,7 @@ export function App() {
 											? list.title
 											: work.draft.title,
 								}
-							: startDraft(list);
+							: startDraft(list, theme);
 					setWork({ list, draft });
 					location.hash = '#/configure';
 				}}
@@ -104,7 +107,9 @@ export function App() {
 		);
 	}
 
-	if (route === 'showcase') return <Showcase onAddress={openAddress} />;
+	if (route === 'showcase') {
+		return <Showcase onAddress={(input) => openAddress(input)} />;
+	}
 
 	if (isMissing || example) {
 		return (
@@ -137,7 +142,9 @@ export function App() {
 
 	return (
 		<Start
-			onAddress={openAddress}
+			theme={theme}
+			onTheme={setTheme}
+			onAddress={(input) => openAddress(input, theme)}
 			onBookmarks={(collection) => {
 				// A list made from the previous file no longer matches
 				if (work && !work.list.address) setWork(null);
