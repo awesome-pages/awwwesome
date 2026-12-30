@@ -44,3 +44,52 @@ jobs:
           major="${RELEASE_TAG%%.*}"
           git tag -f "$major" "${RELEASE_TAG}^{commit}"
           git push -f origin "refs/tags/$major"
+
+  # After the release, so that the site never offers what @v0 does not have yet
+  site:
+    name: Publish the configurator
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: awwwesome.pages.dev
+      url: https://awwwesome.pages.dev
+    defaults:
+      run:
+        working-directory: awwwesome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: awwwesome
+          persist-credentials: false
+      # Until parser 1.2.0 is on npm, it is linked from the folder beside this one
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: awesome-pages/parser
+          path: parser
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile && pnpm build
+        working-directory: parser
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm app:build
+      - name: Publish on Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 pages deploy dist-app --project-name awwwesome --branch main
+      # The address takes a while to change after the deploy ends
+      - name: The new version is in the address of the site
+        run: |
+          script=$(grep -oE 'static/index-[^"]+\.js' dist-app/index.html)
+          for _ in $(seq 1 18); do
+            if curl -fsS https://awwwesome.pages.dev/ | grep -qF "$script"; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::awwwesome.pages.dev does not have $script"
+          exit 1
