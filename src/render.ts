@@ -31,6 +31,8 @@ export async function renderSite(
 	url?: string,
 	/** Text of the file named in `theme.file`, which draws the whole page */
 	template = '',
+	/** Text of the file named in `theme.head`: markup of the owner of the site */
+	headMarkup = '',
 ): Promise<RenderedSite> {
 	const { title, description, read } = config;
 	const domain = await parseMarkdown(markdown, { source, read });
@@ -66,7 +68,7 @@ ${seoTags(site, url)}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <script>${raw(head)}${decorations && raw(seasonScript)}</script>
 <style>${raw(fonts.map((font) => fontFaces(font, fontsBase)).join('') + baseCss)}:root{${raw(variables)}}${raw(theme.css)}${decorations && raw(seasonCss(theme))}</style>
-</head>
+${raw(headMarkup)}</head>
 <body>
 ${theme.render(site, settings)}
 ${exportDialog(site)}

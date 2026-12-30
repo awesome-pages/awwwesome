@@ -436,6 +436,24 @@ it('should not run anything written in the list', async () => {
 	).toHaveLength(0);
 });
 
+it('should end the head with the markup of the owner of the site', async () => {
+	const head = '<meta name="mine" content="1">\n<style>a{color:red}</style>\n';
+	const config = readConfig('theme: { head: head.html }');
+	const without = await renderSite(LIST, config, SOURCE);
+	const { html } = await renderSite(
+		LIST,
+		config,
+		SOURCE,
+		'',
+		undefined,
+		'',
+		head,
+	);
+
+	expect(without.html).toContain('</style>\n</head>');
+	expect(html).toBe(without.html.replace('</head>', `${head}</head>`));
+});
+
 describe('configuration', () => {
 	it('should work without a file', () => {
 		const { theme, settings } = readConfig('');
@@ -448,6 +466,7 @@ describe('configuration', () => {
 		['theme: { colour: "#fff" }', "'colour'"],
 		['theme: { groupBy: color }', 'theme.groupBy'],
 		['theme: { name: guide, bands: ["#fff"] }', "'bands'"],
+		['theme: { head: 1 }', 'theme.head'],
 	])('should explain what is wrong in %j', (yaml, message) => {
 		expect(() => readConfig(yaml)).toThrow(message);
 	});
@@ -459,5 +478,9 @@ describe('configuration', () => {
 			color: '#123456',
 			font: 'archivo',
 		});
+		expect(
+			readConfig('theme: { file: mine.html, head: head.html }', 'poster')
+				.settings,
+		).toMatchObject({ name: 'poster', head: 'head.html' });
 	});
 });

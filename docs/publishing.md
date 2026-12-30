@@ -43,7 +43,7 @@ source: docs/README.md # or the full address of a file, such as https://example.
 
 A list that is in another place does not start the workflow when it changes. Add a `schedule` to update the site from time to time.
 
-The file of [your own theme](own-theme.md), if the site has one, also goes in the `paths`.
+The file of [your own theme](own-theme.md) and the one with [your own tags for the head](settings.md#your-own-tags-in-the-head), if the site has them, also go in the `paths`.
 
 ## Inputs of the Action
 

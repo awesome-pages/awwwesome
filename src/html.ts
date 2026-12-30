@@ -34,5 +34,5 @@ export const html = (strings: TemplateStringsArray, ...values: Value[]) =>
 		),
 	);
 
-/** Only for markup produced by this package or by the parser. */
+/** Only for markup of this package, of the parser or of the owner of the site. */
 export const raw = (markup: string) => new Html(markup);

@@ -60,10 +60,11 @@ async function readList(
 	};
 }
 
-async function readTemplate(directory: string, file: string) {
-	const template = path.join(directory, file);
-	return readFile(template, 'utf8').catch(() => {
-		throw new Error(`theme.file: the theme ${template} could not be read`);
+/** A file that the configuration names, and that is beside it. */
+async function readBeside(directory: string, file: string, what: string) {
+	const place = path.join(directory, file);
+	return readFile(place, 'utf8').catch(() => {
+		throw new Error(`${what} ${place} could not be read`);
 	});
 }
 
@@ -95,9 +96,16 @@ export async function build({
 		? await download(toRaw(config.source))
 		: await readList(directory, config.source, repository, folder);
 
-	const template = hasTemplate(config)
-		? await readTemplate(directory, config.theme.file)
-		: undefined;
+	let template: string | undefined;
+	let head: string | undefined;
+	if (hasTemplate(config)) {
+		// A page that the owner wrote already has its head
+		const { file } = config.theme;
+		template = await readBeside(directory, file, 'theme.file: the theme');
+	} else if (config.settings.head) {
+		const file = config.settings.head;
+		head = await readBeside(directory, file, 'theme.head: the file');
+	}
 
 	const site = await renderSite(
 		markdown,
@@ -106,6 +114,7 @@ export async function build({
 		undefined,
 		address,
 		template,
+		head,
 	);
 
 	await mkdir(out, { recursive: true });

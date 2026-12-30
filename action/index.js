@@ -37563,7 +37563,9 @@ var commonSettings = {
   groupBy: external_exports2.enum(["section", "marker", "none"]),
   sortBy: external_exports2.enum(["original", "name"]),
   /** Drawings that show up by themselves near some dates */
-  decorations: external_exports2.boolean()
+  decorations: external_exports2.boolean(),
+  /** A file beside the configuration, with markup for the head of the page */
+  head: external_exports2.string().trim().min(1).optional()
 };
 var templateSettings = external_exports2.object({
   file: external_exports2.string().trim().min(1),
@@ -38434,6 +38436,7 @@ var settingsSchema = ({ defaults, extras }) => external_exports2.object({
   groupBy: commonSettings.groupBy.default(defaults.groupBy),
   sortBy: commonSettings.sortBy.default(defaults.sortBy),
   decorations: commonSettings.decorations.default(false),
+  head: commonSettings.head,
   ...extras
 }).strict();
 
@@ -38664,7 +38667,7 @@ var base_default = '*,:before,:after{box-sizing:border-box}:root{color-scheme:li
 
 // src/render.ts
 init_parts();
-async function renderSite(markdown, config, source, fontsBase = "", url, template = "") {
+async function renderSite(markdown, config, source, fontsBase = "", url, template = "", headMarkup = "") {
   const { title, description: description2, read } = config;
   const domain2 = await parseMarkdown(markdown, { source, read });
   const site = toSite(domain2, config.settings, { title, description: description2 });
@@ -38695,7 +38698,7 @@ ${seoTags(site, url)}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <script>${raw2(head_default)}${decorations && raw2(seasonScript)}</script>
 <style>${raw2(fonts.map((font) => fontFaces(font, fontsBase)).join("") + base_default)}:root{${raw2(variables)}}${raw2(theme.css)}${decorations && raw2(seasonCss(theme))}</style>
-</head>
+${raw2(headMarkup)}</head>
 <body>
 ${theme.render(site, settings)}
 ${exportDialog(site)}
@@ -38742,10 +38745,10 @@ async function readList(directory, file, repository, folder2 = "") {
     source: repository ? `github:${repository}@HEAD:${place}` : `local:${file}`
   };
 }
-async function readTemplate(directory, file) {
-  const template = path2.join(directory, file);
-  return readFile2(template, "utf8").catch(() => {
-    throw new Error(`theme.file: the theme ${template} could not be read`);
+async function readBeside(directory, file, what) {
+  const place = path2.join(directory, file);
+  return readFile2(place, "utf8").catch(() => {
+    throw new Error(`${what} ${place} could not be read`);
   });
 }
 async function download(url) {
@@ -38772,14 +38775,23 @@ async function build({
   const address = url ? toAddress(url) : void 0;
   const config = readConfig(await readFirst2(directory, CONFIG_FILES), theme);
   const { markdown, source } = isRemote(config.source) ? await download(toRaw(config.source)) : await readList(directory, config.source, repository, folder2);
-  const template = hasTemplate(config) ? await readTemplate(directory, config.theme.file) : void 0;
+  let template;
+  let head2;
+  if (hasTemplate(config)) {
+    const { file } = config.theme;
+    template = await readBeside(directory, file, "theme.file: the theme");
+  } else if (config.settings.head) {
+    const file = config.settings.head;
+    head2 = await readBeside(directory, file, "theme.head: the file");
+  }
   const site = await renderSite(
     markdown,
     config,
     source,
     void 0,
     address,
-    template
+    template,
+    head2
   );
   await mkdir(out, { recursive: true });
   await writeFile(path2.join(out, "index.html"), site.html);

@@ -89,3 +89,33 @@ describe('a theme that the owner of the list wrote', () => {
 		expect(html).not.toContain('<ul>\n\n</ul>');
 	});
 });
+
+describe('a file for the head of the page', () => {
+	it('should read the file beside the configuration', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { head: parts/head.html }');
+		await mkdir(path.join(directory, 'parts'));
+		await write('parts/head.html', '<meta name="mine" content="{{ 1 }}">\n');
+
+		expect(await run()).toContain(
+			'</style>\n<meta name="mine" content="{{ 1 }}">\n</head>',
+		);
+	});
+
+	it('should explain that the file could not be read', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { head: head.html }');
+
+		await expect(run()).rejects.toThrow(
+			`theme.head: the file ${path.join(directory, 'head.html')} could not be read`,
+		);
+	});
+
+	it('should leave alone the head of a theme that the owner wrote', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { file: mine.html, head: no.html }');
+		await write('mine.html', '<head></head>{{ site.title }}');
+
+		expect(await run()).toBe('<head></head>L');
+	});
+});

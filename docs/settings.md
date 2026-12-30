@@ -49,7 +49,32 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `groupBy` | `section`, `marker`, `none` |
 | `sortBy` | `original`, `name` |
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
+| `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
 Some themes have settings of their own: `icon` in `classic` (an emoji) and `bands` in `poster` (a list of colors).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
+
+## Your own tags in the head
+
+`head` names an HTML file beside `awwwesome.yml`. What is in it goes at the end of the `<head>` of the page, exactly as it is written:
+
+```yaml
+theme:
+  name: newspaper
+  head: head.html
+```
+
+```html
+<meta name="google-site-verification" content="the code that the search engine gave you">
+<link rel="me" href="https://example.social/@you">
+<style>
+  ::selection { background: gold; }
+</style>
+```
+
+- It is for what a theme does not write: the tag that proves to a search engine that the site is yours, a counter of visits, a style.
+- It comes after the styles of the theme, so a rule of yours wins over one of the theme with the same selector. The class names belong to each theme, and can change in a new version.
+- It stays when you change the theme. The configurator keeps the setting, but its preview does not read the file.
+- Add the file to the `paths` of the [workflow](publishing.md), so that changing it updates the site.
+- A [theme of your own](own-theme.md) already has its head, and does not read this file.

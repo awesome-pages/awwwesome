@@ -51,7 +51,8 @@ export function draftToYaml(draft: Draft, list: List): string {
 			: undefined,
 		hide: same(draft.hide, list.hidden) ? undefined : draft.hide,
 		theme: draft.theme,
-		settings: draft.settings,
+		// Nothing here edits the file for the head: it stays as the repository has it
+		settings: { ...draft.settings, head: list.existing?.settings.head },
 	};
 	return writeConfig(config);
 }

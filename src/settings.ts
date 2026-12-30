@@ -20,12 +20,14 @@ export const commonSettings = {
 	sortBy: z.enum(['original', 'name']),
 	/** Drawings that show up by themselves near some dates */
 	decorations: z.boolean(),
+	/** A file beside the configuration, with markup for the head of the page */
+	head: z.string().trim().min(1).optional(),
 };
 
 export type Settings = z.infer<z.ZodObject<typeof commonSettings>>;
 
-/** What a theme decides. Decorations are always up to the owner. */
-export type ThemeDefaults = Omit<Settings, 'decorations'>;
+/** What a theme decides. Decorations and the head are always up to the owner. */
+export type ThemeDefaults = Omit<Settings, 'decorations' | 'head'>;
 
 /**
  * Settings of a template that the owner of the list wrote. Only the ones

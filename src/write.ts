@@ -20,6 +20,7 @@ const COMMON = [
 	'groupBy',
 	'sortBy',
 	'decorations',
+	'head',
 ] as const;
 
 /** Writes awwwesome.yml with only what differs from the defaults. */

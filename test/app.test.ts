@@ -308,6 +308,27 @@ describe('loading', () => {
 		);
 	});
 
+	it('should keep the file for the head, which is not chosen here', async () => {
+		serve({
+			[`${RAW}/HEAD/README.md`]: TEXT,
+			[`${RAW}/HEAD/awwwesome.yml`]:
+				'theme: {name: guide, mode: dark, head: head.html}',
+		});
+		const list = await load('o/r');
+		const draft = startDraft(list);
+
+		expect(draftToYaml(draft, list)).toBe(
+			'theme:\n  name: guide\n  mode: dark\n  head: head.html\n',
+		);
+		// Another theme and the button that clears the settings start from nothing
+		expect(draftToYaml(startDraft(list, 'table'), list)).toBe(
+			'theme:\n  name: table\n  head: head.html\n',
+		);
+		expect(draftToYaml({ ...draft, settings: {} }, list)).toBe(
+			'theme:\n  name: guide\n  head: head.html\n',
+		);
+	});
+
 	it('should read a file of another website', async () => {
 		const url = 'https://example.com/list.md';
 		serve({ [url]: TEXT });
