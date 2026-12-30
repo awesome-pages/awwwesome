@@ -75,9 +75,11 @@ export const EXAMPLES: Example[] = [
 		description: 'Everything about pixel art',
 	},
 	{
-		repository: 'teles/awesome-seo',
+		repository: 'klaufel/awesome-design-systems',
 		theme: 'swiss',
-		title: 'Awesome SEO',
+		title: 'Awesome Design Systems',
+		description:
+			'Tokens, pattern libraries, tools and guides for design systems',
 	},
 	{
 		repository: 'teles/awesome-click-and-use',
