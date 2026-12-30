@@ -32,6 +32,8 @@ pnpm app         # http://127.0.0.1:5301
 pnpm app:build   # static files in dist-app
 ```
 
+Every push to `main` publishes it on Cloudflare Pages, after the release. The [workflow](../.github/workflows/release.yml) needs two secrets in the repository: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, a token with only the permission **Cloudflare Pages: Edit**.
+
 ## Pictures
 
 They need Chrome and macOS, after `pnpm build`:
