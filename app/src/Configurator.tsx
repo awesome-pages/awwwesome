@@ -363,6 +363,7 @@ export function Configurator({
 			<Preview
 				list={list}
 				yaml={yaml}
+				mode={settings.mode}
 				season={settings.decorations ? season : undefined}
 			/>
 

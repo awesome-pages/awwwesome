@@ -1,29 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Settings } from '../../src';
 import { readConfig, renderSite } from '../../src';
+import { FRAME_SCRIPT, type Mode, readMode, withView } from './frame';
 import type { List } from './list';
 
 /** Below this width the themes change to their layout for small screens */
 const DESKTOP = 1280;
 const MOBILE = 390;
 
-/** In a page without an address, following "#section" would leave the page */
-const ANCHORS = `<script>addEventListener('click', (event) => {
-	const link = event.target.closest('a[href^="#"]');
-	if (!link) return;
-	event.preventDefault();
-	const target = document.getElementById(link.hash.slice(1));
-	// scrollIntoView would also scroll the page around the preview
-	if (target) scrollTo(0, target.getBoundingClientRect().top + scrollY - 24);
-})</script>`;
-
 /** Renders the site with the same file that will be downloaded. */
 export function Preview({
 	list,
 	yaml,
+	mode,
 	season,
 }: {
 	list: List;
 	yaml: string;
+	/** The one in the settings of the site */
+	mode: Settings['mode'];
 	/** The decorations to show, whatever the date */
 	season?: string;
 }) {
@@ -34,6 +29,24 @@ export function Preview({
 	);
 	const [size, setSize] = useState({ width: DESKTOP, height: 800 });
 	const frame = useRef<HTMLDivElement>(null);
+	const page = useRef<HTMLIFrameElement>(null);
+	/** Not a state, because the preview already shows it when it changes */
+	const chosenMode = useRef<Mode>(undefined);
+
+	useEffect(() => {
+		const listen = ({ source, data }: MessageEvent) => {
+			if (source !== page.current?.contentWindow) return;
+			chosenMode.current = readMode(data) ?? chosenMode.current;
+		};
+		window.addEventListener('message', listen);
+		return () => window.removeEventListener('message', listen);
+	}, []);
+
+	// The last choice wins, and this has to come before the page is made
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only when it changes
+	useEffect(() => {
+		chosenMode.current = undefined;
+	}, [mode]);
 
 	useEffect(() => {
 		let isCurrent = true;
@@ -46,11 +59,7 @@ export function Preview({
 					new URL('.', location.href).href,
 				);
 				if (!isCurrent) return;
-				setHtml(
-					season
-						? site.html.replace('<html ', `<html data-season="${season}" `)
-						: site.html,
-				);
+				setHtml(withView(site.html, { season, mode: chosenMode.current }));
 				setProblem('');
 			} catch (error) {
 				if (isCurrent) setProblem((error as Error).message);
@@ -110,7 +119,8 @@ export function Preview({
 				{/* Lists are written by third parties: the page gets no access to this one */}
 				<iframe
 					title="Preview of the site"
-					srcDoc={html && html + ANCHORS}
+					ref={page}
+					srcDoc={html && html + FRAME_SCRIPT}
 					sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
 					style={{
 						width,
