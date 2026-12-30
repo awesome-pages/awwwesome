@@ -25,11 +25,10 @@ export const EXAMPLES: Example[] = [
 		site: 'https://awesome-pages.github.io/awesome-list-tools/',
 	},
 	{
-		repository: 'pengqun/awesome-documentation',
+		repository: 'MyHoneyBadger/awesome-github-wiki',
 		theme: 'guide',
-		title: 'Awesome Documentation',
-		description:
-			'Templates, tools, guides and examples for software documentation',
+		title: 'Awesome GitHub Wiki',
+		description: 'Guides, tools and examples for documentation in GitHub wikis',
 	},
 	{
 		repository: 'GoekeLab/awesome-nanopore',
