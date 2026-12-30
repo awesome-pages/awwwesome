@@ -11,7 +11,7 @@ export const build = (...args) =>
 	run(process.execPath, 'dist/cli.js', 'build', ...args);
 
 /** Saves a picture of the first screen of a site, as JPEG. */
-export function takePicture(site, file, width, height) {
+export function takePicture(site, file, width, height, screen = '1280,800') {
 	const picture = path.join(site, 'picture.png');
 	run(
 		CHROME,
@@ -20,7 +20,7 @@ export function takePicture(site, file, width, height) {
 		'--hide-scrollbars',
 		'--allow-file-access-from-files',
 		'--virtual-time-budget=4000',
-		'--window-size=1280,800',
+		`--window-size=${screen}`,
 		`--screenshot=${picture}`,
 		`file://${path.join(site, 'index.html')}`,
 	);

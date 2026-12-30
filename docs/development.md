@@ -38,6 +38,6 @@ They need Chrome and macOS, after `pnpm build`:
 
 ```sh
 node scripts/thumbnails.mjs   # the themes, in the first page
-node scripts/showcase.mjs     # the lists of the showcase, as they are on GitHub now
+node scripts/showcase.mjs     # the lists of the showcase, as they are on GitHub now, and the picture of the README
 node scripts/logo.mjs         # logo, icons and the image of shared links
 ```

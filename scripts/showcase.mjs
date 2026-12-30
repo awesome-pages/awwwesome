@@ -1,10 +1,36 @@
-// Takes the pictures of the showcase, with the lists as they are on GitHub now.
+// Takes the pictures of the showcase, with the lists as they are on GitHub now,
+// and puts all of them together in the one of the README.
 // Needs Chrome and, to resize them, macOS: node scripts/showcase.mjs [theme...]
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
 import { build, takePicture } from './picture.mjs';
+
+/** From the ones that differ the most to the most common ones */
+const ORDER = [
+	...['newspaper', 'comic', 'elements', 'wada'],
+	...['arcade', 'desktop', 'swiss', 'bento'],
+	...['terminal', 'poster', 'guide', 'columns'],
+	...['classic', 'board', 'table', 'minimal'],
+];
+
+async function takeAll(folder) {
+	const images = ORDER.map((theme) => {
+		const file = path.resolve(`app/public/showcase/${theme}.jpg`);
+		return `<img src="${pathToFileURL(file)}">`;
+	});
+	await mkdir(folder);
+	await writeFile(
+		path.join(folder, 'index.html'),
+		`<style>
+			body { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 0; padding: 24px; background: #0b1120 }
+			img { width: 100%; aspect-ratio: 8 / 5; border-radius: 12px; display: block }
+		</style>${images.join('')}`,
+	);
+	takePicture(folder, 'docs/images/themes.jpg', 1800, 1162, '1800,1162');
+}
 
 const wanted = process.argv.slice(2);
 const folder = await mkdtemp(path.join(tmpdir(), 'awwwesome-'));
@@ -43,6 +69,7 @@ try {
 		links[repository] = html.match(/<\w+ [^>]*data-item\b/g)?.length ?? 0;
 		console.log(theme, repository, links[repository]);
 	}
+	await takeAll(path.join(folder, 'all'));
 	await writeFile(
 		'app/src/examples.json',
 		`${JSON.stringify(links, null, '\t')}\n`,
