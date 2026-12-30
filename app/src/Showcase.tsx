@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AddressForm } from './AddressForm';
 import { countOf, EXAMPLES, type Example } from './examples';
 import { Footer, Header } from './parts';
+import { routeTo } from './route';
 import { titleOf } from './Start';
 
 export function Showcase({
@@ -36,7 +37,8 @@ export function Showcase({
 				/>
 				<p className="soft">
 					These are previews made from public lists. Except for Awesome List
-					Tools, their authors have no connection with awwwesome.
+					Tools and Awesome Click and Use, their authors have no connection with
+					awwwesome.
 				</p>
 			</main>
 			<Footer />
@@ -46,7 +48,7 @@ export function Showcase({
 
 function Card({ example }: { example: Example }) {
 	const { repository, theme, title, site } = example;
-	const route = `#/example/${theme}`;
+	const route = `#/${routeTo({ address: repository, theme })}`;
 	return (
 		<li>
 			<a className="shot" href={site ?? route}>

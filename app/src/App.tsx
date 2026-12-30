@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { readAddress } from './address';
 import { Configurator } from './Configurator';
 import { type Draft, startDraft } from './draft';
@@ -6,36 +6,35 @@ import { applyExample, findExample } from './examples';
 import { type Bookmarks, Import } from './Import';
 import { describeList, type List, loadList } from './list';
 import { Brand, Problem } from './parts';
+import { readTarget, routeTo, useRoute } from './route';
 import { Showcase } from './Showcase';
 import { Start } from './Start';
 import { useSession } from './useSession';
-
-const readRoute = () => location.hash.replace(/^#\/?/, '');
-
-function useRoute() {
-	const [route, setRoute] = useState(readRoute);
-	useEffect(() => {
-		const update = () => {
-			setRoute(readRoute());
-			window.scrollTo(0, 0);
-		};
-		window.addEventListener('hashchange', update);
-		return () => window.removeEventListener('hashchange', update);
-	}, []);
-	return route;
-}
 
 interface Work {
 	list: List;
 	draft: Draft;
 }
 
+const routeOf = ({ list, draft }: Work) =>
+	routeTo({ address: list.address ?? '', theme: draft.theme });
+
+async function loadWork(input: string, theme?: string | null): Promise<Work> {
+	const list = await loadList(readAddress(input));
+	const draft = startDraft(list, theme);
+	const example = findExample(draft.theme);
+	// The same as in the picture of the showcase
+	return example?.repository === list.address && !list.existing
+		? { list, draft: applyExample(draft, example) }
+		: { list, draft };
+}
+
 /**
- * Routes: "", "showcase", "example/<theme>", "import", "configure" and
- * "configure/<address>".
+ * Routes: "", "showcase", "import", "configure", for bookmarks, and
+ * "configure/<address>?theme=<theme>". "example/<theme>" leads to the last one.
  */
 export function App() {
-	const route = useRoute();
+	const [route, replace] = useRoute();
 	const [bookmarks, setBookmarks] = useSession<Bookmarks | null>(
 		'bookmarks',
 		null,
@@ -46,41 +45,49 @@ export function App() {
 	/** Chosen in the first page, before there is a list */
 	const [theme, setTheme] = useState<string | null>(null);
 
-	const openAddress = useCallback(
-		async (input: string, theme?: string | null) => {
-			const address = readAddress(input);
-			const list = await loadList(address);
-			setWork({ list, draft: startDraft(list, theme) });
-			location.hash = `#/configure/${address.id}`;
-		},
-		[setWork],
-	);
+	const openAddress = async (input: string, theme?: string | null) => {
+		const next = await loadWork(input, theme);
+		setWork(next);
+		location.hash = `#/${routeOf(next)}`;
+	};
 
 	const example = findExample(route.match(/^example\/(.+)$/)?.[1] ?? '');
 	useEffect(() => {
 		if (!example) return;
+		const { repository: address, theme } = example;
+		replace(routeTo({ address, theme }));
+	}, [example, replace]);
+
+	const target = readTarget(route);
+	const wanted = target?.address;
+	const wantedTheme = target?.theme;
+	const isMissing = wanted !== undefined && work?.list.address !== wanted;
+	useEffect(() => {
+		if (!isMissing || !wanted) return;
 		let isCurrent = true;
 		setProblem(undefined);
-		loadList(readAddress(example.repository))
-			.then((list) => {
+		loadWork(wanted, wantedTheme)
+			.then((next) => {
 				if (!isCurrent) return;
-				setWork({ list, draft: applyExample(startDraft(list), example) });
-				// Going back leads to the showcase, and not to the example again
-				location.replace(`#/configure/${list.address}`);
+				setWork(next);
+				replace(routeOf(next));
 			})
 			.catch((error) => isCurrent && setProblem(error));
 		return () => {
 			isCurrent = false;
 		};
-	}, [example, setWork]);
+	}, [isMissing, wanted, wantedTheme, setWork, replace]);
 
-	const wanted = route.match(/^configure\/(.+)$/)?.[1];
-	const isMissing = wanted !== undefined && work?.list.address !== wanted;
+	// The list was already open: the link only changes its theme
+	const isOpen = wanted !== undefined && !isMissing;
 	useEffect(() => {
-		if (!isMissing || !wanted) return;
-		setProblem(undefined);
-		openAddress(wanted).catch(setProblem);
-	}, [isMissing, wanted, openAddress]);
+		if (!isOpen || !work || wantedTheme === work.draft.theme) return;
+		if (wantedTheme) {
+			setWork({ ...work, draft: { ...work.draft, theme: wantedTheme } });
+		} else {
+			replace(routeOf(work));
+		}
+	}, [isOpen, work, wantedTheme, setWork, replace]);
 
 	if (route === 'import' && bookmarks) {
 		return (
@@ -118,12 +125,10 @@ export function App() {
 				{problem ? (
 					<>
 						<Problem error={problem} />
-						<a href={example ? './examples' : '#/'}>
-							{example ? 'Back to the showcase' : 'Choose another list'}
-						</a>
+						<a href="#/">Choose another list</a>
 					</>
 				) : (
-					<p>Loading {example?.repository ?? wanted}…</p>
+					<p>Loading {wanted}…</p>
 				)}
 			</main>
 		);
@@ -135,7 +140,14 @@ export function App() {
 				key={work.list.address ?? 'bookmarks'}
 				list={work.list}
 				draft={work.draft}
-				onChange={(draft) => setWork({ ...work, draft })}
+				onChange={(draft) => {
+					const next = { ...work, draft };
+					setWork(next);
+					// The address in the browser can always be shared
+					if (work.list.address && draft.theme !== work.draft.theme) {
+						replace(routeOf(next));
+					}
+				}}
 			/>
 		);
 	}
