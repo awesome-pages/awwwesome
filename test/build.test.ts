@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -52,5 +52,40 @@ describe('the source of the list', () => {
 		vi.stubGlobal('fetch', async () => answer);
 
 		await expect(run()).rejects.toThrow(message);
+	});
+});
+
+describe('a theme that the owner of the list wrote', () => {
+	it('should read the template beside the configuration', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { file: themes/mine.html }');
+		await mkdir(path.join(directory, 'themes'));
+		await write('themes/mine.html', '<h1>{{ site.title }}</h1>{% seo %}');
+
+		const html = await run({ repository: 'o/r', url: 'https://example.com' });
+
+		expect(html).toContain('<h1>L</h1><title>L</title>');
+		expect(html).toContain(
+			'<link rel="canonical" href="https://example.com/">',
+		);
+	});
+
+	it('should explain that the template could not be read', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { file: theme.html }');
+
+		await expect(run({ repository: 'o/r' })).rejects.toThrow(
+			`theme.file: the theme ${path.join(directory, 'theme.html')} could not be read`,
+		);
+	});
+
+	it('should keep the example of the documentation working', async () => {
+		const out = path.join(directory, 'out');
+		const { links } = await build({ directory: 'examples/own-theme', out });
+		const html = await readFile(path.join(out, 'index.html'), 'utf8');
+
+		expect(html).toContain('<h1>Awesome List Tools</h1>');
+		expect(html.match(/<li>/g)).toHaveLength(links);
+		expect(html).not.toContain('<ul>\n\n</ul>');
 	});
 });

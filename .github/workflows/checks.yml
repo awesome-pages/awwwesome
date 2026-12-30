@@ -56,3 +56,13 @@ jobs:
           grep -q '<link rel="canonical" href="https://example.com/list/">' "$SITE/index.html"
           test -s "$SITE/sitemap.xml"
           ls "$SITE"/fonts/*.woff2
+      - uses: ./awwwesome
+        id: own
+        with:
+          folder: awwwesome/examples/own-theme
+          deploy: false
+      - name: The action draws the theme of an owner
+        env:
+          SITE: ${{ steps.own.outputs.folder }}
+        working-directory: .
+        run: grep -q '<h1>Awesome List Tools</h1>' "$SITE/index.html"

@@ -126,6 +126,7 @@ pnpm install
 | --- | --- |
 | [Publish your list](docs/publishing.md) | The steps, the workflow and the inputs of the Action |
 | [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 16 themes |
+| [Your own theme](docs/own-theme.md) | A page that you write in HTML, and the data it reads |
 | [Command line](docs/command-line.md) | Building the site without the Action, and search engines |
 | [Development](docs/development.md) | How the code is organized, and how to make a theme |
 | [Changelog](CHANGELOG.md) | What changed in each version |

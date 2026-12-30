@@ -35,7 +35,11 @@ export interface Group {
 	count: number;
 }
 
-export interface Site {
+/**
+ * What a theme draws. The templates of other people read it too, as `site`,
+ * so it only receives new fields: changing or removing one is a SiteV2.
+ */
+export interface SiteV1 {
 	title: string;
 	description?: string;
 	language: string;
@@ -48,6 +52,9 @@ export interface Site {
 	/** Markers worth filtering by */
 	markers: Marker[];
 }
+
+/** The version that the themes of this package draw */
+export type Site = SiteV1;
 
 const MAX_FILTERS = 12;
 

@@ -32,6 +32,9 @@ importers:
       '@fontsource/press-start-2p':
         specifier: ^6.0.0
         version: 6.0.0
+      liquidjs:
+        specifier: ^10.31.2
+        version: 10.31.2
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -662,6 +665,10 @@ packages:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
 
+  commander@10.0.1:
+    resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
+    engines: {node: '>=14'}
+
   commander@4.1.1:
     resolution: {integrity: sha512-NOKm8xhkzAjzFx8B2v5OAHT+u5pRQc2UCa2Vq9jYL/31o2wi9mxBA7LIFs3sV5VSC49z6pEhfbMULvShKj26WA==}
     engines: {node: '>= 6'}
@@ -828,6 +835,11 @@ packages:
 
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
+
+  liquidjs@10.31.2:
+    resolution: {integrity: sha512-lF2lYLO7N3VwYmaPiKnrsK05KRuBjOt+LnUC/Old5E6vLFXyMzTq2sNUQjfGa15r82wq7DtmmZgxMhBBsGrZnw==}
+    engines: {node: '>=16'}
+    hasBin: true
 
   load-tsconfig@0.2.5:
     resolution: {integrity: sha512-IXO6OCs9yg8tMKzfPZ1YmheJbZCiEsnBdcB03l0OcfK9prKnJb96siuHCr5Fl37/yo9DnKU+TLpxzTUspw9shg==}
@@ -1513,6 +1525,8 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
+  commander@10.0.1: {}
+
   commander@4.1.1: {}
 
   confbox@0.1.8: {}
@@ -1679,6 +1693,10 @@ snapshots:
   lilconfig@3.1.5: {}
 
   lines-and-columns@1.2.4: {}
+
+  liquidjs@10.31.2:
+    dependencies:
+      commander: 10.0.1
 
   load-tsconfig@0.2.5: {}
 

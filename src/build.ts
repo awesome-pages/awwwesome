@@ -1,7 +1,7 @@
 import { access, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readConfig } from './config';
+import { hasTemplate, readConfig } from './config';
 import type { FontFile } from './fonts';
 import { isRemote, isWebPage, toRaw } from './remote';
 import { renderSite } from './render';
@@ -60,6 +60,13 @@ async function readList(
 	};
 }
 
+async function readTemplate(directory: string, file: string) {
+	const template = path.join(directory, file);
+	return readFile(template, 'utf8').catch(() => {
+		throw new Error(`theme.file: the theme ${template} could not be read`);
+	});
+}
+
 async function download(url: string) {
 	const response = await fetch(url).catch(() => {
 		throw new Error(`source: ${url} did not answer`);
@@ -88,7 +95,18 @@ export async function build({
 		? await download(toRaw(config.source))
 		: await readList(directory, config.source, repository, folder);
 
-	const site = await renderSite(markdown, config, source, undefined, address);
+	const template = hasTemplate(config)
+		? await readTemplate(directory, config.theme.file)
+		: undefined;
+
+	const site = await renderSite(
+		markdown,
+		config,
+		source,
+		undefined,
+		address,
+		template,
+	);
 
 	await mkdir(out, { recursive: true });
 	await writeFile(path.join(out, 'index.html'), site.html);

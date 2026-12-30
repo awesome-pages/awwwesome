@@ -1,0 +1,12 @@
+# A site drawn by theme.html instead of one of the themes: docs/own-theme.md
+source: ../awesome-list-tools/README.md
+read:
+  hide: [Contents, Contributing]
+  markers:
+    "💻": Command line
+    "🤖": GitHub Action
+    "🌐": Website
+    "📋": Template
+theme:
+  file: theme.html
+  accent: "#0f766e"

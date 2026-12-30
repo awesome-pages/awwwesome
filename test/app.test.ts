@@ -295,6 +295,19 @@ describe('loading', () => {
 		expect(list.notice).toContain('made from README.md');
 	});
 
+	it('should warn when the site of the repository has its own theme', async () => {
+		serve({
+			[`${RAW}/HEAD/README.md`]: TEXT,
+			[`${RAW}/HEAD/awwwesome.yml`]: 'title: Mine\ntheme: {file: theme.html}',
+		});
+		const list = await load('o/r');
+
+		expect(list.notice).toContain('its own theme, theme.html');
+		expect(draftToYaml(startDraft(list), list)).toBe(
+			'title: Mine\ntheme:\n  name: classic\n',
+		);
+	});
+
 	it('should read a file of another website', async () => {
 		const url = 'https://example.com/list.md';
 		serve({ [url]: TEXT });

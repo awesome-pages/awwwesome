@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!action"]
+		"includes": ["**", "!action", "!examples/**/*.html"]
 	},
 	"assist": {
 		"enabled": true

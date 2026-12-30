@@ -2,7 +2,7 @@ import { parseMarkdown } from '@awesome-pages/parser/core';
 import client from './client/client.js?raw';
 import head from './client/head.js?raw';
 import { textOn } from './color';
-import type { Config } from './config';
+import { type Config, hasTemplate } from './config';
 import { FONTS, type FontFile, fontFaces, fontFiles } from './fonts';
 import { html, raw } from './html';
 import { colorVariables, seasonCss, seasonLayer, seasonScript } from './season';
@@ -22,17 +22,32 @@ export interface RenderedSite {
 /** Turns the text of a list into a page. Runs in Node.js and in the browser. */
 export async function renderSite(
 	markdown: string,
-	{ theme, settings, title, description, read }: Config,
+	config: Config,
 	/** Such as "github:owner/repository@HEAD:README.md" */
 	source: string,
 	/** Address of the folder with the fonts, when it is not beside the page */
 	fontsBase = '',
 	/** Address where the site will be, for search engines */
 	url?: string,
+	/** Text of the file named in `theme.file`, which draws the whole page */
+	template = '',
 ): Promise<RenderedSite> {
+	const { title, description, read } = config;
 	const domain = await parseMarkdown(markdown, { source, read });
-	const site = toSite(domain, settings, { title, description });
+	const site = toSite(domain, config.settings, { title, description });
 
+	if (hasTemplate(config)) {
+		// Only these sites load the engine of the templates
+		const { renderTemplate } = await import('./template');
+		const data = { site, settings: config.settings };
+		return {
+			html: renderTemplate(template, data, url),
+			fonts: [],
+			links: site.items.length,
+		};
+	}
+
+	const { theme, settings } = config;
 	const { color, decorations } = settings;
 	const fonts = [...new Set([settings.font, theme.display ?? settings.font])];
 	const variables = [

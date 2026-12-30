@@ -26,3 +26,17 @@ export type Settings = z.infer<z.ZodObject<typeof commonSettings>>;
 
 /** What a theme decides. Decorations are always up to the owner. */
 export type ThemeDefaults = Omit<Settings, 'decorations'>;
+
+/**
+ * Settings of a template that the owner of the list wrote. Only the ones
+ * that shape the data are checked: the others are for the template to read.
+ */
+export const templateSettings = z
+	.object({
+		file: z.string().trim().min(1),
+		groupBy: commonSettings.groupBy.default('section'),
+		sortBy: commonSettings.sortBy.default('original'),
+	})
+	.passthrough();
+
+export type TemplateSettings = z.infer<typeof templateSettings>;

@@ -43,9 +43,10 @@ export default defineConfig([
 		target: 'node20',
 		noExternal: [/./],
 		splitting: false,
-		// Some of the packages inside still ask for "require"
+		// Some of the packages inside still ask for "require". The name is
+		// one that none of them uses, as they are all in the same file
 		banner: {
-			js: "import { createRequire } from 'node:module';const require = createRequire(import.meta.url);",
+			js: "import { createRequire as requireFrom } from 'node:module';const require = requireFrom(import.meta.url);",
 		},
 		esbuildPlugins,
 	},

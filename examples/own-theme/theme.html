@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<style>
+:root {
+	color-scheme: light dark;
+	--accent: {{ settings.accent | default: "#0969da" }};
+}
+body {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 3rem 1.25rem;
+	font: 1rem/1.6 system-ui, sans-serif;
+}
+a {
+	/* Closer to the text, so that one color reads well in both modes */
+	color: color-mix(in srgb, var(--accent) 70%, currentColor);
+}
+h1 {
+	margin: 0;
+	font-size: 2.5rem;
+	line-height: 1.1;
+}
+h2,
+h3,
+h4 {
+	margin: 2.5rem 0 0.5rem;
+}
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+li {
+	padding: 0.625rem 0;
+	border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+li a {
+	font-weight: 600;
+}
+li p {
+	margin: 0;
+}
+.facts,
+li p {
+	opacity: 0.75;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>{{ site.title }}</h1>
+{% if site.description %}<p>{{ site.description }}</p>{% endif %}
+<p class="facts">{{ site.items.size }} links{% if site.repository %} · <a href="https://github.com/{{ site.repository }}">View on GitHub</a>{% endif %}</p>
+</header>
+<main>
+{% comment %} Every section, whatever its level, with "depth" from 0 {% endcomment %}
+{% assign groups = site.groups | flatten %}
+{% for group in groups %}
+{% assign level = group.depth | plus: 2 | at_most: 4 %}
+<section id="{{ group.id }}">
+<h{{ level }}>{{ group.title }}</h{{ level }}>
+{% if group.items.size > 0 %}
+<ul>
+{% for item in group.items %}
+<li>
+<a href="{{ item.url }}">{{ item.title }}</a>
+{% for marker in item.markers %}<span title="{{ marker.label }}">{{ marker.symbol }}</span> {% endfor %}
+{{ item.descriptionHtml | raw }}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

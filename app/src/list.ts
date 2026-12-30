@@ -291,6 +291,14 @@ function withFile(list: List, branch: string, file: Existing | null): List {
 			notice: `This repository already has a site made from ${current}. Updating its awwwesome.yml changes the site to ${list.path}.`,
 		};
 	}
+	const { file: template } = file.draft.settings;
+	if (typeof template === 'string') {
+		return {
+			...base,
+			existing: file.draft,
+			notice: `This repository draws its site with its own theme, ${template}. Updating its awwwesome.yml changes the site to the theme chosen here.`,
+		};
+	}
 	return { ...base, existing: file.draft };
 }
 

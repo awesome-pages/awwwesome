@@ -11,6 +11,8 @@ pnpm preview   # the example in every theme, at http://127.0.0.1:5300
 
 A theme is a file in `src/themes` with its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes.
 
+What a theme draws is the `SiteV1` of `src/site.ts`. [Themes that other people write](own-theme.md) read it too, through `src/template.ts`, so its fields are only added, never changed or removed.
+
 ## How it is organized
 
 | Folder | What's in it |
@@ -19,7 +21,7 @@ A theme is a file in `src/themes` with its defaults, its own settings, its CSS a
 | `app` | The configurator, at [awwwesome.pages.dev](https://awwwesome.pages.dev) |
 | `action` | The compiled GitHub Action, written by `pnpm build` |
 | `scripts` | Pictures, logo and previews |
-| `examples` | The list used by the tests and by the pictures of the themes |
+| `examples` | The list used by the pictures of the themes, and a theme to start your own from |
 
 ## Configurator
 

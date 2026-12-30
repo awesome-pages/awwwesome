@@ -51,3 +51,5 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 
 Some themes have settings of their own: `icon` in `classic` (an emoji) and `bands` in `poster` (a list of colors).
+
+With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
