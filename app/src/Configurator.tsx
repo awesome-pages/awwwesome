@@ -1,5 +1,12 @@
 import { type MouseEvent, useCallback, useRef, useState } from 'react';
-import { BANDS, FONT_NAMES, type Settings, themes } from '../../src';
+import {
+	BACKGROUNDS,
+	BANDS,
+	BUTTONS,
+	FONT_NAMES,
+	type Settings,
+	themes,
+} from '../../src';
 import { type Draft, draftToYaml } from './draft';
 import { download } from './files';
 import { addressToAdd, CONFIG_FILE } from './github';
@@ -193,6 +200,29 @@ export function Configurator({
 								/>
 							)}
 						</Field>
+					)}
+					{'avatar' in theme.extras && (
+						<AvatarField
+							value={draft.settings.avatar as string | undefined}
+							owner={list.repository?.split('/')[0]}
+							onChange={(avatar) => set('avatar', avatar)}
+						/>
+					)}
+					{'buttons' in theme.extras && (
+						<Choice
+							label="Buttons"
+							names={BUTTONS}
+							value={draft.settings.buttons}
+							onChange={(name) => set('buttons', name)}
+						/>
+					)}
+					{'background' in theme.extras && (
+						<Choice
+							label="Background"
+							names={BACKGROUNDS}
+							value={draft.settings.background}
+							onChange={(name) => set('background', name)}
+						/>
 					)}
 					{'bands' in theme.extras && (
 						<Bands
@@ -487,6 +517,65 @@ function ColorField({
 						onBlur={() => setTyping(undefined)}
 					/>
 				</div>
+			)}
+		</Field>
+	);
+}
+
+/** The first name is the default, which the file does not need to have. */
+function Choice({
+	label,
+	names,
+	value,
+	onChange,
+}: {
+	label: string;
+	names: readonly string[];
+	value: unknown;
+	onChange(name: string | undefined): void;
+}) {
+	return (
+		<Segmented
+			label={label}
+			options={names.map((name) => [name, titleOf(name)] as const)}
+			value={String(value ?? names[0])}
+			onChange={(name) => onChange(name === names[0] ? undefined : name)}
+		/>
+	);
+}
+
+const isPicture = (text: string) =>
+	/^https:\/\//i.test(text) && URL.canParse(text);
+
+function AvatarField({
+	value = '',
+	owner = 'you',
+	onChange,
+}: {
+	value: string | undefined;
+	owner: string | undefined;
+	onChange(avatar: string | undefined): void;
+}) {
+	// What is being typed only becomes the photo when it is an address
+	const [typing, setTyping] = useState<string>();
+	return (
+		<Field label="Photo">
+			{(id) => (
+				<input
+					id={id}
+					className="input"
+					type="url"
+					value={typing ?? value}
+					placeholder={`https://github.com/${owner}.png`}
+					spellCheck={false}
+					aria-invalid={Boolean(typing) && !isPicture(typing ?? '')}
+					onChange={(event) => {
+						const text = event.target.value.trim();
+						setTyping(text);
+						if (!text || isPicture(text)) onChange(text || undefined);
+					}}
+					onBlur={() => setTyping(undefined)}
+				/>
 			)}
 		</Field>
 	);

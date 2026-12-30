@@ -9,7 +9,7 @@ pnpm build     # also writes the files of the action, which are committed
 pnpm preview   # the example in every theme, at http://127.0.0.1:5300
 ```
 
-A theme is a file in `src/themes` with its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes.
+A theme is a file in `src/themes` with its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes. A theme for a few links, such as `profile`, leaves them out with `hasTools: false`.
 
 What a theme draws is the `SiteV1` of `src/site.ts`. [Themes that other people write](own-theme.md) read it too, through `src/template.ts`, so its fields are only added, never changed or removed.
 
@@ -21,7 +21,7 @@ What a theme draws is the `SiteV1` of `src/site.ts`. [Themes that other people w
 | `app` | The configurator, at [awwwesome.pages.dev](https://awwwesome.pages.dev) |
 | `action` | The compiled GitHub Action, written by `pnpm build` |
 | `scripts` | Pictures, logo and previews |
-| `examples` | The list used by the pictures of the themes, and a theme to start your own from |
+| `examples` | The list used by the pictures of the themes, a theme to start your own from, and a page of the `profile` theme |
 
 ## Configurator
 

@@ -4,5 +4,6 @@ export { type RenderedSite, renderSite } from './render';
 export type { Settings } from './settings';
 export { themes } from './themes';
 export { BANDS } from './themes/poster';
+export { BACKGROUNDS, BUTTONS } from './themes/profile';
 export type { Theme } from './themes/theme';
 export { type ConfigDraft, writeConfig } from './write';

@@ -71,7 +71,7 @@ ${seoTags(site, url)}
 ${raw(headMarkup)}</head>
 <body>
 ${theme.render(site, settings)}
-${exportDialog(site)}
+${theme.hasTools !== false && exportDialog(site)}
 ${decorations && seasonLayer}
 <script>${raw(client)}</script>
 </body>

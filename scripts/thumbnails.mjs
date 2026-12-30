@@ -12,7 +12,9 @@ const folder = await mkdtemp(path.join(tmpdir(), 'awwwesome-'));
 for (const { name } of themes) {
 	if (wanted.length > 0 && !wanted.includes(name)) continue;
 	const out = path.join(folder, name);
-	build('examples/awesome-list-tools', '-r', REPOSITORY, '-t', name, '-o', out);
+	// Made for a few links, and not for a list
+	const example = name === 'profile' ? 'profile' : 'awesome-list-tools';
+	build(`examples/${example}`, '-r', REPOSITORY, '-t', name, '-o', out);
 	takePicture(out, `app/public/themes/${name}.jpg`, 640, 400);
 	console.log(name);
 }

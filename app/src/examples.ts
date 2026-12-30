@@ -2,6 +2,7 @@ import type { Draft } from './draft';
 import links from './examples.json';
 
 export interface Example {
+	/** With the folder, when the list is not in the root */
 	repository: string;
 	theme: string;
 	/** What the README does not say well */
@@ -9,6 +10,8 @@ export interface Example {
 	description?: string;
 	/** Sections about the list itself, that would come first */
 	hide?: string[];
+	/** Of the theme, when its defaults are not enough */
+	settings?: Record<string, unknown>;
 	/** Only for lists that are really published with awwwesome */
 	site?: string;
 }
@@ -117,6 +120,12 @@ export const EXAMPLES: Example[] = [
 		title: 'Awesome Preact',
 		description: 'Resources about the Preact ecosystem',
 	},
+	{
+		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
+		theme: 'profile',
+		title: 'Awesome Pages',
+		settings: { avatar: 'https://github.com/awesome-pages.png' },
+	},
 ];
 
 export const countOf = ({ repository }: Example): number =>
@@ -128,11 +137,11 @@ export const findExample = (theme: string) =>
 /** What the example changes in the draft of its list. */
 export const applyExample = (
 	draft: Draft,
-	{ theme, title, description, hide = [] }: Example,
+	{ theme, title, description, hide = [], settings = {} }: Example,
 ): Draft => ({
 	...draft,
 	theme,
-	settings: {},
+	settings,
 	title,
 	description: description ?? draft.description,
 	hide: [...new Set([...draft.hide, ...hide])],

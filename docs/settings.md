@@ -38,6 +38,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `newspaper` | A front page with headlines, columns and short news |
 | `elements` | A periodic table where each link is an element |
 | `comic` | A comic book page with panels and speech bubbles |
+| `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
 
@@ -51,9 +52,47 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji) and `bands` in `poster` (a list of colors).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
+
+## A page for your own links
+
+The `profile` theme is for a page about you or about a project, to put in the bio of a social network. The README is your list of links: its title is your name, and its description is your bio.
+
+```markdown
+# Your Name
+
+> What you do, in one line
+
+## Follow
+
+- [GitHub](https://github.com/you)
+- [LinkedIn](https://www.linkedin.com/in/you)
+
+## Projects
+
+- [My project](https://example.com) - What it does
+```
+
+```yaml
+theme:
+  name: profile
+  avatar: https://github.com/you.png
+  buttons: shadow
+```
+
+| Setting | Values |
+| --- | --- |
+| `avatar` | The address of your photo, with `https://`. Without it, the page shows the first letter of the title |
+| `buttons` | `rounded`, `square`, `outline`, `shadow` |
+| `background` | `gradient`, `plain`, `pattern` |
+
+- A section becomes a row of icons when it only has profiles in known networks, one in each, without descriptions. Any other section is made of buttons.
+- It has no search, filters or export of bookmarks. For a long list, choose another theme.
+- Links to an email address (`mailto:`) are not shown.
+
+There is an example in [examples/profile](../examples/profile).
 
 ## Your own tags in the head
 

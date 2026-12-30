@@ -15,6 +15,8 @@ export interface Theme<Extras = unknown> {
 	surfaces: { light: string; dark: string };
 	/** Font of the titles, when it is not the chosen one. Used as --display */
 	display?: FontName;
+	/** False for pages without search, filters and export, made for a few links */
+	hasTools?: boolean;
 	css: string;
 	render(site: Site, settings: Settings & Extras): Html;
 }

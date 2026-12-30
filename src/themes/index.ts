@@ -12,6 +12,7 @@ import { guide } from './guide';
 import { minimal } from './minimal';
 import { newspaper } from './newspaper';
 import { poster } from './poster';
+import { profile } from './profile';
 import { swiss } from './swiss';
 import { table } from './table';
 import { terminal } from './terminal';
@@ -36,6 +37,7 @@ export const themes = [
 	newspaper,
 	elements,
 	comic,
+	profile,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

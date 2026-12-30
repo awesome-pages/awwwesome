@@ -1,0 +1,228 @@
+:root {
+	--page: light-dark(#ffffff, #121217);
+	--ink: light-dark(#18181b, #fafafa);
+	--soft: light-dark(#3f3f46, #d4d4d8);
+	--line: light-dark(#d4d4d8, #3f3f46);
+	--radius: 1.75rem;
+}
+body {
+	background: var(--page);
+	color: var(--ink);
+}
+.profile {
+	position: relative;
+	min-height: 100svh;
+	padding: 4rem 1.25rem;
+}
+.profile[data-background="gradient"] {
+	background: linear-gradient(
+		170deg,
+		color-mix(in srgb, var(--accent) 28%, var(--page)),
+		var(--page) 32rem
+	);
+}
+.profile[data-background="pattern"] {
+	background:
+		radial-gradient(
+			color-mix(in srgb, var(--accent) 30%, var(--page)) 1.5px,
+			transparent 2px
+		)
+		0 0 / 1.375rem 1.375rem;
+}
+.profile[data-buttons="square"],
+.profile[data-buttons="shadow"] {
+	--radius: 0;
+}
+header,
+main {
+	max-width: 36rem;
+	margin: 0 auto;
+}
+header {
+	display: grid;
+	justify-items: center;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.avatar {
+	display: grid;
+	place-items: center;
+	width: 7rem;
+	height: 7rem;
+	margin-bottom: 1.25rem;
+	background: var(--accent);
+	color: var(--on-accent);
+	border-radius: 50%;
+	object-fit: cover;
+	font-family: var(--display);
+	font-size: 3rem;
+	font-weight: 700;
+	line-height: 1;
+}
+h1 {
+	font-family: var(--display);
+	font-size: clamp(1.5rem, 6vw, 2rem);
+	font-weight: 800;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+header p {
+	max-width: 30rem;
+	margin-top: 0.5rem;
+	color: var(--soft);
+	text-wrap: pretty;
+}
+section {
+	margin-top: 2rem;
+}
+section section {
+	margin-top: 1.5rem;
+}
+h2,
+h3 {
+	margin-bottom: 0.875rem;
+	color: var(--soft);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+h3 {
+	font-size: 0.875rem;
+}
+.unseen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.buttons {
+	display: grid;
+	gap: 0.875rem;
+}
+.button {
+	display: grid;
+	grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3.75rem;
+	padding: 0.75rem 1.125rem;
+	background: var(--accent);
+	color: var(--on-accent);
+	border: 2px solid transparent;
+	border-radius: var(--radius);
+	text-align: center;
+	transition: transform 0.15s;
+}
+/* The text stays in the middle with or without an icon beside it */
+.button > div {
+	grid-column: 2;
+}
+.button .cover {
+	font-weight: 700;
+	line-height: 1.35;
+	text-decoration: none;
+}
+.button .cover::after {
+	inset: -2px;
+	border-radius: var(--radius);
+}
+.button .cover:focus-visible {
+	outline: none;
+}
+.button:has(.cover:focus-visible),
+.icons li:has(:focus-visible) {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+}
+.button .text {
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+.markers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.125rem 0.75rem;
+	margin-top: 0.125rem;
+	font-size: 0.8125rem;
+}
+.button:hover {
+	transform: scale(1.02);
+}
+[data-buttons="outline"] .button {
+	background: var(--page);
+	color: var(--ink);
+	border-color: var(--accent-ink);
+}
+[data-buttons="shadow"] .button {
+	background: var(--page);
+	color: var(--ink);
+	border-color: var(--ink);
+	box-shadow: 0.375rem 0.375rem 0 var(--accent);
+	transition:
+		transform 0.15s,
+		box-shadow 0.15s;
+}
+[data-buttons="shadow"] .button:hover {
+	transform: translate(0.1875rem, 0.1875rem);
+	box-shadow: 0.1875rem 0.1875rem 0 var(--accent);
+}
+[data-buttons="shadow"] .buttons {
+	gap: 1.125rem;
+}
+
+.icons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+}
+.icons li {
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 50%;
+	transition: transform 0.15s;
+}
+/* The name is only for who does not see the icon, which stays below the link */
+.icons a {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 50%;
+	text-indent: 100%;
+	white-space: nowrap;
+}
+.icons a:focus-visible {
+	outline: none;
+}
+.icons li:hover {
+	transform: scale(1.12);
+}
+
+.mode {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+	.button:hover,
+	.icons li:hover {
+		transform: none;
+	}
+}

@@ -17,9 +17,7 @@ export function Showcase({
 				<div className="wide">
 					<Header />
 					<h1>Showcase</h1>
-					<p>
-						{EXAMPLES.length} real awesome lists, each one in a different theme.
-					</p>
+					<p>{EXAMPLES.length} real lists, each one in a different theme.</p>
 				</div>
 			</header>
 			<main className="wide start">
@@ -37,8 +35,8 @@ export function Showcase({
 				/>
 				<p className="soft">
 					These are previews made from public lists. Except for Awesome List
-					Tools and Awesome Click and Use, their authors have no connection with
-					awwwesome.
+					Tools, Awesome Click and Use and Awesome Pages, their authors have no
+					connection with awwwesome.
 				</p>
 			</main>
 			<Footer />

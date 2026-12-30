@@ -63,7 +63,8 @@ try {
 		await writeFile(file, list.markdown);
 		await writeFile(path.join(source, 'awwwesome.yml'), yaml);
 		const out = path.join(folder, `${theme}-site`);
-		build(source, '-r', repository, '-o', out);
+		const name = repository.split('/').slice(0, 2).join('/');
+		build(source, '-r', name, '-o', out);
 		takePicture(out, `app/public/showcase/${theme}.jpg`, 1200, 750);
 		const html = await readFile(path.join(out, 'index.html'), 'utf8');
 		links[repository] = html.match(/<\w+ [^>]*data-item\b/g)?.length ?? 0;

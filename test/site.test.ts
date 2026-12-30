@@ -8,6 +8,9 @@ import type { Site } from '../src/site';
 import { themes } from '../src/themes';
 import { symbolOf } from '../src/themes/elements';
 
+/** The ones for lists. The others are for pages with a few links */
+const withTools = themes.filter(({ hasTools }) => hasTools !== false);
+
 const LIST = `# My list
 
 A list of <b>things</b>
@@ -92,7 +95,8 @@ describe.each(themes.map(({ name }) => name))('theme %s', (theme) => {
 		},
 	);
 
-	it('should search and filter', async () => {
+	const hasTools = withTools.some(({ name }) => name === theme);
+	it.runIf(hasTools)('should search and filter', async () => {
 		const document = await page(yaml);
 
 		search(document, 'cafe');
@@ -356,7 +360,7 @@ const outline = (text: string) =>
 		.map((line) => line.replace(/<[^>]+>/g, ''));
 
 describe('export to bookmarks', () => {
-	it.each(themes.map(({ name }) => name))(
+	it.each(withTools.map(({ name }) => name))(
 		'should export every link once from the theme %s',
 		async (theme) => {
 			for (const groupBy of ['section', 'marker', 'none']) {
@@ -419,6 +423,52 @@ it('should sort by name on request in the classic theme', async () => {
 	expect(names(document)).toEqual(['Ace', 'Blog', 'Zed']);
 });
 
+describe('the profile theme', () => {
+	const NETWORKS = `- [Code](https://github.com/someone)
+- [Work](https://br.linkedin.com/in/someone/)`;
+	const profile = (list: string, settings = '') =>
+		page(`theme: { name: profile, ${settings} }`, `# Élan\n## S\n${list}`);
+	const icons = (document: Document) =>
+		document.querySelectorAll('.icons svg').length;
+
+	it('should have nothing of a list', async () => {
+		const document = await profile(NETWORKS);
+		expect(
+			document.querySelector(
+				'dialog, [data-search], [data-export], [data-count], [data-marker]',
+			),
+		).toBeNull();
+	});
+
+	it('should show as icons the profiles of someone', async () => {
+		const document = await profile(NETWORKS);
+		expect(icons(document)).toBe(2);
+		expect(document.querySelector('.icons a')?.textContent).toBe('Code');
+	});
+
+	it.each([
+		['a page that is not a profile', '[P](https://github.com/someone/project)'],
+		['a site that is not known', '[P](https://a.dev)'],
+		['a similar address', '[P](https://notlinkedin.com/in/someone)'],
+		['a description', '[P](https://x.com/someone) - Says something.'],
+		['a repeated network', '[P](https://github.com/another)'],
+	])('should keep the buttons with %s', async (_, link) => {
+		const document = await profile(`${NETWORKS}\n- ${link}`);
+		expect(icons(document)).toBe(0);
+		expect(document.querySelectorAll('.button')).toHaveLength(3);
+	});
+
+	it('should show the photo or, without one, the initial', async () => {
+		const avatar = async (settings?: string) =>
+			(await profile(NETWORKS, settings)).querySelector('.avatar');
+
+		expect((await avatar())?.textContent).toBe('É');
+		expect(
+			(await avatar('avatar: "https://a.dev/me.png"'))?.getAttribute('src'),
+		).toBe('https://a.dev/me.png');
+	});
+});
+
 it('should not run anything written in the list', async () => {
 	const { html } = await renderSite(
 		`# <script>alert(1)</script> "x"
@@ -467,6 +517,9 @@ describe('configuration', () => {
 		['theme: { groupBy: color }', 'theme.groupBy'],
 		['theme: { name: guide, bands: ["#fff"] }', "'bands'"],
 		['theme: { head: 1 }', 'theme.head'],
+		['theme: { name: profile, avatar: me.png }', 'theme.avatar'],
+		['theme: { name: profile, avatar: "http://a.dev/b" }', 'https://'],
+		['theme: { name: profile, buttons: big }', 'theme.buttons'],
 	])('should explain what is wrong in %j', (yaml, message) => {
 		expect(() => readConfig(yaml)).toThrow(message);
 	});
