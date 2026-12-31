@@ -64,6 +64,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `dex` | A game of creatures to discover, one for each link. See [Creatures to discover](#creatures-to-discover) |
 | `trail` | A path to follow in order, for lists of things to learn. See [A path to learn](#a-path-to-learn) |
 | `roadmap` | A whole subject as a diagram, for lists with subsections. See [A subject at a glance](#a-subject-at-a-glance) |
+| `chat` | Conversations with messages, which show what is new. See [What is new, as messages](#what-is-new-as-messages) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -78,7 +79,7 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples) and [`profile`](#a-page-for-your-own-links).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples), [`chat`](#what-is-new-as-messages) and [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
 
@@ -171,6 +172,24 @@ theme:
 - A box shows the first 5 links, and a button shows the others. A search shows everything that it finds.
 - The sections open and close. On a phone the diagram is a tree in one column, and only the first section starts open.
 - A list without subsections works too, but `trail` and `guide` say more about it.
+
+## What is new, as messages
+
+The `chat` theme shows the list as a messaging app: each section is a conversation, and each link is a message. When visitors come back, the links added since their last visit are unread messages. It suits lists that change often.
+
+```yaml
+theme:
+  name: chat
+  colors: green
+```
+
+| Setting | What it does |
+| --- | --- |
+| `colors` | The colors of the whole page: `plum`, `green`, `blue` or `mono`. `plum` by default. With `color`, the buttons and the news have a color of your own |
+
+- Conversations with news come first, and their new links are at the end, after a line. Opening a conversation marks its links as read.
+- What each visitor has seen is kept in their browser, and nowhere else. The first visit has nothing to compare with, so it shows no news.
+- When a link changes of address, it is new again.
 
 ## A page for your own links
 

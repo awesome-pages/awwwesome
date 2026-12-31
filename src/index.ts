@@ -13,6 +13,7 @@ export {
 export { type RenderedSite, renderSite } from './render';
 export type { Settings } from './settings';
 export { themes } from './themes';
+export { CHAT_COLORS, type ChatColors } from './themes/chat';
 export { BANDS } from './themes/poster';
 export { BACKGROUNDS, BUTTONS } from './themes/profile';
 export { PALETTES } from './themes/swatch';

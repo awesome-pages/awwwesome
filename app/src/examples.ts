@@ -156,6 +156,12 @@ export const EXAMPLES: Example[] = [
 		hide: ['Contents'],
 	},
 	{
+		repository: 'zudochkin/awesome-newsletters',
+		theme: 'chat',
+		title: 'Awesome Newsletters',
+		description: 'The best newsletters about development',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',

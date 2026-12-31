@@ -3,6 +3,8 @@ import {
 	BACKGROUNDS,
 	BANDS,
 	BUTTONS,
+	CHAT_COLORS,
+	type ChatColors,
 	FONT_NAMES,
 	PALETTES,
 	type Settings,
@@ -57,7 +59,15 @@ export function Configurator({
 	const theme = themes.find(({ name }) => name === draft.theme) ?? themes[0];
 	if (!theme) return null;
 
-	const settings = { ...theme.defaults, ...draft.settings } as Settings;
+	const colors = (draft.settings.colors ?? 'plum') as ChatColors;
+	const standard =
+		'colors' in theme.extras ? CHAT_COLORS[colors] : theme.defaults.color;
+	const settings = {
+		...theme.defaults,
+		...draft.settings,
+		// Choosing the standard color again leaves it undefined
+		color: draft.settings.color ?? standard,
+	} as Settings;
 	const change = (part: Partial<Draft>) => onChange({ ...draft, ...part });
 	const set = (key: string, value: unknown) =>
 		change({ settings: { ...draft.settings, [key]: value } });
@@ -142,9 +152,28 @@ export function Configurator({
 					<ColorField
 						label="Color"
 						value={settings.color}
-						swatches={[theme.defaults.color, ...SWATCHES]}
-						onChange={(color) => set('color', color)}
+						swatches={[standard, ...SWATCHES]}
+						onChange={(color) =>
+							set('color', color === standard ? undefined : color)
+						}
 					/>
+					{'colors' in theme.extras && (
+						<Choice
+							label="Set of colors"
+							names={Object.keys(CHAT_COLORS)}
+							value={draft.settings.colors}
+							onChange={(name) =>
+								// Each set has its own color for buttons and news
+								change({
+									settings: {
+										...draft.settings,
+										colors: name,
+										color: undefined,
+									},
+								})
+							}
+						/>
+					)}
 					<Field label="Font">
 						{(id) => (
 							<select

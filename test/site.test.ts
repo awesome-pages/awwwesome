@@ -718,6 +718,83 @@ describe('the roadmap theme', () => {
 	});
 });
 
+describe('the chat theme', () => {
+	const TALKS =
+		'# My list\n## Getting started\n- [A](https://a.dev) - Text of A.\n## Audio\n- [B](https://b.dev)\n### Players\n- [C](https://c.dev)\n- [D](https://d.dev)';
+	const KEY = 'awwwesome:known:/list/';
+	const open = async (known?: string[], extras = '') => {
+		const { html } = await renderSite(
+			TALKS,
+			readConfig(`theme: { name: chat${extras} }`),
+			SOURCE,
+		);
+		return new JSDOM(html, {
+			runScripts: 'dangerously',
+			url: 'https://owner.github.io/list/',
+			pretendToBeVisual: true,
+			beforeParse(window) {
+				Object.assign(window, {
+					CSS: { escape: (text: string) => text },
+					matchMedia: () => ({ matches: true, addEventListener() {} }),
+				});
+				if (known) window.localStorage.setItem(KEY, JSON.stringify(known));
+			},
+		}).window.document;
+	};
+	const texts = (document: Document, selector: string) =>
+		[...document.querySelectorAll<HTMLElement>(selector)]
+			.filter((element) => !element.closest('[hidden]'))
+			.map(({ textContent }) => textContent);
+	const saved = (document: Document) =>
+		JSON.parse(document.defaultView?.localStorage.getItem(KEY) ?? '[]');
+
+	it('should have no news in the first visit', async () => {
+		const document = await open();
+		expect(texts(document, '[data-unread]')).toEqual([]);
+		expect(texts(document, '[data-view]')).toEqual([]);
+		expect(names(document)).toEqual(['A', 'B', 'C', 'D']);
+		expect(saved(document)).toHaveLength(4);
+	});
+
+	it('should put the news first, at the end of their conversation', async () => {
+		const document = await open([
+			'https://a.dev',
+			'https://d.dev',
+			'https://gone.dev',
+		]);
+		expect(texts(document, '.entry b')).toEqual(['Audio', 'Getting started']);
+		expect(names(document)).toEqual(['D', 'B', 'C', 'A']);
+		expect(texts(document, '.line')).toEqual(['2 new since your last visit']);
+		// It left its subsection, and says which one it was
+		expect(texts(document, '.part')).toEqual(['Players']);
+		// The conversation is open, so its news were read
+		expect(texts(document, '[data-unread]')).toEqual([]);
+		expect(saved(document)).toHaveLength(4);
+	});
+
+	it('should keep as unread what was not opened', async () => {
+		const document = await open(['https://b.dev', 'https://c.dev']);
+		expect(texts(document, '[data-unread]')).toEqual(['1']);
+		expect(texts(document, '[data-next]')[0]).toContain('Audio');
+		expect(saved(document)).not.toContain('https://d.dev');
+
+		document.querySelector<HTMLElement>('[data-view="new"]')?.click();
+		expect(names(document)).toEqual(['A', 'D']);
+	});
+
+	it('should have sets of colors', async () => {
+		const chat = async (extras?: string) =>
+			(await open(undefined, extras)).querySelector<HTMLElement>('.chat')
+				?.dataset;
+		expect(await chat()).toMatchObject({ colors: 'plum' });
+		expect(await chat(', colors: green')).not.toHaveProperty('ownColor');
+		expect(await chat(', colors: green, color: "#123456"')).toMatchObject({
+			colors: 'green',
+			ownColor: '',
+		});
+	});
+});
+
 describe('the trail theme', () => {
 	const TRAIL = 'theme: { name: trail }';
 	const STAGES =

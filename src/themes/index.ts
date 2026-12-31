@@ -3,6 +3,7 @@ import { commonSettings, type Settings } from '../settings';
 import { arcade } from './arcade';
 import { bento } from './bento';
 import { board } from './board';
+import { chat } from './chat';
 import { classic } from './classic';
 import { columns } from './columns';
 import { comic } from './comic';
@@ -48,6 +49,7 @@ export const themes = [
 	dex,
 	trail,
 	roadmap,
+	chat,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

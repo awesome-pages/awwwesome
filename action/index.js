@@ -1879,9 +1879,9 @@ var require_log = __commonJS({
   "node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/log.js"(exports) {
     "use strict";
     var node_process = __require("process");
-    function debug(logLevel, ...messages) {
+    function debug(logLevel, ...messages2) {
       if (logLevel === "debug")
-        console.log(...messages);
+        console.log(...messages2);
     }
     function warn(logLevel, warning) {
       if (logLevel === "debug" || logLevel === "warn") {
@@ -3912,22 +3912,22 @@ var require_errors = __commonJS({
   "node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/errors.js"(exports) {
     "use strict";
     var YAMLError = class extends Error {
-      constructor(name, pos, code4, message) {
+      constructor(name, pos, code4, message2) {
         super();
         this.name = name;
         this.code = code4;
-        this.message = message;
+        this.message = message2;
         this.pos = pos;
       }
     };
     var YAMLParseError = class extends YAMLError {
-      constructor(pos, code4, message) {
-        super("YAMLParseError", pos, code4, message);
+      constructor(pos, code4, message2) {
+        super("YAMLParseError", pos, code4, message2);
       }
     };
     var YAMLWarning = class extends YAMLError {
-      constructor(pos, code4, message) {
-        super("YAMLWarning", pos, code4, message);
+      constructor(pos, code4, message2) {
+        super("YAMLWarning", pos, code4, message2);
       }
     };
     var prettifyError = (src, lc) => (error) => {
@@ -4607,8 +4607,8 @@ var require_compose_collection = __commonJS({
         const { anchor, newlineAfterProp: nl } = props;
         const lastProp = anchor && tagToken ? anchor.offset > tagToken.offset ? anchor : tagToken : anchor ?? tagToken;
         if (lastProp && (!nl || nl.offset < lastProp.offset)) {
-          const message = "Missing newline after block sequence props";
-          onError(lastProp, "MISSING_CHAR", message);
+          const message2 = "Missing newline after block sequence props";
+          onError(lastProp, "MISSING_CHAR", message2);
         }
       }
       const expType = token.type === "block-map" ? "map" : token.type === "block-seq" ? "seq" : token.start.source === "{" ? "map" : "seq";
@@ -4680,15 +4680,15 @@ var require_resolve_block_scalar = __commonJS({
             trimIndent = indent2.length;
         } else {
           if (indent2.length < trimIndent) {
-            const message = "Block scalars with more-indented leading empty lines must use an explicit indentation indicator";
-            onError(offset2 + indent2.length, "MISSING_CHAR", message);
+            const message2 = "Block scalars with more-indented leading empty lines must use an explicit indentation indicator";
+            onError(offset2 + indent2.length, "MISSING_CHAR", message2);
           }
           if (header.indent === 0)
             trimIndent = indent2.length;
           contentStart = i;
           if (trimIndent === 0 && !ctx.atRoot) {
-            const message = "Block scalar values in collections must be indented";
-            onError(offset2, "BAD_INDENT", message);
+            const message2 = "Block scalar values in collections must be indented";
+            onError(offset2, "BAD_INDENT", message2);
           }
           break;
         }
@@ -4711,8 +4711,8 @@ var require_resolve_block_scalar = __commonJS({
           content3 = content3.slice(0, -1);
         if (content3 && indent2.length < trimIndent) {
           const src = header.indent ? "explicit indentation indicator" : "first line";
-          const message = `Block scalar lines must not be less indented than their ${src}`;
-          onError(offset2 - content3.length - (crlf ? 2 : 1), "BAD_INDENT", message);
+          const message2 = `Block scalar lines must not be less indented than their ${src}`;
+          onError(offset2 - content3.length - (crlf ? 2 : 1), "BAD_INDENT", message2);
           indent2 = "";
         }
         if (type === Scalar.Scalar.BLOCK_LITERAL) {
@@ -4790,8 +4790,8 @@ var require_resolve_block_scalar = __commonJS({
             break;
           case "comment":
             if (strict && !hasSpace) {
-              const message = "Comments must be separated from other tokens by white space characters";
-              onError(token, "MISSING_CHAR", message);
+              const message2 = "Comments must be separated from other tokens by white space characters";
+              onError(token, "MISSING_CHAR", message2);
             }
             length += token.source.length;
             comment2 = token.source.substring(1);
@@ -4802,8 +4802,8 @@ var require_resolve_block_scalar = __commonJS({
             break;
           /* istanbul ignore next should not happen */
           default: {
-            const message = `Unexpected token in block scalar header: ${token.type}`;
-            onError(token, "UNEXPECTED_TOKEN", message);
+            const message2 = `Unexpected token in block scalar header: ${token.type}`;
+            onError(token, "UNEXPECTED_TOKEN", message2);
             const ts = token.source;
             if (ts && typeof ts === "string")
               length += ts.length;
@@ -5196,13 +5196,13 @@ var require_compose_node = __commonJS({
             if (anchor)
               node2.anchor = anchor.source.substring(1);
           } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            onError(token, "RESOURCE_EXHAUSTION", message);
+            const message2 = error instanceof Error ? error.message : String(error);
+            onError(token, "RESOURCE_EXHAUSTION", message2);
           }
           break;
         default: {
-          const message = token.type === "error" ? token.message : `Unsupported token (type: ${token.type})`;
-          onError(token, "UNEXPECTED_TOKEN", message);
+          const message2 = token.type === "error" ? token.message : `Unsupported token (type: ${token.type})`;
+          onError(token, "UNEXPECTED_TOKEN", message2);
           isSrcToken = false;
         }
       }
@@ -5358,12 +5358,12 @@ var require_composer = __commonJS({
         this.prelude = [];
         this.errors = [];
         this.warnings = [];
-        this.onError = (source, code4, message, warning) => {
+        this.onError = (source, code4, message2, warning) => {
           const pos = getErrorPos(source);
           if (warning)
-            this.warnings.push(new errors.YAMLWarning(pos, code4, message));
+            this.warnings.push(new errors.YAMLWarning(pos, code4, message2));
           else
-            this.errors.push(new errors.YAMLParseError(pos, code4, message));
+            this.errors.push(new errors.YAMLParseError(pos, code4, message2));
         };
         this.directives = new directives.Directives({ version: options.version || "1.2" });
         this.options = options;
@@ -5433,10 +5433,10 @@ ${cb}` : comment2;
           console.dir(token, { depth: null });
         switch (token.type) {
           case "directive":
-            this.directives.add(token.source, (offset2, message, warning) => {
+            this.directives.add(token.source, (offset2, message2, warning) => {
               const pos = getErrorPos(token);
               pos[0] += offset2;
-              this.onError(pos, "BAD_DIRECTIVE", message, warning);
+              this.onError(pos, "BAD_DIRECTIVE", message2, warning);
             });
             this.prelude.push(token.source);
             this.atDirectives = true;
@@ -5525,12 +5525,12 @@ var require_cst_scalar = __commonJS({
     var stringifyString = require_stringifyString();
     function resolveAsScalar(token, strict = true, onError) {
       if (token) {
-        const _onError = (pos, code4, message) => {
+        const _onError = (pos, code4, message2) => {
           const offset2 = typeof pos === "number" ? pos : Array.isArray(pos) ? pos[0] : pos.offset;
           if (onError)
-            onError(offset2, code4, message);
+            onError(offset2, code4, message2);
           else
-            throw new errors.YAMLParseError([offset2, offset2 + 1], code4, message);
+            throw new errors.YAMLParseError([offset2, offset2 + 1], code4, message2);
         };
         switch (token.type) {
           case "scalar":
@@ -6690,8 +6690,8 @@ var require_parser = __commonJS({
         }
         const type = cst.tokenType(source);
         if (!type) {
-          const message = `Not a YAML token: ${source}`;
-          yield* this.pop({ type: "error", offset: this.offset, message, source });
+          const message2 = `Not a YAML token: ${source}`;
+          yield* this.pop({ type: "error", offset: this.offset, message: message2, source });
           this.offset += source.length;
         } else if (type === "scalar") {
           this.atNewLine = false;
@@ -6781,8 +6781,8 @@ var require_parser = __commonJS({
       *pop(error) {
         const token = error ?? this.stack.pop();
         if (!token) {
-          const message = "Tried to pop an empty stack";
-          yield { type: "error", offset: this.offset, source: "", message };
+          const message2 = "Tried to pop an empty stack";
+          yield { type: "error", offset: this.offset, source: "", message: message2 };
         } else if (this.stack.length === 0) {
           yield token;
         } else {
@@ -8350,14 +8350,14 @@ function mkMessage(msg, token) {
   msg += `, line:${line}, col:${col}`;
   return msg;
 }
-function assert(predicate, message) {
+function assert(predicate, message2) {
   if (!predicate) {
-    const msg = typeof message === "function" ? message() : message || `expect ${predicate} to be true`;
+    const msg = typeof message2 === "function" ? message2() : message2 || `expect ${predicate} to be true`;
     throw new AssertionError(msg);
   }
 }
-function assertEmpty(predicate, message = `unexpected ${JSON.stringify(predicate)}`) {
-  assert(!predicate, message);
+function assertEmpty(predicate, message2 = `unexpected ${JSON.stringify(predicate)}`) {
+  assert(!predicate, message2);
 }
 function isComparable(arg) {
   return arg && isFunction(arg.equals) && isFunction(arg.gt) && isFunction(arg.geq) && isFunction(arg.lt) && isFunction(arg.leq);
@@ -9981,8 +9981,8 @@ var init_liquid_node = __esm({
       }
     };
     TokenizationError = class extends LiquidError {
-      constructor(message, token) {
-        super(message, token);
+      constructor(message2, token) {
+        super(message2, token);
         this.name = "TokenizationError";
         super.update();
       }
@@ -10035,10 +10035,10 @@ var init_liquid_node = __esm({
       }
     };
     AssertionError = class extends Error {
-      constructor(message) {
-        super(message);
+      constructor(message2) {
+        super(message2);
         this.name = "AssertionError";
-        this.message = message + "";
+        this.message = message2 + "";
       }
     };
     EmptyDrop = class _EmptyDrop extends Drop {
@@ -16400,8 +16400,8 @@ var deserializer = ($, _) => {
         return set;
       }
       case ERROR: {
-        const { name, message } = value2;
-        return as(new env[name](message), index2);
+        const { name, message: message2 } = value2;
+        return as(new env[name](message2), index2);
       }
       case BIGINT:
         return as(BigInt(value2), index2);
@@ -16543,8 +16543,8 @@ var serializer = (strict, json2, $, _) => {
         return index2;
       }
     }
-    const { message } = value2;
-    return as([TYPE, { name: type, message }], value2);
+    const { message: message2 } = value2;
+    return as([TYPE, { name: type, message: message2 }], value2);
   };
   return pair;
 };
@@ -17190,104 +17190,104 @@ ZodError.create = (issues) => {
 
 // ../parser/node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/locales/en.js
 var errorMap = (issue, _ctx) => {
-  let message;
+  let message2;
   switch (issue.code) {
     case ZodIssueCode.invalid_type:
       if (issue.received === ZodParsedType.undefined) {
-        message = "Required";
+        message2 = "Required";
       } else {
-        message = `Expected ${issue.expected}, received ${issue.received}`;
+        message2 = `Expected ${issue.expected}, received ${issue.received}`;
       }
       break;
     case ZodIssueCode.invalid_literal:
-      message = `Invalid literal value, expected ${JSON.stringify(issue.expected, util.jsonStringifyReplacer)}`;
+      message2 = `Invalid literal value, expected ${JSON.stringify(issue.expected, util.jsonStringifyReplacer)}`;
       break;
     case ZodIssueCode.unrecognized_keys:
-      message = `Unrecognized key(s) in object: ${util.joinValues(issue.keys, ", ")}`;
+      message2 = `Unrecognized key(s) in object: ${util.joinValues(issue.keys, ", ")}`;
       break;
     case ZodIssueCode.invalid_union:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_union_discriminator:
-      message = `Invalid discriminator value. Expected ${util.joinValues(issue.options)}`;
+      message2 = `Invalid discriminator value. Expected ${util.joinValues(issue.options)}`;
       break;
     case ZodIssueCode.invalid_enum_value:
-      message = `Invalid enum value. Expected ${util.joinValues(issue.options)}, received '${issue.received}'`;
+      message2 = `Invalid enum value. Expected ${util.joinValues(issue.options)}, received '${issue.received}'`;
       break;
     case ZodIssueCode.invalid_arguments:
-      message = `Invalid function arguments`;
+      message2 = `Invalid function arguments`;
       break;
     case ZodIssueCode.invalid_return_type:
-      message = `Invalid function return type`;
+      message2 = `Invalid function return type`;
       break;
     case ZodIssueCode.invalid_date:
-      message = `Invalid date`;
+      message2 = `Invalid date`;
       break;
     case ZodIssueCode.invalid_string:
       if (typeof issue.validation === "object") {
         if ("includes" in issue.validation) {
-          message = `Invalid input: must include "${issue.validation.includes}"`;
+          message2 = `Invalid input: must include "${issue.validation.includes}"`;
           if (typeof issue.validation.position === "number") {
-            message = `${message} at one or more positions greater than or equal to ${issue.validation.position}`;
+            message2 = `${message2} at one or more positions greater than or equal to ${issue.validation.position}`;
           }
         } else if ("startsWith" in issue.validation) {
-          message = `Invalid input: must start with "${issue.validation.startsWith}"`;
+          message2 = `Invalid input: must start with "${issue.validation.startsWith}"`;
         } else if ("endsWith" in issue.validation) {
-          message = `Invalid input: must end with "${issue.validation.endsWith}"`;
+          message2 = `Invalid input: must end with "${issue.validation.endsWith}"`;
         } else {
           util.assertNever(issue.validation);
         }
       } else if (issue.validation !== "regex") {
-        message = `Invalid ${issue.validation}`;
+        message2 = `Invalid ${issue.validation}`;
       } else {
-        message = "Invalid";
+        message2 = "Invalid";
       }
       break;
     case ZodIssueCode.too_small:
       if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
+        message2 = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
       else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
+        message2 = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
       else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message2 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "bigint")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message2 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
+        message2 = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode.too_big:
       if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
+        message2 = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
       else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
+        message2 = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
       else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message2 = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "bigint")
-        message = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message2 = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
+        message2 = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode.custom:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_intersection_types:
-      message = `Intersection results could not be merged`;
+      message2 = `Intersection results could not be merged`;
       break;
     case ZodIssueCode.not_multiple_of:
-      message = `Number must be a multiple of ${issue.multipleOf}`;
+      message2 = `Number must be a multiple of ${issue.multipleOf}`;
       break;
     case ZodIssueCode.not_finite:
-      message = "Number must be finite";
+      message2 = "Number must be finite";
       break;
     default:
-      message = _ctx.defaultError;
+      message2 = _ctx.defaultError;
       util.assertNever(issue);
   }
-  return { message };
+  return { message: message2 };
 };
 var en_default = errorMap;
 
@@ -17413,8 +17413,8 @@ var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 // ../parser/node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil3) {
-  errorUtil3.errToObj = (message) => typeof message === "string" ? { message } : message || {};
-  errorUtil3.toString = (message) => typeof message === "string" ? message : message?.message;
+  errorUtil3.errToObj = (message2) => typeof message2 === "string" ? { message: message2 } : message2 || {};
+  errorUtil3.toString = (message2) => typeof message2 === "string" ? message2 : message2?.message;
 })(errorUtil || (errorUtil = {}));
 
 // ../parser/node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
@@ -17466,16 +17466,16 @@ function processCreateParams(params) {
   if (errorMap3)
     return { errorMap: errorMap3, description: description2 };
   const customMap = (iss, ctx) => {
-    const { message } = params;
+    const { message: message2 } = params;
     if (iss.code === "invalid_enum_value") {
-      return { message: message ?? ctx.defaultError };
+      return { message: message2 ?? ctx.defaultError };
     }
     if (typeof ctx.data === "undefined") {
-      return { message: message ?? required_error ?? ctx.defaultError };
+      return { message: message2 ?? required_error ?? ctx.defaultError };
     }
     if (iss.code !== "invalid_type")
       return { message: ctx.defaultError };
-    return { message: message ?? invalid_type_error ?? ctx.defaultError };
+    return { message: message2 ?? invalid_type_error ?? ctx.defaultError };
   };
   return { errorMap: customMap, description: description2 };
 }
@@ -17601,14 +17601,14 @@ var ZodType = class {
     const result = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
     return handleResult(ctx, result);
   }
-  refine(check2, message) {
+  refine(check2, message2) {
     const getIssueProperties = (val) => {
-      if (typeof message === "string" || typeof message === "undefined") {
-        return { message };
-      } else if (typeof message === "function") {
-        return message(val);
+      if (typeof message2 === "string" || typeof message2 === "undefined") {
+        return { message: message2 };
+      } else if (typeof message2 === "function") {
+        return message2(val);
       } else {
-        return message;
+        return message2;
       }
     };
     return this._refinement((val, ctx) => {
@@ -18144,11 +18144,11 @@ var ZodString = class _ZodString extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  _regex(regex, validation, message) {
+  _regex(regex, validation, message2) {
     return this.refinement((data2) => regex.test(data2), {
       validation,
       code: ZodIssueCode.invalid_string,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   _addCheck(check2) {
@@ -18157,37 +18157,37 @@ var ZodString = class _ZodString extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  email(message) {
-    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message) });
+  email(message2) {
+    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message2) });
   }
-  url(message) {
-    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message) });
+  url(message2) {
+    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message2) });
   }
-  emoji(message) {
-    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message) });
+  emoji(message2) {
+    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message2) });
   }
-  uuid(message) {
-    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message) });
+  uuid(message2) {
+    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message2) });
   }
-  nanoid(message) {
-    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message) });
+  nanoid(message2) {
+    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message2) });
   }
-  cuid(message) {
-    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message) });
+  cuid(message2) {
+    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message2) });
   }
-  cuid2(message) {
-    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message) });
+  cuid2(message2) {
+    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message2) });
   }
-  ulid(message) {
-    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message) });
+  ulid(message2) {
+    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message2) });
   }
-  base64(message) {
-    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message) });
+  base64(message2) {
+    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message2) });
   }
-  base64url(message) {
+  base64url(message2) {
     return this._addCheck({
       kind: "base64url",
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   jwt(options) {
@@ -18217,8 +18217,8 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  date(message) {
-    return this._addCheck({ kind: "date", message });
+  date(message2) {
+    return this._addCheck({ kind: "date", message: message2 });
   }
   time(options) {
     if (typeof options === "string") {
@@ -18234,14 +18234,14 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  duration(message) {
-    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message) });
+  duration(message2) {
+    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message2) });
   }
-  regex(regex, message) {
+  regex(regex, message2) {
     return this._addCheck({
       kind: "regex",
       regex,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   includes(value2, options) {
@@ -18252,46 +18252,46 @@ var ZodString = class _ZodString extends ZodType {
       ...errorUtil.errToObj(options?.message)
     });
   }
-  startsWith(value2, message) {
+  startsWith(value2, message2) {
     return this._addCheck({
       kind: "startsWith",
       value: value2,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  endsWith(value2, message) {
+  endsWith(value2, message2) {
     return this._addCheck({
       kind: "endsWith",
       value: value2,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return this._addCheck({
       kind: "min",
       value: minLength,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return this._addCheck({
       kind: "max",
       value: maxLength,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return this._addCheck({
       kind: "length",
       value: len,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   /**
    * Equivalent to `.min(1)`
    */
-  nonempty(message) {
-    return this.min(1, errorUtil.errToObj(message));
+  nonempty(message2) {
+    return this.min(1, errorUtil.errToObj(message2));
   }
   trim() {
     return new _ZodString({
@@ -18484,19 +18484,19 @@ var ZodNumber = class _ZodNumber extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  gte(value2, message) {
-    return this.setLimit("min", value2, true, errorUtil.toString(message));
+  gte(value2, message2) {
+    return this.setLimit("min", value2, true, errorUtil.toString(message2));
   }
-  gt(value2, message) {
-    return this.setLimit("min", value2, false, errorUtil.toString(message));
+  gt(value2, message2) {
+    return this.setLimit("min", value2, false, errorUtil.toString(message2));
   }
-  lte(value2, message) {
-    return this.setLimit("max", value2, true, errorUtil.toString(message));
+  lte(value2, message2) {
+    return this.setLimit("max", value2, true, errorUtil.toString(message2));
   }
-  lt(value2, message) {
-    return this.setLimit("max", value2, false, errorUtil.toString(message));
+  lt(value2, message2) {
+    return this.setLimit("max", value2, false, errorUtil.toString(message2));
   }
-  setLimit(kind, value2, inclusive, message) {
+  setLimit(kind, value2, inclusive, message2) {
     return new _ZodNumber({
       ...this._def,
       checks: [
@@ -18505,7 +18505,7 @@ var ZodNumber = class _ZodNumber extends ZodType {
           kind,
           value: value2,
           inclusive,
-          message: errorUtil.toString(message)
+          message: errorUtil.toString(message2)
         }
       ]
     });
@@ -18516,68 +18516,68 @@ var ZodNumber = class _ZodNumber extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  int(message) {
+  int(message2) {
     return this._addCheck({
       kind: "int",
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  multipleOf(value2, message) {
+  multipleOf(value2, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value2,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  finite(message) {
+  finite(message2) {
     return this._addCheck({
       kind: "finite",
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  safe(message) {
+  safe(message2) {
     return this._addCheck({
       kind: "min",
       inclusive: true,
       value: Number.MIN_SAFE_INTEGER,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     })._addCheck({
       kind: "max",
       inclusive: true,
       value: Number.MAX_SAFE_INTEGER,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minValue() {
@@ -18700,19 +18700,19 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
     });
     return INVALID;
   }
-  gte(value2, message) {
-    return this.setLimit("min", value2, true, errorUtil.toString(message));
+  gte(value2, message2) {
+    return this.setLimit("min", value2, true, errorUtil.toString(message2));
   }
-  gt(value2, message) {
-    return this.setLimit("min", value2, false, errorUtil.toString(message));
+  gt(value2, message2) {
+    return this.setLimit("min", value2, false, errorUtil.toString(message2));
   }
-  lte(value2, message) {
-    return this.setLimit("max", value2, true, errorUtil.toString(message));
+  lte(value2, message2) {
+    return this.setLimit("max", value2, true, errorUtil.toString(message2));
   }
-  lt(value2, message) {
-    return this.setLimit("max", value2, false, errorUtil.toString(message));
+  lt(value2, message2) {
+    return this.setLimit("max", value2, false, errorUtil.toString(message2));
   }
-  setLimit(kind, value2, inclusive, message) {
+  setLimit(kind, value2, inclusive, message2) {
     return new _ZodBigInt({
       ...this._def,
       checks: [
@@ -18721,7 +18721,7 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
           kind,
           value: value2,
           inclusive,
-          message: errorUtil.toString(message)
+          message: errorUtil.toString(message2)
         }
       ]
     });
@@ -18732,43 +18732,43 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  multipleOf(value2, message) {
+  multipleOf(value2, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value2,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minValue() {
@@ -18891,18 +18891,18 @@ var ZodDate = class _ZodDate extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  min(minDate, message) {
+  min(minDate, message2) {
     return this._addCheck({
       kind: "min",
       value: minDate.getTime(),
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  max(maxDate, message) {
+  max(maxDate, message2) {
     return this._addCheck({
       kind: "max",
       value: maxDate.getTime(),
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minDate() {
@@ -19134,26 +19134,26 @@ var ZodArray = class _ZodArray extends ZodType {
   get element() {
     return this._def.type;
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return new _ZodArray({
       ...this._def,
-      minLength: { value: minLength, message: errorUtil.toString(message) }
+      minLength: { value: minLength, message: errorUtil.toString(message2) }
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return new _ZodArray({
       ...this._def,
-      maxLength: { value: maxLength, message: errorUtil.toString(message) }
+      maxLength: { value: maxLength, message: errorUtil.toString(message2) }
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return new _ZodArray({
       ...this._def,
-      exactLength: { value: len, message: errorUtil.toString(message) }
+      exactLength: { value: len, message: errorUtil.toString(message2) }
     });
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodArray.create = (schema, params) => {
@@ -19296,17 +19296,17 @@ var ZodObject = class _ZodObject extends ZodType {
   get shape() {
     return this._def.shape();
   }
-  strict(message) {
+  strict(message2) {
     errorUtil.errToObj;
     return new _ZodObject({
       ...this._def,
       unknownKeys: "strict",
-      ...message !== void 0 ? {
+      ...message2 !== void 0 ? {
         errorMap: (issue, ctx) => {
           const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
           if (issue.code === "unrecognized_keys")
             return {
-              message: errorUtil.errToObj(message).message ?? defaultError
+              message: errorUtil.errToObj(message2).message ?? defaultError
             };
           return {
             message: defaultError
@@ -20062,23 +20062,23 @@ var ZodSet = class _ZodSet extends ZodType {
       return finalizeSet(elements2);
     }
   }
-  min(minSize, message) {
+  min(minSize, message2) {
     return new _ZodSet({
       ...this._def,
-      minSize: { value: minSize, message: errorUtil.toString(message) }
+      minSize: { value: minSize, message: errorUtil.toString(message2) }
     });
   }
-  max(maxSize, message) {
+  max(maxSize, message2) {
     return new _ZodSet({
       ...this._def,
-      maxSize: { value: maxSize, message: errorUtil.toString(message) }
+      maxSize: { value: maxSize, message: errorUtil.toString(message2) }
     });
   }
-  size(size2, message) {
-    return this.min(size2, message).max(size2, message);
+  size(size2, message2) {
+    return this.min(size2, message2).max(size2, message2);
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodSet.create = (valueType, params) => {
@@ -31669,9 +31669,9 @@ var VFile = class {
    *   Message.
    */
   fail(causeOrReason, optionsOrParentOrPlace, origin) {
-    const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
-    message.fatal = true;
-    throw message;
+    const message2 = this.message(causeOrReason, optionsOrParentOrPlace, origin);
+    message2.fatal = true;
+    throw message2;
   }
   /**
    * Create an info message for `reason` associated with the file.
@@ -31732,9 +31732,9 @@ var VFile = class {
    *   Message.
    */
   info(causeOrReason, optionsOrParentOrPlace, origin) {
-    const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
-    message.fatal = void 0;
-    return message;
+    const message2 = this.message(causeOrReason, optionsOrParentOrPlace, origin);
+    message2.fatal = void 0;
+    return message2;
   }
   /**
    * Create a message for `reason` associated with the file.
@@ -31795,19 +31795,19 @@ var VFile = class {
    *   Message.
    */
   message(causeOrReason, optionsOrParentOrPlace, origin) {
-    const message = new VFileMessage(
+    const message2 = new VFileMessage(
       // @ts-expect-error: the overloads are fine.
       causeOrReason,
       optionsOrParentOrPlace,
       origin
     );
     if (this.path) {
-      message.name = this.path + ":" + message.name;
-      message.file = this.path;
+      message2.name = this.path + ":" + message2.name;
+      message2.file = this.path;
     }
-    message.fatal = false;
-    this.messages.push(message);
-    return message;
+    message2.fatal = false;
+    this.messages.push(message2);
+    return message2;
   }
   /**
    * Serialize the file.
@@ -34133,104 +34133,104 @@ ZodError2.create = (issues) => {
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/locales/en.js
 var errorMap2 = (issue, _ctx) => {
-  let message;
+  let message2;
   switch (issue.code) {
     case ZodIssueCode2.invalid_type:
       if (issue.received === ZodParsedType2.undefined) {
-        message = "Required";
+        message2 = "Required";
       } else {
-        message = `Expected ${issue.expected}, received ${issue.received}`;
+        message2 = `Expected ${issue.expected}, received ${issue.received}`;
       }
       break;
     case ZodIssueCode2.invalid_literal:
-      message = `Invalid literal value, expected ${JSON.stringify(issue.expected, util2.jsonStringifyReplacer)}`;
+      message2 = `Invalid literal value, expected ${JSON.stringify(issue.expected, util2.jsonStringifyReplacer)}`;
       break;
     case ZodIssueCode2.unrecognized_keys:
-      message = `Unrecognized key(s) in object: ${util2.joinValues(issue.keys, ", ")}`;
+      message2 = `Unrecognized key(s) in object: ${util2.joinValues(issue.keys, ", ")}`;
       break;
     case ZodIssueCode2.invalid_union:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode2.invalid_union_discriminator:
-      message = `Invalid discriminator value. Expected ${util2.joinValues(issue.options)}`;
+      message2 = `Invalid discriminator value. Expected ${util2.joinValues(issue.options)}`;
       break;
     case ZodIssueCode2.invalid_enum_value:
-      message = `Invalid enum value. Expected ${util2.joinValues(issue.options)}, received '${issue.received}'`;
+      message2 = `Invalid enum value. Expected ${util2.joinValues(issue.options)}, received '${issue.received}'`;
       break;
     case ZodIssueCode2.invalid_arguments:
-      message = `Invalid function arguments`;
+      message2 = `Invalid function arguments`;
       break;
     case ZodIssueCode2.invalid_return_type:
-      message = `Invalid function return type`;
+      message2 = `Invalid function return type`;
       break;
     case ZodIssueCode2.invalid_date:
-      message = `Invalid date`;
+      message2 = `Invalid date`;
       break;
     case ZodIssueCode2.invalid_string:
       if (typeof issue.validation === "object") {
         if ("includes" in issue.validation) {
-          message = `Invalid input: must include "${issue.validation.includes}"`;
+          message2 = `Invalid input: must include "${issue.validation.includes}"`;
           if (typeof issue.validation.position === "number") {
-            message = `${message} at one or more positions greater than or equal to ${issue.validation.position}`;
+            message2 = `${message2} at one or more positions greater than or equal to ${issue.validation.position}`;
           }
         } else if ("startsWith" in issue.validation) {
-          message = `Invalid input: must start with "${issue.validation.startsWith}"`;
+          message2 = `Invalid input: must start with "${issue.validation.startsWith}"`;
         } else if ("endsWith" in issue.validation) {
-          message = `Invalid input: must end with "${issue.validation.endsWith}"`;
+          message2 = `Invalid input: must end with "${issue.validation.endsWith}"`;
         } else {
           util2.assertNever(issue.validation);
         }
       } else if (issue.validation !== "regex") {
-        message = `Invalid ${issue.validation}`;
+        message2 = `Invalid ${issue.validation}`;
       } else {
-        message = "Invalid";
+        message2 = "Invalid";
       }
       break;
     case ZodIssueCode2.too_small:
       if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
+        message2 = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
       else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
+        message2 = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
       else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message2 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "bigint")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
+        message2 = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
       else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
+        message2 = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode2.too_big:
       if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
+        message2 = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
       else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
+        message2 = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
       else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message2 = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "bigint")
-        message = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
+        message2 = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
       else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
+        message2 = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode2.custom:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode2.invalid_intersection_types:
-      message = `Intersection results could not be merged`;
+      message2 = `Intersection results could not be merged`;
       break;
     case ZodIssueCode2.not_multiple_of:
-      message = `Number must be a multiple of ${issue.multipleOf}`;
+      message2 = `Number must be a multiple of ${issue.multipleOf}`;
       break;
     case ZodIssueCode2.not_finite:
-      message = "Number must be finite";
+      message2 = "Number must be finite";
       break;
     default:
-      message = _ctx.defaultError;
+      message2 = _ctx.defaultError;
       util2.assertNever(issue);
   }
-  return { message };
+  return { message: message2 };
 };
 var en_default2 = errorMap2;
 
@@ -34356,8 +34356,8 @@ var isAsync2 = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil2;
 (function(errorUtil3) {
-  errorUtil3.errToObj = (message) => typeof message === "string" ? { message } : message || {};
-  errorUtil3.toString = (message) => typeof message === "string" ? message : message?.message;
+  errorUtil3.errToObj = (message2) => typeof message2 === "string" ? { message: message2 } : message2 || {};
+  errorUtil3.toString = (message2) => typeof message2 === "string" ? message2 : message2?.message;
 })(errorUtil2 || (errorUtil2 = {}));
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
@@ -34409,16 +34409,16 @@ function processCreateParams2(params) {
   if (errorMap3)
     return { errorMap: errorMap3, description: description2 };
   const customMap = (iss, ctx) => {
-    const { message } = params;
+    const { message: message2 } = params;
     if (iss.code === "invalid_enum_value") {
-      return { message: message ?? ctx.defaultError };
+      return { message: message2 ?? ctx.defaultError };
     }
     if (typeof ctx.data === "undefined") {
-      return { message: message ?? required_error ?? ctx.defaultError };
+      return { message: message2 ?? required_error ?? ctx.defaultError };
     }
     if (iss.code !== "invalid_type")
       return { message: ctx.defaultError };
-    return { message: message ?? invalid_type_error ?? ctx.defaultError };
+    return { message: message2 ?? invalid_type_error ?? ctx.defaultError };
   };
   return { errorMap: customMap, description: description2 };
 }
@@ -34544,14 +34544,14 @@ var ZodType2 = class {
     const result = await (isAsync2(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
     return handleResult2(ctx, result);
   }
-  refine(check2, message) {
+  refine(check2, message2) {
     const getIssueProperties = (val) => {
-      if (typeof message === "string" || typeof message === "undefined") {
-        return { message };
-      } else if (typeof message === "function") {
-        return message(val);
+      if (typeof message2 === "string" || typeof message2 === "undefined") {
+        return { message: message2 };
+      } else if (typeof message2 === "function") {
+        return message2(val);
       } else {
-        return message;
+        return message2;
       }
     };
     return this._refinement((val, ctx) => {
@@ -35087,11 +35087,11 @@ var ZodString2 = class _ZodString extends ZodType2 {
     }
     return { status: status.value, value: input.data };
   }
-  _regex(regex, validation, message) {
+  _regex(regex, validation, message2) {
     return this.refinement((data2) => regex.test(data2), {
       validation,
       code: ZodIssueCode2.invalid_string,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
   _addCheck(check2) {
@@ -35100,37 +35100,37 @@ var ZodString2 = class _ZodString extends ZodType2 {
       checks: [...this._def.checks, check2]
     });
   }
-  email(message) {
-    return this._addCheck({ kind: "email", ...errorUtil2.errToObj(message) });
+  email(message2) {
+    return this._addCheck({ kind: "email", ...errorUtil2.errToObj(message2) });
   }
-  url(message) {
-    return this._addCheck({ kind: "url", ...errorUtil2.errToObj(message) });
+  url(message2) {
+    return this._addCheck({ kind: "url", ...errorUtil2.errToObj(message2) });
   }
-  emoji(message) {
-    return this._addCheck({ kind: "emoji", ...errorUtil2.errToObj(message) });
+  emoji(message2) {
+    return this._addCheck({ kind: "emoji", ...errorUtil2.errToObj(message2) });
   }
-  uuid(message) {
-    return this._addCheck({ kind: "uuid", ...errorUtil2.errToObj(message) });
+  uuid(message2) {
+    return this._addCheck({ kind: "uuid", ...errorUtil2.errToObj(message2) });
   }
-  nanoid(message) {
-    return this._addCheck({ kind: "nanoid", ...errorUtil2.errToObj(message) });
+  nanoid(message2) {
+    return this._addCheck({ kind: "nanoid", ...errorUtil2.errToObj(message2) });
   }
-  cuid(message) {
-    return this._addCheck({ kind: "cuid", ...errorUtil2.errToObj(message) });
+  cuid(message2) {
+    return this._addCheck({ kind: "cuid", ...errorUtil2.errToObj(message2) });
   }
-  cuid2(message) {
-    return this._addCheck({ kind: "cuid2", ...errorUtil2.errToObj(message) });
+  cuid2(message2) {
+    return this._addCheck({ kind: "cuid2", ...errorUtil2.errToObj(message2) });
   }
-  ulid(message) {
-    return this._addCheck({ kind: "ulid", ...errorUtil2.errToObj(message) });
+  ulid(message2) {
+    return this._addCheck({ kind: "ulid", ...errorUtil2.errToObj(message2) });
   }
-  base64(message) {
-    return this._addCheck({ kind: "base64", ...errorUtil2.errToObj(message) });
+  base64(message2) {
+    return this._addCheck({ kind: "base64", ...errorUtil2.errToObj(message2) });
   }
-  base64url(message) {
+  base64url(message2) {
     return this._addCheck({
       kind: "base64url",
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
   jwt(options) {
@@ -35160,8 +35160,8 @@ var ZodString2 = class _ZodString extends ZodType2 {
       ...errorUtil2.errToObj(options?.message)
     });
   }
-  date(message) {
-    return this._addCheck({ kind: "date", message });
+  date(message2) {
+    return this._addCheck({ kind: "date", message: message2 });
   }
   time(options) {
     if (typeof options === "string") {
@@ -35177,14 +35177,14 @@ var ZodString2 = class _ZodString extends ZodType2 {
       ...errorUtil2.errToObj(options?.message)
     });
   }
-  duration(message) {
-    return this._addCheck({ kind: "duration", ...errorUtil2.errToObj(message) });
+  duration(message2) {
+    return this._addCheck({ kind: "duration", ...errorUtil2.errToObj(message2) });
   }
-  regex(regex, message) {
+  regex(regex, message2) {
     return this._addCheck({
       kind: "regex",
       regex,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
   includes(value2, options) {
@@ -35195,46 +35195,46 @@ var ZodString2 = class _ZodString extends ZodType2 {
       ...errorUtil2.errToObj(options?.message)
     });
   }
-  startsWith(value2, message) {
+  startsWith(value2, message2) {
     return this._addCheck({
       kind: "startsWith",
       value: value2,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
-  endsWith(value2, message) {
+  endsWith(value2, message2) {
     return this._addCheck({
       kind: "endsWith",
       value: value2,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return this._addCheck({
       kind: "min",
       value: minLength,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return this._addCheck({
       kind: "max",
       value: maxLength,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return this._addCheck({
       kind: "length",
       value: len,
-      ...errorUtil2.errToObj(message)
+      ...errorUtil2.errToObj(message2)
     });
   }
   /**
    * Equivalent to `.min(1)`
    */
-  nonempty(message) {
-    return this.min(1, errorUtil2.errToObj(message));
+  nonempty(message2) {
+    return this.min(1, errorUtil2.errToObj(message2));
   }
   trim() {
     return new _ZodString({
@@ -35427,19 +35427,19 @@ var ZodNumber2 = class _ZodNumber extends ZodType2 {
     }
     return { status: status.value, value: input.data };
   }
-  gte(value2, message) {
-    return this.setLimit("min", value2, true, errorUtil2.toString(message));
+  gte(value2, message2) {
+    return this.setLimit("min", value2, true, errorUtil2.toString(message2));
   }
-  gt(value2, message) {
-    return this.setLimit("min", value2, false, errorUtil2.toString(message));
+  gt(value2, message2) {
+    return this.setLimit("min", value2, false, errorUtil2.toString(message2));
   }
-  lte(value2, message) {
-    return this.setLimit("max", value2, true, errorUtil2.toString(message));
+  lte(value2, message2) {
+    return this.setLimit("max", value2, true, errorUtil2.toString(message2));
   }
-  lt(value2, message) {
-    return this.setLimit("max", value2, false, errorUtil2.toString(message));
+  lt(value2, message2) {
+    return this.setLimit("max", value2, false, errorUtil2.toString(message2));
   }
-  setLimit(kind, value2, inclusive, message) {
+  setLimit(kind, value2, inclusive, message2) {
     return new _ZodNumber({
       ...this._def,
       checks: [
@@ -35448,7 +35448,7 @@ var ZodNumber2 = class _ZodNumber extends ZodType2 {
           kind,
           value: value2,
           inclusive,
-          message: errorUtil2.toString(message)
+          message: errorUtil2.toString(message2)
         }
       ]
     });
@@ -35459,68 +35459,68 @@ var ZodNumber2 = class _ZodNumber extends ZodType2 {
       checks: [...this._def.checks, check2]
     });
   }
-  int(message) {
+  int(message2) {
     return this._addCheck({
       kind: "int",
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: false,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: false,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: true,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: true,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  multipleOf(value2, message) {
+  multipleOf(value2, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value2,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  finite(message) {
+  finite(message2) {
     return this._addCheck({
       kind: "finite",
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  safe(message) {
+  safe(message2) {
     return this._addCheck({
       kind: "min",
       inclusive: true,
       value: Number.MIN_SAFE_INTEGER,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     })._addCheck({
       kind: "max",
       inclusive: true,
       value: Number.MAX_SAFE_INTEGER,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
   get minValue() {
@@ -35643,19 +35643,19 @@ var ZodBigInt2 = class _ZodBigInt extends ZodType2 {
     });
     return INVALID2;
   }
-  gte(value2, message) {
-    return this.setLimit("min", value2, true, errorUtil2.toString(message));
+  gte(value2, message2) {
+    return this.setLimit("min", value2, true, errorUtil2.toString(message2));
   }
-  gt(value2, message) {
-    return this.setLimit("min", value2, false, errorUtil2.toString(message));
+  gt(value2, message2) {
+    return this.setLimit("min", value2, false, errorUtil2.toString(message2));
   }
-  lte(value2, message) {
-    return this.setLimit("max", value2, true, errorUtil2.toString(message));
+  lte(value2, message2) {
+    return this.setLimit("max", value2, true, errorUtil2.toString(message2));
   }
-  lt(value2, message) {
-    return this.setLimit("max", value2, false, errorUtil2.toString(message));
+  lt(value2, message2) {
+    return this.setLimit("max", value2, false, errorUtil2.toString(message2));
   }
-  setLimit(kind, value2, inclusive, message) {
+  setLimit(kind, value2, inclusive, message2) {
     return new _ZodBigInt({
       ...this._def,
       checks: [
@@ -35664,7 +35664,7 @@ var ZodBigInt2 = class _ZodBigInt extends ZodType2 {
           kind,
           value: value2,
           inclusive,
-          message: errorUtil2.toString(message)
+          message: errorUtil2.toString(message2)
         }
       ]
     });
@@ -35675,43 +35675,43 @@ var ZodBigInt2 = class _ZodBigInt extends ZodType2 {
       checks: [...this._def.checks, check2]
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  multipleOf(value2, message) {
+  multipleOf(value2, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value2,
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
   get minValue() {
@@ -35834,18 +35834,18 @@ var ZodDate2 = class _ZodDate extends ZodType2 {
       checks: [...this._def.checks, check2]
     });
   }
-  min(minDate, message) {
+  min(minDate, message2) {
     return this._addCheck({
       kind: "min",
       value: minDate.getTime(),
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
-  max(maxDate, message) {
+  max(maxDate, message2) {
     return this._addCheck({
       kind: "max",
       value: maxDate.getTime(),
-      message: errorUtil2.toString(message)
+      message: errorUtil2.toString(message2)
     });
   }
   get minDate() {
@@ -36077,26 +36077,26 @@ var ZodArray2 = class _ZodArray extends ZodType2 {
   get element() {
     return this._def.type;
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return new _ZodArray({
       ...this._def,
-      minLength: { value: minLength, message: errorUtil2.toString(message) }
+      minLength: { value: minLength, message: errorUtil2.toString(message2) }
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return new _ZodArray({
       ...this._def,
-      maxLength: { value: maxLength, message: errorUtil2.toString(message) }
+      maxLength: { value: maxLength, message: errorUtil2.toString(message2) }
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return new _ZodArray({
       ...this._def,
-      exactLength: { value: len, message: errorUtil2.toString(message) }
+      exactLength: { value: len, message: errorUtil2.toString(message2) }
     });
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodArray2.create = (schema, params) => {
@@ -36239,17 +36239,17 @@ var ZodObject2 = class _ZodObject extends ZodType2 {
   get shape() {
     return this._def.shape();
   }
-  strict(message) {
+  strict(message2) {
     errorUtil2.errToObj;
     return new _ZodObject({
       ...this._def,
       unknownKeys: "strict",
-      ...message !== void 0 ? {
+      ...message2 !== void 0 ? {
         errorMap: (issue, ctx) => {
           const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
           if (issue.code === "unrecognized_keys")
             return {
-              message: errorUtil2.errToObj(message).message ?? defaultError
+              message: errorUtil2.errToObj(message2).message ?? defaultError
             };
           return {
             message: defaultError
@@ -37005,23 +37005,23 @@ var ZodSet2 = class _ZodSet extends ZodType2 {
       return finalizeSet(elements2);
     }
   }
-  min(minSize, message) {
+  min(minSize, message2) {
     return new _ZodSet({
       ...this._def,
-      minSize: { value: minSize, message: errorUtil2.toString(message) }
+      minSize: { value: minSize, message: errorUtil2.toString(message2) }
     });
   }
-  max(maxSize, message) {
+  max(maxSize, message2) {
     return new _ZodSet({
       ...this._def,
-      maxSize: { value: maxSize, message: errorUtil2.toString(message) }
+      maxSize: { value: maxSize, message: errorUtil2.toString(message2) }
     });
   }
-  size(size2, message) {
-    return this.min(size2, message).max(size2, message);
+  size(size2, message2) {
+    return this.min(size2, message2).max(size2, message2);
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodSet2.create = (valueType, params) => {
@@ -38064,6 +38064,90 @@ ${site.groups.map(
 ${empty3}
 </main>
 </div>`
+};
+
+// raw:src/client/chat.js?raw
+var chat_default = '(()=>{const n=(t,e=document)=>e.querySelector(t),i=(t,e=document)=>[...e.querySelectorAll(t)],d=n("[data-chat]"),I=n("[data-talk]"),y=n("[data-entries]"),l=i("[data-item]"),h=t=>n("[data-link]",t).getAttribute("href"),O=()=>!matchMedia("(min-width: 60rem)").matches,x=`awwwesome:known:${location.pathname.replace(/index\\.html$/,"")}`;let c=null;try{const t=JSON.parse(localStorage.getItem(x));Array.isArray(t)&&(c=new Set(t))}catch{}const f=new Set(c?l.filter(t=>!c.has(h(t))):[]),S=()=>{const t=l.map(h).filter(e=>c.has(e));try{localStorage.setItem(x,JSON.stringify([...new Set(t)]))}catch{}};c??=new Set(l.map(h)),S();const o=i("[data-sheet]").map(t=>({sheet:t,entry:n(`[data-open][href="#${CSS.escape(t.id)}"]`,y),news:i("[data-item]",t).filter(e=>f.has(e)),isRead:!1})),w=({news:t,isRead:e})=>e?0:t.length;for(const{sheet:t,entry:e,news:a}of o){if(a.length===0)continue;const u=document.createElement("ul");for(const p of a){p.setAttribute("data-new","");const B=p.closest("[data-part]")?.dataset.part;if(B){const v=document.createElement("span");v.className="part",v.textContent=B,n(".bubble",p).prepend(v)}u.append(p)}const r=document.createElement("p");r.className="line";const s=document.createElement("span");s.textContent=`${a.length} new since your last visit`,r.append(s);const m=document.createElement("section");m.setAttribute("data-group",""),m.setAttribute("data-news",""),m.append(r,u),n(".messages",t).append(m),n("[data-last]",e).textContent=a.at(-1).dataset.name}o.sort((t,e)=>!!e.news.length-!!t.news.length);const g=n("[data-next]");for(const{sheet:t,entry:e}of o)y.append(e.closest("li")),I.insertBefore(t,g);const k=()=>{for(const t of o){const e=w(t),a=n("[data-unread]",t.entry);a.hidden=e===0,a.textContent=e,a.title=`${e} new`,t.entry.toggleAttribute("data-has-news",e>0)}},A=()=>o.find(({sheet:t})=>t.hasAttribute("data-active"));let b;const E=()=>{const t=A();if(!t||O()&&!d.hasAttribute("data-reading"))return;if(!t.isRead&&t.news.length>0){t.isRead=!0;for(const s of t.news)c.add(h(s));S(),k()}const a=o.filter(s=>s!==t&&!s.sheet.hidden).find(s=>w(s)>0)??o.slice(o.indexOf(t)+1).find(({sheet:s})=>!s.hidden);if(g.hidden=!a,a&&(n("[data-next-label]").textContent=w(a)>0?"Next with news:":"Next:",n("[data-next-name]").textContent=n("h2",a.sheet).textContent,n("button",g).onclick=()=>a.entry.click()),b===t)return;b=t;const u=n(".messages",t.sheet),r=n("[data-news]:not([hidden])",t.sheet);u.scrollTop=r?r.offsetTop-80:0};document.addEventListener("list:update",E);const C=()=>{d.setAttribute("data-reading",""),E()},N=()=>{d.removeAttribute("data-reading"),A()?.entry.focus(),b=void 0};for(const{entry:t,sheet:e}of o)t.addEventListener("click",()=>{setTimeout(()=>{C(),n("h2",e).focus({preventScroll:!0})})});for(const t of i("[data-back]"))t.addEventListener("click",()=>{history.replaceState(null,"",location.pathname+location.search),N()});addEventListener("hashchange",()=>{location.hash?C():N()}),document.getElementById(decodeURIComponent(location.hash.slice(1)))&&d.setAttribute("data-reading","");const L=i("[data-view]");n("[data-views]").hidden=f.size===0,n("[data-news-total]").textContent=new Set([...f].map(t=>t.dataset.item)).size;const $=t=>{for(const e of L)e.setAttribute("aria-pressed",String(e.dataset.view===t));for(const e of l)e.toggleAttribute("data-left-out",t==="new"&&!f.has(e))};for(const t of L)t.addEventListener("click",()=>{$(t.dataset.view),n("[data-search]").dispatchEvent(new Event("input"))});n("[data-clear]").addEventListener("click",()=>$("all")),k()})();';
+
+// src/themes/chat.ts
+init_html();
+
+// raw:src/themes/chat.css?raw
+var chat_default2 = ':root{--ink: light-dark(#2b1a30, #f0e6f4);--soft: light-dark(#665568, #bbaac2);--line: light-dark(#e2d8dd, #3d2d46);--paper: light-dark(#faf6ee, #17101b);--side: light-dark(#f3ede7, #1e1523);--page: light-dark(#fff, #2a1e31);--card: light-dark(#f8f4f0, #1e1523);--chosen: light-dark(#ebe0f7, #3b2a4a);--tint: .12;--radius: .875rem}:root:has([data-colors=green]){--ink: light-dark(#14231c, #e8f3ec);--soft: light-dark(#4a5e53, #a3b8ad);--line: light-dark(#d3ddd2, #28392f);--paper: light-dark(#efe9df, #0d1613);--side: light-dark(#fff, #121e1a);--page: light-dark(#e2f7d9, #1b3a2d);--card: light-dark(#d2edc7, #14291f);--chosen: light-dark(#e4efe6, #22352c)}:root:has([data-colors=blue]){--ink: light-dark(#132238, #e8f0fa);--soft: light-dark(#4e6078, #a3b4ca);--line: light-dark(#d0dbe8, #2a3a50);--paper: light-dark(#e9f0f7, #0d141e);--side: light-dark(#fff, #131c29);--page: light-dark(#fff, #1c2c42);--card: light-dark(#eff5fb, #132033);--chosen: light-dark(#dce9fb, #21395a)}:root:has([data-colors=mono]){--ink: light-dark(#111, #f2f2f2);--soft: light-dark(#595959, #adadad);--line: light-dark(#dcdcdc, #353535);--paper: light-dark(#f4f4f4, #0e0e0e);--side: light-dark(#fff, #151515);--page: light-dark(#fff, #232323);--card: light-dark(#f2f2f2, #181818);--chosen: light-dark(#e6e6e6, #303030);--tint: 0}:root:has([data-colors=green]:not([data-own-color])){--accent: #14804a;--on-accent: #fff;--accent-ink: light-dark(#0f6b3d, #5fd699)}:root:has([data-colors=blue]:not([data-own-color])){--accent: #1f66c7;--on-accent: #fff;--accent-ink: light-dark(#1a58ad, #8abaff)}:root:has([data-colors=mono]:not([data-own-color])){--accent: #d0342c;--on-accent: #fff;--accent-ink: light-dark(#b52a23, #ff9088)}body{background:var(--paper);color:var(--ink)}.list{background:var(--side)}.list header{display:grid;gap:.75rem;padding:1.25rem 1.25rem .75rem;border-bottom:1px solid var(--line)}h1{font-size:1.375rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.about{margin-top:-.5rem;color:var(--soft);font-size:.9375rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.search,.repository,.export,.mode,.filter,.views button,.empty button{min-height:2.5rem;padding:.375rem .875rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:1.25rem;font-size:.875rem;font-weight:600;text-decoration:none}:is(.repository,.export,.mode,.filter,.views button):hover{border-color:var(--soft)}.repository{display:inline-flex;align-items:center}.mode{display:grid;place-items:center;width:2.5rem;padding:0}.search{width:100%;font-size:1rem;font-weight:400}.search::placeholder{color:var(--soft);opacity:1}.filters-row,.filters,.views{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.count{color:var(--soft);font-size:.875rem}.filter,.views button{min-height:2.25rem}.filter[aria-pressed=true],.views [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--side)}nav{padding:.5rem}nav a{display:flex;align-items:center;gap:.75rem;min-height:4rem;padding:.5rem .75rem;border-radius:var(--radius);text-decoration:none}nav a:hover{background:color-mix(in srgb,var(--chosen) 50%,#0000)}.badge{display:grid;flex:none;place-items:center;width:2.75rem;height:2.75rem;background:oklch(.47 var(--tint) var(--hue));color:#fff;border-radius:50%;font-size:.875rem;font-weight:700}.entry{flex:1;min-width:0}.entry b,.last{display:block;overflow:hidden;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.last,.number{color:var(--soft);font-size:.875rem}.unread{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;padding-inline:.4375rem;background:var(--accent);color:var(--on-accent);border-radius:.75rem;font-size:.8125rem;font-weight:700}[data-has-news] .number{display:none}[data-has-news] .last{color:var(--ink);font-weight:600}.talk-top{display:flex;align-items:center;gap:.75rem;min-height:4.25rem;padding:.625rem 1.25rem;background:var(--side);border-bottom:1px solid var(--line)}.talk-top>div{min-width:0}.talk-top p{color:var(--soft);font-size:.875rem;line-height:1.3}h2{font-size:1.125rem;font-weight:700;line-height:1.3}h2:focus-visible{outline:none}.back{width:2.75rem;height:2.75rem;margin-left:-.75rem;background:none;border:0;border-radius:50%;font-size:1.375rem}.messages{position:relative;padding:1.25rem}.messages li{max-width:36rem;margin-bottom:.75rem;padding-left:.5rem}.bubble{display:grid;gap:.5rem;padding:.5rem;background:var(--page);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius)}.bubble:before{content:"";position:absolute;top:0;left:0;width:.5625rem;height:.625rem;background:var(--page);clip-path:polygon(0 0,100% 0,100% 100%)}.messages li:hover .bubble{border-color:var(--soft)}.card{display:grid;padding:.5rem .75rem;background:var(--card);border-radius:.5rem}.cover{font-weight:700;text-decoration:none}.messages li:hover .cover{text-decoration:underline;text-underline-offset:3px}.cover:focus-visible{outline:none}.messages li:has(.cover:focus-visible) .bubble{outline:2px solid var(--accent-ink);outline-offset:2px}.host{color:var(--soft);font-size:.875rem}.text,.markers,.part{padding-inline:.75rem}.text{padding-bottom:.25rem}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;padding-bottom:.25rem;color:var(--soft);font-size:.875rem}.part{padding-top:.125rem;color:var(--soft);font-size:.875rem;font-weight:600}h3{margin:1.25rem 0 .75rem;font-size:.875rem;font-weight:600;text-align:center}h3 span{display:inline-block;padding:.25rem .875rem;background:var(--side);border:1px solid var(--line);border-radius:1rem;color:var(--soft)}.line{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 1rem;color:var(--accent-ink);font-size:.875rem;font-weight:700}.line:before,.line:after{content:"";flex:1;height:1px;background:currentColor}[data-new] .bubble:after{content:"";position:absolute;top:1rem;right:.75rem;width:.625rem;height:.625rem;background:var(--accent-ink);border-radius:50%}[data-new] .card{padding-right:1.75rem}.next{padding:.75rem 1.25rem;background:var(--side);border-top:1px solid var(--line);text-align:right}.next button{max-width:100%;min-height:2.75rem;padding:.375rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:1.375rem;font-size:.9375rem}.next button:hover{filter:brightness(1.1)}.empty{display:grid;justify-items:center;gap:.75rem;padding:2rem 1rem;text-align:center}.js .chat{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);height:100dvh}.js .list{overflow-y:auto}.js main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}.js .talk[data-active]{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}.js .messages{overflow-y:auto;overscroll-behavior:contain}@media(min-width:60rem){.js .chat{grid-template-columns:24.5rem minmax(0,1fr)}.js .list{border-right:1px solid var(--line)}nav a[aria-current]{background:var(--chosen)}.back{display:none}.messages{padding-inline:2rem}}@media(max-width:59.99rem){.js .chat[data-reading] .list,.js .chat:not([data-reading]) main{display:none}.messages{padding:1rem .75rem}.next button{width:100%}}';
+
+// src/themes/chat.ts
+init_parts();
+var CHAT_COLORS = {
+  plum: "#c8382a",
+  green: "#14804a",
+  blue: "#1f66c7",
+  mono: "#d0342c"
+};
+function initialsOf(title) {
+  const words = title.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const [first2 = "#", second] = words;
+  const letters = second ? [...first2].slice(0, 1).concat([...second].slice(0, 1)) : [...first2].slice(0, 2);
+  return letters.join("").toUpperCase();
+}
+var itemsOf = ({ items, children }) => [
+  ...items,
+  ...children.flatMap(itemsOf)
+];
+var badge = (title, index2) => html8`<span class="badge" style="${hue(index2)}" aria-hidden="true">${initialsOf(title)}</span>`;
+var message = (item, site) => {
+  const text8 = description(item);
+  return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${link3(item, "cover")}<span class="host">${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
+};
+var messages = (items, site) => items.length > 0 && html8`<ul>${items.map((item) => message(item, site))}</ul>`;
+var chat = {
+  name: "chat",
+  description: "Conversations with messages, which show what is new",
+  uses: ["read", "fun"],
+  defaults: {
+    color: CHAT_COLORS.plum,
+    font: "plus-jakarta-sans",
+    mode: "auto",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {
+    colors: external_exports2.enum(Object.keys(CHAT_COLORS)).default("plum")
+  },
+  surfaces: { light: "#ffffff", dark: "#2a1e31" },
+  css: chat_default2,
+  render: (site, { colors, color: color2 }) => {
+    const isOwn = color2.toLowerCase() !== CHAT_COLORS.plum;
+    return html8`<div class="chat" data-chat data-colors="${colors}"${isOwn && raw2(" data-own-color")}>
+<div class="list">
+<header>
+<h1>${site.title}</h1>
+${site.description && html8`<p class="about">${site.description}</p>`}
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+${searchField("Search messages\u2026")}
+<div class="filters-row"><div class="views" role="group" aria-label="Show" data-views hidden><button type="button" data-view="all" aria-pressed="true">All</button><button type="button" data-view="new" aria-pressed="false">New <b data-news-total></b></button></div>${count(site)}${markerFilters(site)}</div>
+</header>
+<nav aria-label="Conversations"><ul data-entries>${site.groups.map(
+      (group, index2) => html8`<li><a href="#${group.id}" data-open>${badge(group.title, index2)}<span class="entry"><b>${group.title}</b><span class="last" data-last>${itemsOf(group).at(-1)?.title}</span></span><span class="number" data-open-count>${group.count}</span><span class="unread" data-unread hidden></span></a></li>`
+    )}</ul></nav>
+${empty3}
+</div>
+<main data-talk>
+${site.groups.map(
+      (group, index2) => html8`<section class="talk" id="${group.id}" data-group data-sheet>
+<div class="talk-top"><button type="button" class="back" data-back data-js aria-label="Back to the conversations">←</button>${badge(group.title, index2)}<div><h2 tabindex="-1">${group.title}</h2><p><span data-group-count>${group.count}</span> ${group.count === 1 ? "link" : "links"}</p></div></div>
+<div class="messages">
+${messages(group.items, site)}
+${flattenPaths(group.children).map(
+        ({ id, path: path4, items }) => html8`<section id="${id}" data-group data-part="${path4}"><h3><span>${path4}</span></h3>${messages(items, site)}</section>`
+      )}
+</div>
+</section>`
+    )}
+<div class="next" data-next data-js hidden><button type="button"><span data-next-label></span> <b data-next-name></b> <span aria-hidden="true">→</span></button></div>
+</main>
+</div>
+<script>${raw2(chat_default)}</script>`;
+  }
 };
 
 // src/themes/classic.ts
@@ -42004,16 +42088,16 @@ var swatch_default = ':root{--radius: 2px;--page: light-dark(#fafafa, #111111);-
 // src/themes/swatch.ts
 var PALETTES = ["oklch", "wada"];
 var columnsFor = (size2) => [5, 6, 9].includes(size2) ? 3 : Math.min(size2, 4);
-var itemsOf = ({ items, children }) => [
+var itemsOf2 = ({ items, children }) => [
   ...items,
-  ...children.flatMap(itemsOf)
+  ...children.flatMap(itemsOf2)
 ];
 var sectionOf = ({ sections }) => sections[0]?.id ?? "";
 function paint(site, palette, color2) {
   const scales = new Map(
     site.sections.map(({ id }) => [id, /* @__PURE__ */ new Set()])
   );
-  for (const item of site.groups.flatMap(itemsOf)) {
+  for (const item of site.groups.flatMap(itemsOf2)) {
     const id = sectionOf(item);
     scales.set(id, (scales.get(id) ?? /* @__PURE__ */ new Set()).add(item.id));
   }
@@ -42610,7 +42694,8 @@ var themes = [
   profile,
   dex,
   trail2,
-  roadmap
+  roadmap,
+  chat
 ];
 function findTheme(name) {
   const theme = themes.find((candidate) => candidate.name === name);
@@ -42637,9 +42722,9 @@ var hasTemplate = (config) => "file" in config.theme;
 function check(schema, input, prefix = []) {
   const result = schema.safeParse(input);
   if (result.success) return result.data;
-  const problems = result.error.issues.map(({ path: path4, message }) => {
+  const problems = result.error.issues.map(({ path: path4, message: message2 }) => {
     const place = [...prefix, ...path4].join(".");
-    return place ? `${place}: ${message}` : message;
+    return place ? `${place}: ${message2}` : message2;
   });
   throw new Error(problems.join("\n"));
 }
