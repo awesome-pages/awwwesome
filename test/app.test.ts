@@ -500,18 +500,47 @@ describe('suggestions', () => {
 		expect(first('Awesome Tools', 1339)).toBe('search');
 		expect(first('My links', 6)).toBe('profile');
 		expect(first('Books for tool makers', 400)).toBe('newspaper');
+		expect(first('Awesome Game Engines', 98)).toBe('arcade');
+		expect(first('Awesome Linux Ricing', 98)).toBe('terminal');
+		expect(first('Awesome Postman Alternatives', 53)).toBe('table');
 		// Part of a word is not the word
 		expect(first('Stools and bookshelves', 200)).toBe('table');
 	});
 
+	it('should not mistake one subject for another', () => {
+		for (const [about, theme] of [
+			['Deep Learning Resources', 'trail'],
+			['Community Detection', 'chat'],
+			['Indie Hackers', 'terminal'],
+			['Computer-Science Opportunities', 'elements'],
+			['Software Design', 'swiss'],
+		] as const) {
+			expect(suggest(about, 90).map((found) => found.theme)).not.toContain(
+				theme,
+			);
+		}
+	});
+
+	it('should look at what the links are', () => {
+		const facts = { title: 'Things', description: '', links: 200 };
+		const sections = many(9);
+		const names = (more: { described?: number; papers?: number }) =>
+			suggestThemes({ ...facts, sections, ...more }).map(({ theme }) => theme);
+		expect(names({ papers: 0.8 })[0]).toBe('table');
+		expect(names({ described: 0.9 })[0]).toBe('columns');
+		expect(names({ described: 0.1 })).not.toContain('columns');
+	});
+
 	it('should say why, with the numbers of the list', () => {
-		const [table, guide] = suggest('Things', 300, many(9));
-		expect(table?.reason).toContain('300 links');
-		expect(guide?.reason).toContain('9 sections');
+		const found = suggest('Things', 300, many(9));
+		const reason = (name: string) =>
+			found.find(({ theme }) => theme === name)?.reason;
+		expect(reason('table')).toContain('300 links');
+		expect(reason('guide')).toContain('9 sections');
 	});
 
 	it('should not count the hidden sections', () => {
-		const sections = [...many(7), section('License')];
+		const sections = [...many(6), section('License')];
 		const names = (hidden?: string[]) =>
 			suggest('Things', 90, sections, hidden).map(({ theme }) => theme);
 		expect(names()).toContain('guide');

@@ -32,7 +32,7 @@ pnpm app         # http://127.0.0.1:5301
 pnpm app:build   # static files in dist-app
 ```
 
-The themes suggested for a list come from the rules in `app/src/suggest.ts`, which look at its title, its description and how many links and sections it has. A new theme that suits a kind of list better than the others needs a rule there.
+The themes suggested for a list come from the rules in `app/src/suggest.ts`, in two parts: what the list is about (its title, a bit of its description, and whether its links are papers) and how it is (how many links and sections it has, and how many links have a description). The first suggestion of each part comes first. They were checked against 3,391 awesome lists. A new theme that suits a kind of list better than the others needs a rule there.
 
 ## Pictures
 

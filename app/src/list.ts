@@ -34,6 +34,10 @@ export interface List {
 	/** The workflow that publishes the site, or where to create it */
 	workflow?: Workflow;
 	links: number;
+	/** How many of the links have a description, from 0 to 1 */
+	described?: number;
+	/** How many of them are scientific papers, from 0 to 1 */
+	papers?: number;
 	/** The ones inside another have a depth, from 1 */
 	sections: { title: string; links: number; depth?: number }[];
 	/** What the site shows when nothing is configured */
@@ -326,6 +330,9 @@ function countLinks(domain: DomainV1) {
 	return counts;
 }
 
+const PAPERS =
+	/^https?:\/\/(?:[\w-]+\.)*(?:arxiv|doi|openreview|aclanthology|aclweb|biorxiv|semanticscholar|usenix|neurips|nips|mlr|ieee|acm|thecvf|nature)\.(?:org|net|com|cc|press)\//i;
+
 export async function describeList(
 	markdown: string,
 	source: string,
@@ -337,7 +344,8 @@ export async function describeList(
 		parseMarkdown(markdown, { source, read: { hide: [] } }),
 		parseMarkdown(markdown, { source, read: standard }),
 	]);
-	const links = shown.items.filter(({ url }) => url).length;
+	const items = shown.items.filter(({ url }) => url);
+	const links = items.length;
 	if (links === 0) {
 		throw new ListProblem(
 			'content',
@@ -366,6 +374,9 @@ export async function describeList(
 			: [];
 	});
 
+	const share = (test: (item: (typeof items)[number]) => unknown) =>
+		items.filter(test).length / links;
+
 	return {
 		markdown,
 		source,
@@ -373,6 +384,12 @@ export async function describeList(
 		address: null,
 		repository: null,
 		links,
+		described: share(({ descriptionHtml }) => descriptionHtml),
+		papers: share(({ url, links = [] }) =>
+			[url, ...links.map((link) => link.url)].some((address) =>
+				PAPERS.test(address ?? ''),
+			),
+		),
 		sections,
 		title: shown.meta.title ?? '',
 		description: shown.meta.description ?? '',
