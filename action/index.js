@@ -38267,6 +38267,2766 @@ ${empty3}
 </div>`
 };
 
+// raw:src/client/dex.js?raw
+var dex_default = '(()=>{const r=(t,e=document)=>[...e.querySelectorAll(t)],v=`awwwesome:found:${location.pathname.replace(/index\\.html$/,"")}`,f=r("[data-item]"),h=t=>t.querySelector("[data-link]").getAttribute("href"),y=new Set(f.map(h));let i=new Set;try{const t=JSON.parse(localStorage.getItem(v));Array.isArray(t)&&(i=new Set(t))}catch{}const k=()=>{for(const e of f)e.toggleAttribute("data-found",i.has(h(e)));for(const e of r("[data-found-in]")){const o=e.closest("[data-group]"),{length:n}=r("[data-item][data-found]",o),a=n===r("[data-item]",o).length;e.textContent=n,o.toggleAttribute("data-complete",a),document.querySelector(`[data-post="${o.id}"]`)?.toggleAttribute("data-complete",a)}const t=[...y].filter(e=>i.has(e)).length;document.querySelector("[data-found-total]").textContent=t,document.querySelector(\'[data-state="found"] b\').textContent=t,document.querySelector(\'[data-state="missing"] b\').textContent=y.size-t,document.querySelector("[data-found-bar]").style.width=`${t/y.size*100}%`,q()},x=document.querySelector("[data-pane]"),P={move:[660],appear:[523,784,1047],found:[784,988,1175,1568]},b=document.querySelector("[data-sounds]");let c=!1,l;try{c=localStorage.getItem("awwwesome:sounds")==="on"}catch{}const m=t=>{if(c)try{l??=new AudioContext,l.resume(),P[t].forEach((e,o)=>{const n=l.currentTime+o*.07,a=l.createOscillator(),s=l.createGain();a.type="square",a.frequency.value=e,s.gain.setValueAtTime(.04,n),s.gain.exponentialRampToValueAtTime(1e-4,n+.09),a.connect(s).connect(l.destination),a.start(n),a.stop(n+.1)})}catch{}};b.setAttribute("aria-pressed",String(c)),b.addEventListener("click",()=>{c=!c,b.setAttribute("aria-pressed",String(c));try{localStorage.setItem("awwwesome:sounds",c?"on":"off")}catch{}m("appear")}),document.addEventListener("keydown",({key:t,target:e})=>{e.closest?.("[data-item], [data-options]")&&t.startsWith("Arrow")&&m("move")});const E=document.querySelector("[data-visit]"),q=()=>{const t=document.querySelector("[data-selected]");t&&(E.href=h(t),E.setAttribute("aria-label",`Visit ${t.dataset.name}`),x.toggleAttribute("data-found",t.hasAttribute("data-found")))};new MutationObserver(q).observe(x,{childList:!0});const L=t=>{if(t.type==="auxclick"&&t.button!==1)return;const e=t.target.closest("[data-link], [data-visit]");if(!e)return;const o=e.getAttribute("href");m(i.has(o)?"move":"found"),i.add(o);try{localStorage.setItem(v,JSON.stringify([...i]))}catch{}k()};document.addEventListener("click",L),document.addEventListener("auxclick",L);const I=r("[data-state]"),R=document.querySelector("[data-search]"),C=t=>{for(const e of I)e.setAttribute("aria-pressed",String(e.dataset.state===t));for(const e of f){const o=e.hasAttribute("data-found");e.toggleAttribute("data-left-out",t!=="all"&&o!==(t==="found"))}};for(const t of I)t.addEventListener("click",()=>{C(t.dataset.state),R.dispatchEvent(new Event("input"))});document.querySelector("[data-clear]").addEventListener("click",()=>C("all"));for(const t of r("[data-step]"))t.addEventListener("click",()=>{const e=f.filter(s=>s.offsetParent),o=e.findIndex(s=>s.hasAttribute("data-selected")),n=Number(t.dataset.step);let a=e[(o+n+e.length)%e.length];if(n===0){const s=e.filter((N,D)=>D!==o),u=s.filter(N=>!N.hasAttribute("data-found")),B=u.length>0?u:s;a=B[Math.floor(Math.random()*B.length)]}a&&(m("appear"),a.querySelector("a").focus({preventScroll:!0}),t.focus({preventScroll:!0}),a.scrollIntoView({block:"center"}))});k();const M=r("[data-options] > *"),V={ArrowLeft:-1,ArrowRight:1,ArrowUp:-2,ArrowDown:2};document.querySelector("[data-options]").addEventListener("keydown",t=>{const e=V[t.key];e&&(t.preventDefault(),M[M.indexOf(t.target)+e]?.focus())});const w=document.querySelector("[data-trail]"),S=w.querySelector(".walker"),p=r("[data-post]",w);let A=0,O;const $=()=>Math.max(document.documentElement.scrollHeight-innerHeight,1);let d=[[0,0]];const z=t=>{const e=d.findIndex(([u])=>u>t);if(e<0)return d.at(-1)[1];if(e===0)return 0;const[[o,n],[a,s]]=[d[e-1],d[e]];return n+(t-o)/(a-o)*(s-n)},T=()=>{const t=z(scrollY+1);if(t===A)return;S.toggleAttribute("data-back",t<A),S.setAttribute("data-walking",""),A=t,w.style.setProperty("--at",t);const e=p.findLast(o=>!o.hidden&&Number(o.style.getPropertyValue("--at"))<=t+.002);for(const o of p)o.toggleAttribute("data-current",o===e);clearTimeout(O),O=setTimeout(()=>{S.removeAttribute("data-walking");const n=document.querySelector("[data-selected]")?.getBoundingClientRect();if(n&&n.bottom>130&&n.top<innerHeight)return;f.find(s=>s.offsetParent&&s.getBoundingClientRect().top>100)?.dispatchEvent(new MouseEvent("mouseenter"))},350)},g=()=>{for(const e of p)e.hidden=document.getElementById(e.dataset.post).hidden;const t=p.filter(e=>!e.hidden);d=[[0,0]],t.forEach((e,o)=>{const n=(o+1)/t.length;e.style.setProperty("--at",n);const{top:a}=document.getElementById(e.dataset.post).getBoundingClientRect(),s=t.length-1-o,u=$()-s*40;d.push([Math.max(Math.min(a+scrollY-76,u),d.at(-1)[0]+1),n])}),T()};addEventListener("scroll",T,{passive:!0}),addEventListener("resize",g),addEventListener("load",g),document.addEventListener("list:update",g),g()})();';
+
+// src/dex-creatures.json
+var dex_creatures_default = [
+  {
+    slug: "rockitten",
+    type: "earth",
+    shape: "hunter",
+    family: "rockitten",
+    authors: "Leo, Tamashihoshi, ShadowApex",
+    credit: "Original design by ShadowApex. Sprites by ShadowApex. Face sprites by Leo."
+  },
+  {
+    slug: "rockat",
+    type: "earth",
+    shape: "hunter",
+    family: "rockitten",
+    authors: "Leo",
+    credit: "Original design and sprites by Leo."
+  },
+  {
+    slug: "jemuar",
+    type: "earth",
+    shape: "hunter",
+    family: "rockitten",
+    authors: "Extyrannomon, Leo, Sanglorian, Tamashihoshi",
+    credit: "Original design by Leo. Sprites by tamashihoshi. Back sprite by Sanglorian. Other art by extyrannomon. Name by Sanglorian."
+  },
+  {
+    slug: "nut",
+    type: "metal",
+    shape: "blob",
+    family: "nut",
+    authors: "Sanglorian, TacoBot",
+    credit: "Original design and sprites by TacoBot. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?id=59"
+  },
+  {
+    slug: "bolt",
+    type: "metal",
+    shape: "blob",
+    family: "nut",
+    authors: "TacoBot",
+    credit: "Original design by TacoBot. Sprites by TacoBot. Face sprites by Sanglorian and TacoBot.",
+    source: "https://forum.tuxemon.org/thread.php?id=59"
+  },
+  {
+    slug: "arthrobolt",
+    type: "lightning",
+    shape: "humanoid",
+    family: "nut",
+    authors: "Leo, josepharaoh99",
+    credit: "Original design by josepharaoh99. Sprites by josepharaoh99. Other art by Leo.",
+    source: "https://forum.tuxemon.org/thread.php?id=72"
+  },
+  {
+    slug: "tweesher",
+    type: "frost",
+    shape: "flier",
+    family: "tweesher",
+    authors: "DevilDman, Leo, Sanglorian",
+    credit: "Original design by Leo and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian. Name by DevilDman. Overland sprites by HippasusTwo."
+  },
+  {
+    slug: "heronquak",
+    type: "frost",
+    shape: "flier",
+    family: "tweesher",
+    authors: "DevilDman, Leo, Levaine, Sanglorian",
+    credit: "Original design by Leo. Other art and name by DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "eaglace",
+    type: "frost",
+    shape: "flier",
+    family: "tweesher",
+    authors: "DevilDman, Leo, Levaine, Sanglorian",
+    credit: "Original design by Leo. Other art and name by DevilDman. Sprites by Levaine. Back sprite by Sanglorian."
+  },
+  {
+    slug: "lambert",
+    type: "wood",
+    shape: "sprite",
+    family: "lambert",
+    authors: "Bonny John, Chairry-Art, DevilDman, Levaine, Sanglorian, Smiley-Fakemon",
+    credit: "Original design by Sanglorian. Front sprite by Levaine and Chairry-Art. Other art by Smiley-Fakemon, DevilDman and Bonny John. Other sprites by Sanglorian and Levaine."
+  },
+  {
+    slug: "legko",
+    type: "wood",
+    shape: "serpent",
+    family: "lambert",
+    authors: "Chairry-Art, DevilDman, Sanglorian",
+    credit: "Original design by Sanglorian. Front sprite by Chairry-Art. Other art by DevilDman. Other sprites by Sanglorian."
+  },
+  {
+    slug: "moloch",
+    type: "wood",
+    shape: "brute",
+    family: "lambert",
+    authors: "Chairry-Art, DevilDman, Extyrannomon, Harris Fagotto, Leo, Levaine, Sanglorian",
+    credit: "Original design by Leo. Sprites by Sanglorian. Other art by extyrannomon, DevilDman, Harris Fagotto and Leo. Other sprites by Levaine and Chairry-Art."
+  },
+  {
+    slug: "agnite",
+    type: "fire",
+    shape: "dragon",
+    family: "agnite",
+    authors: "Chairry-Art, Leo, Levaine, Sanglorian, extyrannomon, aviculor",
+    credit: "Original design by Leo. Other art by Sanglorian and extyrannomon. Front and face sprites by aviculor. Back sprite by Sanglorian. Other sprites by Levaine and Chairry-Art."
+  },
+  {
+    slug: "agnidon",
+    type: "fire",
+    shape: "dragon",
+    family: "agnite",
+    authors: "Chairry-Art, Leo, Sanglorian, extyrannomon",
+    credit: "Original design by Leo. Other art by extyrannomon. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art."
+  },
+  {
+    slug: "agnigon",
+    type: "fire",
+    shape: "dragon",
+    family: "agnite",
+    authors: "Chairry-Art, Extyrannomon, Leo, Levaine, Sanglorian",
+    credit: "Original design by Leo. Other art by extyrannomon. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art."
+  },
+  {
+    slug: "grintot",
+    type: "earth",
+    shape: "brute",
+    family: "grintot",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "grinflare",
+    type: "earth",
+    shape: "brute",
+    family: "grintot",
+    authors: "Royaba, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Royaba and Spalding004. Back sprite by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "grintrock",
+    type: "lightning",
+    shape: "brute",
+    family: "grintot",
+    authors: "Royaba, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004 and Royaba. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "memnomnom",
+    type: "normal",
+    shape: "hunter",
+    family: "memnomnom",
+    authors: "Bonny John, Chairry-Art, Leo, MTC-Studio, Sanglorian",
+    credit: "Original design and sprites by Sanglorian. Other art by Leo, MTC-Studio and Bonny John. Other sprites by Chairry-Art."
+  },
+  {
+    slug: "miaownolith",
+    type: "earth",
+    shape: "hunter",
+    family: "memnomnom",
+    authors: "Bonny John, Levaine, MTC-Studio, Sanglorian",
+    credit: "Original design by Sanglorian. Other art by MTC-Studio and Bonny John. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "pyraminx",
+    type: "cosmic",
+    shape: "hunter",
+    family: "memnomnom",
+    authors: "Josepharaoh99, Leo",
+    credit: "Original design and sprites by Leo. Sprites tweaked by josepharaoh99."
+  },
+  {
+    slug: "mauai",
+    type: "metal",
+    shape: "humanoid",
+    family: "memnomnom",
+    authors: "Chairry-Art, Jaskrendix",
+    credit: "Design and front sprite by Chairry-Art. Back and face sprites by Jaskrendix.",
+    source: "https://www.deviantart.com/chairry-art/art/Tuxemon-Re-Imagined-020-021-827755250"
+  },
+  {
+    slug: "dollfin",
+    type: "water",
+    shape: "leviathan",
+    family: "dollfin",
+    authors: "Cavalcadeur, Chairry-Art, HippasusTwo, Leo, Tamashihoshi",
+    credit: "Original design and sprites by Cavalcadeur. Other art by Leo. Face sprites by tamashihoshi. Other sprites by Chairry-Art. Updated sprites by HippasusTwo."
+  },
+  {
+    slug: "delfeco",
+    type: "water",
+    shape: "piscine",
+    family: "dollfin",
+    authors: "Chairry-Art, HippasusTwo",
+    credit: "Design and front sprites by Chairry-Art. Face sprites by HippasusTwo.",
+    source: "https://www.deviantart.com/chairry-art/art/Tuxemon-Re-Imagined-023-024-827756419"
+  },
+  {
+    slug: "bigfin",
+    type: "water",
+    shape: "leviathan",
+    family: "dollfin",
+    authors: "Cavalcadeur, HippasusTwo, Kelvin Shadewing, Leo, Levaine, Rsg167, Sanglorian, Tamashihoshi, extyrannomon",
+    credit: "Original design by Cavalcadeur. Redesign by extyrannomon. Sprites by Cavalcadeur, rsg167, Kelvin Shadewing, HippasusTwo, Sanglorian, tamashihoshi and Levaine. Other art by Leo."
+  },
+  {
+    slug: "sharpfin",
+    type: "water",
+    shape: "piscine",
+    family: "dollfin",
+    authors: "Extyrannomon, Leo, Sanglorian",
+    credit: "Original design by Leo and extyrannomon. Sprites by Sanglorian."
+  },
+  {
+    slug: "budaye",
+    type: "wood",
+    shape: "sprite",
+    family: "budaye",
+    authors: "Bonny John, Leo, Levaine, ReallyDarkandWindie, Sanglorian",
+    credit: "Original design by Leo. Other art by ReallyDarkandWindy and Bonny John. Sprited by Levaine and Sanglorian. Sprite by Levaine. Back sprite by Sanglorian."
+  },
+  {
+    slug: "bamboon",
+    type: "wood",
+    shape: "sprite",
+    family: "budaye",
+    authors: "Mike Bramson, Sanglorian, Yalyn",
+    credit: "Original design by Mike Bramson. Sprites by Mike Bramson. Sprites tweaked by Sanglorian. Other art by Yalyn."
+  },
+  {
+    slug: "frondly",
+    type: "wood",
+    shape: "sprite",
+    family: "budaye",
+    authors: "Leo, Levaine, ReallyDarkandWindie, Sanglorian",
+    credit: "Original design by Leo. Other art by ReallyDarkandWindie. Sprites by Levaine. Back sprite by Sanglorian."
+  },
+  {
+    slug: "ignibus",
+    type: "fire",
+    shape: "leviathan",
+    family: "ignibus",
+    authors: "Cavalcadeur, HippasusTwo, Leo, Sanglorian",
+    credit: "Originally design by Cavalcadeur. Other art by Leo. Front sprite by Leo. Back and face sprites by Sanglorian. Other sprites by Cavalcadeur, HippasusTwo and Sanglorian. Name by josepharaoh99.",
+    source: "https://forum.tuxemon.org/thread.php?id=43"
+  },
+  {
+    slug: "embazook",
+    type: "metal",
+    shape: "serpent",
+    family: "ignibus",
+    authors: "Josepharaoh99, Leo, Sanglorian",
+    credit: "Original design by Leo. Front sprite by josepharaoh99. Other sprites by Sanglorian. Name by josepharaoh99."
+  },
+  {
+    slug: "eruptibus",
+    type: "earth",
+    shape: "landrace",
+    family: "ignibus",
+    authors: "Leo, josepharaoh99",
+    credit: "Original design by Leo. Sprites by josepharaoh99 and Leo."
+  },
+  {
+    slug: "cataspike",
+    type: "metal",
+    shape: "grub",
+    family: "cataspike",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "puparmor",
+    type: "metal",
+    shape: "blob",
+    family: "cataspike",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "weavifly",
+    type: "metal",
+    shape: "grub",
+    family: "cataspike",
+    authors: "HippasusTwo, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian. Alternative sprites tweaked by HippasusTwo.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "vamporm",
+    type: "venom",
+    shape: "grub",
+    family: "vamporm",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "dracune",
+    type: "venom",
+    shape: "blob",
+    family: "vamporm",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "fluttaflap",
+    type: "sky",
+    shape: "grub",
+    family: "vamporm",
+    authors: "Giovani rubio, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Redesign by giovani_rubio. Sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "aardorn",
+    type: "normal",
+    shape: "varmint",
+    family: "aardorn",
+    authors: "Giovani rubio, Sanglorian, Magic-Purple-Hermit",
+    credit: "Released under a Creative Commons Attribution-ShareAlike 3.0 licence in 2010 on DeviantArt. Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian. Magic-Purple-Hermit would like to be told if the creature is used. Art by giovani_rubio.",
+    source: "http://magic-purple-hermit.deviantart.com/art/Aardvark-Fakemon-155672307"
+  },
+  {
+    slug: "aardart",
+    type: "normal",
+    shape: "varmint",
+    family: "aardorn",
+    authors: "Josepharaoh99, Sanglorian, Magic-Purple-Hermit",
+    credit: "Released under a Creative Commons Attribution-ShareAlike 3.0 licence in 2010 on DeviantArt. Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian. Face sprites by josepharaoh99. Magic-Purple-Hermit would like to be told if the creature is used.",
+    source: "http://magic-purple-hermit.deviantart.com/art/Aardvark-Fakemon-155672307"
+  },
+  {
+    slug: "squabbit",
+    type: "heroic",
+    shape: "varmint",
+    family: "squabbit",
+    authors: "NikitaKurylev",
+    credit: "Original design and sprites by NikitaKurylev.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1356#p1356"
+  },
+  {
+    slug: "rabbitosaur",
+    type: "heroic",
+    shape: "varmint",
+    family: "squabbit",
+    authors: "NikitaKurylev",
+    credit: "Original design and sprites by NikitaKurylev.",
+    source: "https://forum.tuxemon.org/thread.php?id=72&p=2"
+  },
+  {
+    slug: "eyenemy",
+    type: "cosmic",
+    shape: "serpent",
+    family: "eyenemy",
+    authors: "Cavalcadeur",
+    credit: "Original design and sprites by Cavalcadeur."
+  },
+  {
+    slug: "eyesore",
+    type: "cosmic",
+    shape: "serpent",
+    family: "eyenemy",
+    authors: "Cavalcadeur, Josepharaoh99, Sanglorian",
+    credit: "Original design and sprites by Cavalcadeur. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian. Other sprites by josepharaoh99."
+  },
+  {
+    slug: "pipis",
+    type: "sky",
+    shape: "flier",
+    family: "pipis",
+    authors: "Lanea Zimmerman, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and front sprite by Spalding004. Back and face sprites by Sanglorian. Overland sprite by Lanea Zimmerman.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "strella",
+    type: "sky",
+    shape: "flier",
+    family: "pipis",
+    authors: "Lanea Zimmerman, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian. Overland sprites by Lanea Zimmerman.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "nudikill",
+    type: "water",
+    shape: "polliwog",
+    family: "nudikill",
+    authors: "DevilDman, Levaine, Sanglorian",
+    credit: "Original design by Sanglorian and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "nudimind",
+    type: "water",
+    shape: "polliwog",
+    family: "nudimind",
+    authors: "DevilDman, Levaine, Sanglorian",
+    credit: "Original design by DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "katapill",
+    type: "metal",
+    shape: "grub",
+    family: "katapill",
+    authors: "Adam Fegarido, Leo, Sanglorian, tamashihoshi",
+    credit: "Original design by Leo. Art by Adam Fegarido. Sprites by tamashihoshi. Sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "katacoon",
+    type: "metal",
+    shape: "grub",
+    family: "katapill",
+    authors: "Adam Fegarido, Leo, Tamashihoshi",
+    credit: "Original design by Leo. Sprites by tamashihoshi. Main art by Adam Fegarido."
+  },
+  {
+    slug: "bugnin",
+    type: "metal",
+    shape: "brute",
+    family: "katapill",
+    authors: "Adam Fegarido, Cavalcadeur, Josepharaoh99, Leo, tamashihoshi",
+    credit: "Original design by Leo. Front sprite by Leo and Cavalcadeur. Back sprite by tamashihoshi and josepharaoh99. Face sprites by josepharaoh99. Main art by Adam Fegarido. Other art by tamashihoshi.",
+    source: "https://forum.tuxemon.org/thread.php?pid=657"
+  },
+  {
+    slug: "sumchon",
+    type: "metal",
+    shape: "brute",
+    family: "katapill",
+    authors: "Adam Fegarido, Leo, tamashihoshi",
+    credit: "Original design by tamashihoshi. Redesign and art by Leo. Sprites by tamashihoshi. Main art by Adam Fegarido.",
+    source: "https://forum.tuxemon.org/thread.php?pid=342#p342"
+  },
+  {
+    slug: "anu",
+    type: "cosmic",
+    shape: "varmint",
+    family: "anu",
+    authors: "Sanglorian, princess-phoenix",
+    credit: "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Design and sprites by princess-phoenix. Face sprites tweaked by Sanglorian. Back sprite by Sanglorian.",
+    source: "http://princess-phoenix.deviantart.com/art/The-Anu-340145664"
+  },
+  {
+    slug: "cardiling",
+    type: "fire",
+    shape: "flier",
+    family: "cardiling",
+    authors: "Kyu, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Independently, Kyu came up with a Fire-type cardinal monster, so we combined the two.",
+    source: "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+  },
+  {
+    slug: "cardiwing",
+    type: "fire",
+    shape: "flier",
+    family: "cardiling",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+  },
+  {
+    slug: "cardinale",
+    type: "fire",
+    shape: "flier",
+    family: "cardiling",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Sprites by Spalding004. Back sprite by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+  },
+  {
+    slug: "anoleaf",
+    type: "wood",
+    shape: "varmint",
+    family: "anoleaf",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "gectile",
+    type: "wood",
+    shape: "humanoid",
+    family: "anoleaf",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face and back sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "velocitile",
+    type: "wood",
+    shape: "humanoid",
+    family: "anoleaf",
+    authors: "Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "fluoresfin",
+    type: "lightning",
+    shape: "piscine",
+    family: "fluoresfin",
+    authors: "Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1720#p1720"
+  },
+  {
+    slug: "incandesfin",
+    type: "lightning",
+    shape: "piscine",
+    family: "fluoresfin",
+    authors: "Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1720#p1720"
+  },
+  {
+    slug: "lightmare",
+    type: "lightning",
+    shape: "leviathan",
+    family: "fluoresfin",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie. Back sprite tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1720"
+  },
+  {
+    slug: "possessun",
+    type: "shadow",
+    shape: "blob",
+    family: "cairfrey",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "dandicub",
+    type: "wood",
+    shape: "blob",
+    family: "dandicub",
+    authors: "Sanglorian, SlickedbackArtisan",
+    credit: "Original design and sprites by Sanglorian. Art by slickedbackArtisan."
+  },
+  {
+    slug: "dandylion",
+    type: "wood",
+    shape: "hunter",
+    family: "dandicub",
+    authors: "Josepharaoh99, Leo, ProfessorGreen, SlickedbackArtisan",
+    credit: "Original design by ProfessorGreen. Other art by Leo and slickedbackArtisan. Sprites by josepharaoh99. Front sprite tweaked by Leo. Other sprites by ProfessorGreen."
+  },
+  {
+    slug: "embra",
+    type: "fire",
+    shape: "blob",
+    family: "embra",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "ruption",
+    type: "fire",
+    shape: "brute",
+    family: "embra",
+    authors: "Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "shybulb",
+    type: "wood",
+    shape: "sprite",
+    family: "shybulb",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprites by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "narcileaf",
+    type: "wood",
+    shape: "blob",
+    family: "shybulb",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "tikoal",
+    type: "wood",
+    shape: "blob",
+    family: "tikoal",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "tikorch",
+    type: "wood",
+    shape: "blob",
+    family: "tikoal",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "hatchling",
+    type: "sky",
+    shape: "flier",
+    family: "hatchling",
+    authors: "tamashihoshi",
+    credit: "Original design and sprites by tamashihoshi."
+  },
+  {
+    slug: "birdling",
+    type: "sky",
+    shape: "flier",
+    family: "hatchling",
+    authors: "Chickenshowman, Sanglorian, tamashihoshi",
+    credit: "Design and front sprite by tamashihoshi. Back and face sprites by Chickenshowman. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "bursa",
+    type: "fire",
+    shape: "humanoid",
+    family: "bursa",
+    authors: "Josepharaoh99, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by josepharaoh99.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "flambear",
+    type: "fire",
+    shape: "brute",
+    family: "bursa",
+    authors: "Spalding004, Tamashihoshi",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by tamashihoshi.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "forturtle",
+    type: "cosmic",
+    shape: "humanoid",
+    family: "forturtle",
+    authors: "Chickenshowman",
+    credit: "Original design and sprites by Chickenshowman.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1746"
+  },
+  {
+    slug: "prophetoise",
+    type: "fire",
+    shape: "humanoid",
+    family: "forturtle",
+    authors: "Chickenshowman",
+    credit: "Original design and sprites by Chickenshowman.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1746"
+  },
+  {
+    slug: "pythwire",
+    type: "lightning",
+    shape: "serpent",
+    family: "pythwire",
+    authors: "Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1739"
+  },
+  {
+    slug: "ouroboutlet",
+    type: "lightning",
+    shape: "serpent",
+    family: "pythwire",
+    authors: "Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1739"
+  },
+  {
+    slug: "sockeserp",
+    type: "lightning",
+    shape: "serpent",
+    family: "pythwire",
+    authors: "Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1739"
+  },
+  {
+    slug: "grimachin",
+    type: "metal",
+    shape: "hunter",
+    family: "grimachin",
+    authors: "Leo, Sanglorian",
+    credit: "Design and artwork by Leo. Name by Sanglorian. Sprites by Sanglorian."
+  },
+  {
+    slug: "tigrock",
+    type: "metal",
+    shape: "hunter",
+    family: "grimachin",
+    authors: "Leo",
+    credit: "Original design and sprites by Leo."
+  },
+  {
+    slug: "tumbleworm",
+    type: "venom",
+    shape: "grub",
+    family: "tumbleworm",
+    authors: "Cavalcadeur, Sanglorian, josepharaoh99",
+    credit: "Original design by josepharaoh99. Sprites by Cavalcadeur. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?id=120"
+  },
+  {
+    slug: "tumblebee",
+    type: "venom",
+    shape: "flier",
+    family: "tumbleworm",
+    authors: "Cavalcadeur, Sanglorian, josepharaoh99",
+    credit: "Design by josepharaoh99. Sprites by Cavalcadeur. Back sprite by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?id=120"
+  },
+  {
+    slug: "sampsack",
+    type: "heroic",
+    shape: "brute",
+    family: "sampsack",
+    authors: "Josepharaoh99, Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "sampsage",
+    type: "cosmic",
+    shape: "humanoid",
+    family: "sampsage",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "abesnaki",
+    type: "cosmic",
+    shape: "serpent",
+    family: "abesnaki",
+    authors: "Tamashihoshi, mysterynoodler",
+    credit: "Original design and sprites by mysterynoodler. Face sprites by tamashihoshi."
+  },
+  {
+    slug: "araignee",
+    type: "venom",
+    shape: "grub",
+    family: "araignee",
+    authors: "Cavalcadeur, Chickenshowman",
+    credit: "Original design by Cavalcadeur. Front sprite by Cavalcadeur. Other sprites by Chickenshowman."
+  },
+  {
+    slug: "axolightl",
+    type: "water",
+    shape: "polliwog",
+    family: "axolightl",
+    authors: "Cavalcadeur, DevilDman, Leo, tamashihoshi",
+    credit: "Original design by Cavalcadeur. Art by Leo and DevilDman. Sprites by Cavalcadeur. Face sprites by tamashihoshi."
+  },
+  {
+    slug: "ampystoma",
+    type: "lightning",
+    shape: "brute",
+    family: "axolightl",
+    authors: "DevilDman, HippasusTwo, Jaskrendix",
+    credit: "Design and art by DevilDman. Named by Tricoelacanth. Sprites by JaskRendix and HippasusTwo."
+  },
+  {
+    slug: "conifrost",
+    type: "wood",
+    shape: "blob",
+    family: "conifrost",
+    authors: "Spalding004, treetrnk",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by treetrnk. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "djinnbo",
+    type: "fire",
+    shape: "humanoid",
+    family: "djinnbo",
+    authors: "Cavalcadeur, Sanglorian, Superpowers Asset Packs, rsg167, slickedbackArtisan",
+    credit: "Original design by Cavalcadeur. Sprites by rsg167. Face sprites tweaked by Sanglorian. Other sprites by Cavalcadeur. Overland sprite from the Superpowers Asset Packs. Main art by slickedbackArtisan."
+  },
+  {
+    slug: "dune_pincher",
+    type: "normal",
+    shape: "grub",
+    family: "dune_pincher",
+    authors: "tamashihoshi",
+    credit: "Original design and sprites by tamashihoshi."
+  },
+  {
+    slug: "foofle",
+    type: "normal",
+    shape: "varmint",
+    family: "foofle",
+    authors: "Josepharaoh99, Leo, Nikai Region, Tamashihoshi",
+    credit: "Original design and sprites by josepharaoh99. Other art by Leo, josepharaoh99 and Nikai Region. Face sprites by tamashihoshi."
+  },
+  {
+    slug: "ghosteeth",
+    type: "shadow",
+    shape: "blob",
+    family: "ghosteeth",
+    authors: "tamashihoshi",
+    credit: "Original design and sprites by tamashihoshi."
+  },
+  {
+    slug: "hydrone",
+    type: "metal",
+    shape: "humanoid",
+    family: "hydrone",
+    authors: "josepharaoh99",
+    credit: "Original design and sprites by josepharaoh99."
+  },
+  {
+    slug: "lapinou",
+    type: "normal",
+    shape: "varmint",
+    family: "lapinou",
+    authors: "Cavalcadeur, Chickenshowman",
+    credit: "Original design and front sprite by Cavalcadeur. Back and face sprites by Chickenshowman."
+  },
+  {
+    slug: "manosting",
+    type: "water",
+    shape: "polliwog",
+    family: "manosting",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "masknake",
+    type: "cosmic",
+    shape: "serpent",
+    family: "masknake",
+    authors: "tamashihoshi",
+    credit: "Original design and sprites by tamashihoshi."
+  },
+  {
+    slug: "pigabyte",
+    type: "metal",
+    shape: "blob",
+    family: "pigabyte",
+    authors: "Sanglorian, josepharaoh99",
+    credit: "Original design and sprites by josepharaoh99. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "propellercat",
+    type: "normal",
+    shape: "flier",
+    family: "propellercat",
+    authors: "Tamashihoshi, TheSplashDragon",
+    credit: "Original idea by TheSplashDragon. Design and sprites by tamashihoshi."
+  },
+  {
+    slug: "sludgehog",
+    type: "earth",
+    shape: "landrace",
+    family: "sludgehog",
+    authors: "josepharaoh99",
+    credit: "Original design and sprites by josepharaoh99."
+  },
+  {
+    slug: "spighter",
+    type: "venom",
+    shape: "grub",
+    family: "spighter",
+    authors: "Lanea Zimmerman, Spalding004, tamashihoshi",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by tamashihoshi. Overland sprites by Lanea Zimmerman.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "botbot",
+    type: "metal",
+    shape: "grub",
+    family: "botbot",
+    authors: "Leo, Sanglorian",
+    credit: "Original design by Leo. Sprites by Sanglorian."
+  },
+  {
+    slug: "k9",
+    type: "metal",
+    shape: "hunter",
+    family: "botbot",
+    authors: "Leo, Sanglorian",
+    credit: "Original design by Leo. Sprites by Sanglorian."
+  },
+  {
+    slug: "zunna",
+    type: "normal",
+    shape: "blob",
+    family: "zunna",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Zunna-Fakemon-448560486"
+  },
+  {
+    slug: "chloragon",
+    type: "wood",
+    shape: "dragon",
+    family: "chloragon",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "sapragon",
+    type: "wood",
+    shape: "dragon",
+    family: "chloragon",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "dragarbor",
+    type: "wood",
+    shape: "dragon",
+    family: "chloragon",
+    authors: "Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Sprites tweaked by Sanglorian and HippasusTwo.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "rhincus",
+    type: "earth",
+    shape: "flier",
+    family: "rhincus",
+    authors: "Josepharaoh99, Redshrike, Sanglorian",
+    credit: "Design and front sprite by josepharaoh99. Back sprite by Sanglorian. Face sprites by Redshrike. Face sprites tweaked by Sanglorian."
+  },
+  {
+    slug: "shammer",
+    type: "earth",
+    shape: "hunter",
+    family: "shammer",
+    authors: "Josepharaoh99, Redshrike, Sanglorian",
+    credit: "Original design and sprites by josepharaoh99, revamp by HippasusTwo. Face sprites by Sanglorian and Redshrike."
+  },
+  {
+    slug: "yiinaang",
+    type: "shadow",
+    shape: "blob",
+    family: "yiinaang",
+    authors: "Sanglorian, Spalding004, tamashihoshi",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by tamashihoshi. Face sprites tweaked by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "snarlon",
+    type: "shadow",
+    shape: "hunter",
+    family: "snarlon",
+    authors: "Sanglorian, SlickedbackArtisan",
+    credit: "Original design and sprites by Sanglorian. Main art by slickedbackArtisan."
+  },
+  {
+    slug: "foxfire",
+    type: "fire",
+    shape: "varmint",
+    family: "foxfire",
+    authors: "Leo, Sanglorian",
+    credit: "Original design and sprites by Sanglorian. Other art by Leo."
+  },
+  {
+    slug: "vulpyre",
+    type: "fire",
+    shape: "hunter",
+    family: "foxfire",
+    authors: "HippasusTwo, Leo",
+    credit: "Design by Leo. Sprites by HippasusTwo."
+  },
+  {
+    slug: "nostray",
+    type: "water",
+    shape: "piscine",
+    family: "nostray",
+    authors: "Sanglorian",
+    credit: "Original design and sprites by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?id=65"
+  },
+  {
+    slug: "shnark",
+    type: "water",
+    shape: "piscine",
+    family: "nostray",
+    authors: "Impossible Realms, Sanglorian",
+    credit: "Design and front and face sprites by Sanglorian. Back sprite by Impossible Realms."
+  },
+  {
+    slug: "chillimp",
+    type: "frost",
+    shape: "brute",
+    family: "chillimp",
+    authors: "Chickenshowman",
+    credit: "Original design and sprites by Chickenshowman.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1727#p1727"
+  },
+  {
+    slug: "snowrilla",
+    type: "frost",
+    shape: "brute",
+    family: "chillimp",
+    authors: "Chickenshowman, Sanglorian",
+    credit: "Design and front and back sprites by Chickenshowman. Face sprites adapted from the front sprite by Sanglorian."
+  },
+  {
+    slug: "wrougon",
+    type: "metal",
+    shape: "dragon",
+    family: "wrougon",
+    authors: "Chickenshowman, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and front sprite by Spalding004. Back and face sprites by Chickenshowman.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "allagon",
+    type: "metal",
+    shape: "dragon",
+    family: "wrougon",
+    authors: "Chickenshowman, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Front sprite by Spalding004. Other sprites by Chickenshowman.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "ferricran",
+    type: "metal",
+    shape: "dragon",
+    family: "wrougon",
+    authors: "Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Sanglorian.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "seirein",
+    type: "fire",
+    shape: "blob",
+    family: "seirein",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Original design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "loliferno",
+    type: "fire",
+    shape: "humanoid",
+    family: "seirein",
+    authors: "Jaskrendix, Lejun, Serpexnessie",
+    credit: "Front sprite by Serpexnessie. Back and face sprites by Lejun. Blurb by Jaskrendix.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1849"
+  },
+  {
+    slug: "fruitera",
+    type: "wood",
+    shape: "flier",
+    family: "fruitera",
+    authors: "Rawng, Sanglorian, jozzer26",
+    credit: "Design by jozzer26. Front and back sprites by Rawng. Face sprites adapted from the front sprite by Sanglorian.",
+    source: "http://jozzer26.deviantart.com/art/Fruit-bat-starter-504344836"
+  },
+  {
+    slug: "megafruitera",
+    type: "wood",
+    shape: "flier",
+    family: "fruitera",
+    authors: "HippasusTwo, Leo",
+    credit: "Sprited by HippasusTwo from art by Leo."
+  },
+  {
+    slug: "spectera",
+    type: "wood",
+    shape: "flier",
+    family: "fruitera",
+    authors: "HippasusTwo, Leo",
+    credit: "Sprited by HippasusTwo from art by Leo."
+  },
+  {
+    slug: "chromeye",
+    type: "metal",
+    shape: "blob",
+    family: "chromeye",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "angrito",
+    type: "metal",
+    shape: "blob",
+    family: "chromeye",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "happito",
+    type: "metal",
+    shape: "blob",
+    family: "chromeye",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "neutrito",
+    type: "metal",
+    shape: "blob",
+    family: "chromeye",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "sadito",
+    type: "metal",
+    shape: "blob",
+    family: "chromeye",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1766"
+  },
+  {
+    slug: "fancair",
+    type: "lightning",
+    shape: "sprite",
+    family: "fancair",
+    authors: "DevilDman, Levaine, Sanglorian",
+    credit: "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian."
+  },
+  {
+    slug: "windeye",
+    type: "lightning",
+    shape: "humanoid",
+    family: "fancair",
+    authors: "DevilDman, Levaine, Sanglorian",
+    credit: "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian."
+  },
+  {
+    slug: "pairagrin",
+    type: "sky",
+    shape: "flier",
+    family: "pairagrin",
+    authors: "Adam Chevalier, Tamashihoshi",
+    credit: "Concept by xirsoi. Art by tamashihoshi.",
+    source: "https://forum.tuxemon.org/thread.php?pid=2376"
+  },
+  {
+    slug: "pairagrim",
+    type: "sky",
+    shape: "flier",
+    family: "pairagrin",
+    authors: "Adam Chevalier, Thadeusart",
+    credit: "Designed by xirsoi. Art by thadeusart.",
+    source: "https://forum.tuxemon.org/thread.php?pid=2376"
+  },
+  {
+    slug: "skwib",
+    type: "normal",
+    shape: "polliwog",
+    family: "skwib",
+    authors: "Sanglorian, fauxlens",
+    credit: "Designed and illustrated by fauxlens. Sprites by Sanglorian.",
+    source: "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+  },
+  {
+    slug: "octabode",
+    type: "earth",
+    shape: "polliwog",
+    family: "skwib",
+    authors: "Sanglorian, fauxlens",
+    credit: "Designed and illustrated by fauxlens. Sprites by Sanglorian.",
+    source: "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+  },
+  {
+    slug: "tsushimi",
+    type: "wood",
+    shape: "dragon",
+    family: "drashimi",
+    authors: "Lejun, Princess-phoenix",
+    credit: "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Sushi-Fakemon-862163087"
+  },
+  {
+    slug: "tobishimi",
+    type: "wood",
+    shape: "dragon",
+    family: "drashimi",
+    authors: "Lejun, Princess-phoenix",
+    credit: "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Sushi-Fakemon-862163087"
+  },
+  {
+    slug: "baoby",
+    type: "wood",
+    shape: "landrace",
+    family: "baoby",
+    authors: "Princess-phoenix",
+    credit: "Name, art, sprites and blurb by princess-phoenix.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Baoby-890198113"
+  },
+  {
+    slug: "baobaraffe",
+    type: "wood",
+    shape: "landrace",
+    family: "baoby",
+    authors: "Princess-phoenix",
+    credit: "Name, art, sprites and blurb by princess-phoenix.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Baobaraffe-890199408"
+  },
+  {
+    slug: "boltnu",
+    type: "metal",
+    shape: "blob",
+    family: "boltnu",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+    source: "https://thebritanniaregion.deviantart.com/journal/Fakemon-for-Sale-680318198"
+  },
+  {
+    slug: "exclawvate",
+    type: "metal",
+    shape: "dragon",
+    family: "boltnu",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+    source: "https://thebritanniaregion.deviantart.com/journal/Fakemon-for-Sale-680318198"
+  },
+  {
+    slug: "tetrchimp",
+    type: "lightning",
+    shape: "humanoid",
+    family: "tetrchimp",
+    authors: "CrisFarias, Involuntary Twitch",
+    credit: "Original art by CrisFarias. Front and back sprites by Involuntary Twitch.",
+    source: "https://www.deviantart.com/crisfarias/art/Fakemon-Auction-749152782"
+  },
+  {
+    slug: "apeoro",
+    type: "lightning",
+    shape: "humanoid",
+    family: "tetrchimp",
+    authors: "CrisFarias, Involuntary Twitch",
+    credit: "Original art by CrisFarias. Front, back and face sprites by Involuntary Twitch.",
+    source: "https://www.deviantart.com/crisfarias/art/Fakemon-Auction-749152782"
+  },
+  {
+    slug: "turnipper",
+    type: "wood",
+    shape: "hunter",
+    family: "turnipper",
+    authors: "DarkySG, Levaine, Sanglorian",
+    credit: "Original art by DarkySG. Front sprite by Levaine. Back and face sprites tweaked by Sanglorian.",
+    source: "https://darkysg.deviantart.com/art/Turnip-Dog-Fakemon-Sold-710226082"
+  },
+  {
+    slug: "beenstalker",
+    type: "wood",
+    shape: "hunter",
+    family: "turnipper",
+    authors: "DarkySG, Levaine, Sanglorian",
+    credit: "Original art by DarkySG. Front sprite by Levaine. Back and face sprites tweaked by Sanglorian.",
+    source: "https://darkysg.deviantart.com/art/Beanstalk-Dog-Fakemon-Sold-710631414"
+  },
+  {
+    slug: "wendigger",
+    type: "wood",
+    shape: "brute",
+    family: "turnipper",
+    authors: "DarkySG, HippasusTwo, Jaskrendix, Levaine",
+    credit: "Original art by DarkySG. Sprite by Levaine. Backsprite HippasusTwo.",
+    source: "https://darkysg.deviantart.com/art/Wendigo-Fakemon-Sold-710801236"
+  },
+  {
+    slug: "altie",
+    type: "cosmic",
+    shape: "humanoid",
+    family: "altie",
+    authors: "HippasusTwo, Sanglorian, Tamashihoshi, Hugop",
+    credit: "Original design and front sprite by Hugop. Back and face sprites by tamashihoshi, Sanglorian and HippasusTwo.",
+    source: "https://forum.tuxemon.org/thread.php?id=118"
+  },
+  {
+    slug: "metesaur",
+    type: "earth",
+    shape: "flier",
+    family: "metesaur",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion.",
+    source: "https://thebritanniaregion.deviantart.com/art/Metesaur-and-Quetzalrockilus-659421858"
+  },
+  {
+    slug: "qetzlrokilus",
+    type: "earth",
+    shape: "flier",
+    family: "metesaur",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion.",
+    source: "https://thebritanniaregion.deviantart.com/art/Metesaur-and-Quetzalrockilus-659421858"
+  },
+  {
+    slug: "jelillow",
+    type: "water",
+    shape: "blob",
+    family: "jelillow",
+    authors: "Lejun, TheBritanniaRegion",
+    credit: "Art and design by TheBritanniaRegion. Sprites by Lejun.",
+    source: "https://thebritanniaregion.deviantart.com/art/Jelillow-and-Bedoo-704805093"
+  },
+  {
+    slug: "merlicun",
+    type: "cosmic",
+    shape: "varmint",
+    family: "merlicun",
+    authors: "princess-phoenix",
+    credit: "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us.",
+    source: "http://princess-phoenix.deviantart.com/art/Merlicun-340144534"
+  },
+  {
+    slug: "firomenis",
+    type: "metal",
+    shape: "dragon",
+    family: "merlicun",
+    authors: "princess-phoenix",
+    credit: "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Blurb by princess-phoenix.",
+    source: "http://princess-phoenix.deviantart.com/art/Firomenis-340145234"
+  },
+  {
+    slug: "brewdin",
+    type: "water",
+    shape: "varmint",
+    family: "brewdin",
+    authors: "Kyu, Lejun",
+    credit: "Designed by Kyu. Name by Sanglorian. Sprites by Lejun"
+  },
+  {
+    slug: "tumblequill",
+    type: "earth",
+    shape: "varmint",
+    family: "tumblequill",
+    authors: "Andre Doruk, Giovani rubio, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Other sprites by Andre Duruk. Art by giovani_rubio.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1849"
+  },
+  {
+    slug: "tumbledillo",
+    type: "earth",
+    shape: "varmint",
+    family: "tumblequill",
+    authors: "Andre Doruk, Serpexnessie",
+    credit: "Front sprite by Serpexnessie. Face sprites and back sprite by Andre Doruk.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1849"
+  },
+  {
+    slug: "nuenflu",
+    type: "venom",
+    shape: "varmint",
+    family: "nuenflu",
+    authors: "Sanglorian, princess-phoenix",
+    credit: "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Front sprite by princess-phoenix. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian from the front sprite.",
+    source: "http://princess-phoenix.deviantart.com/art/Squirrelish-Creature-340146426"
+  },
+  {
+    slug: "snock",
+    type: "normal",
+    shape: "serpent",
+    family: "snock",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+    source: "https://thebritanniaregion.deviantart.com/art/Snock-and-Pythock-665499159"
+  },
+  {
+    slug: "pythock",
+    type: "shadow",
+    shape: "serpent",
+    family: "snock",
+    authors: "Involuntary Twitch, TheBritanniaRegion",
+    credit: "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+    source: "https://thebritanniaregion.deviantart.com/art/Snock-and-Pythock-665499159"
+  },
+  {
+    slug: "lunight",
+    type: "shadow",
+    shape: "sprite",
+    family: "lunight",
+    authors: "FrozenFeather, Jaskrendix, Lejun, Piacarrot",
+    credit: "Design and original sprite by FrozenFeather and Piacarrot. 64px and face sprites by Lejun. Blurb by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "solight",
+    type: "fire",
+    shape: "sprite",
+    family: "solight",
+    authors: "FrozenFeather, Lejun, Piacarrot",
+    credit: "Design and original sprite by FrozenFeather and Piacarrot. 64px and face sprites by Lejun. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "bumbulus",
+    type: "sky",
+    shape: "blob",
+    family: "bumbulus",
+    authors: "Sanglorian, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Blurb by Spalding004. Back sprite by Sanglorian. Face sprites tweaked from the front sprite.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "nimbulex",
+    type: "lightning",
+    shape: "blob",
+    family: "bumbulus",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "howl",
+    type: "normal",
+    shape: "flier",
+    family: "howl",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "cateye",
+    type: "cosmic",
+    shape: "hunter",
+    family: "cateye",
+    authors: "Cavalcadeur",
+    credit: "Original design and sprites by Cavalcadeur."
+  },
+  {
+    slug: "fuzzlet",
+    type: "cosmic",
+    shape: "blob",
+    family: "fuzzlet",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "fuzzina",
+    type: "cosmic",
+    shape: "blob",
+    family: "fuzzlet",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "flisces",
+    type: "water",
+    shape: "piscine",
+    family: "flisces",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Flisces-Fakemon-Sprite-353644076"
+  },
+  {
+    slug: "mingdyn",
+    type: "fire",
+    shape: "dragon",
+    family: "mingdyn",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "uneye",
+    type: "shadow",
+    shape: "blob",
+    family: "uneye",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "lendos",
+    type: "shadow",
+    shape: "blob",
+    family: "uneye",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "ziggurat",
+    type: "earth",
+    shape: "varmint",
+    family: "ziggurat",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "urcheedle",
+    type: "earth",
+    shape: "blob",
+    family: "urcheedle",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1779"
+  },
+  {
+    slug: "cherubat",
+    type: "sky",
+    shape: "flier",
+    family: "cherubat",
+    authors: "Jaskrendix, Sanglorian, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites tweaked by Sanglorian, based on the front sprite. Back sprite by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/49-Cherubat-666023537"
+  },
+  {
+    slug: "ambuwl",
+    type: "cosmic",
+    shape: "sprite",
+    family: "ambuwl",
+    authors: "HippasusTwo, Jaskrendix, Piacarrot, Sanglorian",
+    credit: "Design, original sprite and blurb by Piacarrot. Recolour by Sanglorian. Sprites adapted by HippasusTwo. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "woodoor",
+    type: "wood",
+    shape: "sprite",
+    family: "woodoor",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/47-48-Woodoor-Blasdoor-666023229"
+  },
+  {
+    slug: "blasdoor",
+    type: "metal",
+    shape: "sprite",
+    family: "woodoor",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/47-48-Woodoor-Blasdoor-666023229"
+  },
+  {
+    slug: "kernel",
+    type: "lightning",
+    shape: "sprite",
+    family: "kernel",
+    authors: "Jaskrendix",
+    credit: "Design and sprites by Jaskrendix."
+  },
+  {
+    slug: "tux",
+    type: "frost",
+    shape: "flier",
+    family: "tux",
+    authors: "Hyperdriveguy, Jaskrendix",
+    credit: "Sprites by Jaskrendix. Alternative sprites by Hyperdriveguy."
+  },
+  {
+    slug: "hotline",
+    type: "metal",
+    shape: "sprite",
+    family: "hotline",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://www.deviantart.com/serpexnessie/art/35-Hotline-665604536"
+  },
+  {
+    slug: "rinocereed",
+    type: "wood",
+    shape: "landrace",
+    family: "rinocereed",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Rinocereed-Fakemon-Sprite-370902269"
+  },
+  {
+    slug: "potturmeist",
+    type: "earth",
+    shape: "blob",
+    family: "potturmeist",
+    authors: "Jaskrendix, fauxlens",
+    credit: "Designed and illustrated by fauxlens. Face sprites by Jaskrendix, based on front sprite.",
+    source: "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+  },
+  {
+    slug: "potturney",
+    type: "earth",
+    shape: "blob",
+    family: "potturmeist",
+    authors: "Jaskrendix, Kohari nk, fauxlens",
+    credit: "Designed and illustrated by fauxlens. Front and back sprites by Kohari nk. Face sprites by Jaskrendix, based on front sprite.",
+    source: "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+  },
+  {
+    slug: "imbrickcile",
+    type: "earth",
+    shape: "sprite",
+    family: "imbrickcile",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+  },
+  {
+    slug: "bricgard",
+    type: "earth",
+    shape: "blob",
+    family: "imbrickcile",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+  },
+  {
+    slug: "brickhemoth",
+    type: "earth",
+    shape: "brute",
+    family: "imbrickcile",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+  },
+  {
+    slug: "waysprite",
+    type: "frost",
+    shape: "sprite",
+    family: "waysprite",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+  },
+  {
+    slug: "angesnow",
+    type: "frost",
+    shape: "humanoid",
+    family: "waysprite",
+    authors: "Giovani rubio, Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite. Art by giovani_rubio.",
+    source: "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+  },
+  {
+    slug: "demosnow",
+    type: "frost",
+    shape: "sprite",
+    family: "waysprite",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+  },
+  {
+    slug: "lucifice",
+    type: "frost",
+    shape: "sprite",
+    family: "waysprite",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+    source: "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+  },
+  {
+    slug: "seraphice",
+    type: "frost",
+    shape: "humanoid",
+    family: "waysprite",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite by Serpexnessie.",
+    source: "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+  },
+  {
+    slug: "tadcool",
+    type: "water",
+    shape: "polliwog",
+    family: "tadcool",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "fribbit",
+    type: "water",
+    shape: "polliwog",
+    family: "tadcool",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "squink",
+    type: "water",
+    shape: "polliwog",
+    family: "squink",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face spries by Jaskrendix, based on the front sprite.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "hectapod",
+    type: "water",
+    shape: "polliwog",
+    family: "squink",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "slichen",
+    type: "wood",
+    shape: "blob",
+    family: "slichen",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "glombroc",
+    type: "earth",
+    shape: "blob",
+    family: "slichen",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face sprites by Jaskrendix, based on the front sprite by Spalding004.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "conglolem",
+    type: "earth",
+    shape: "brute",
+    family: "slichen",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "lesmagu",
+    type: "earth",
+    shape: "polliwog",
+    family: "lesmagu",
+    authors: "BrasioPkmn, Jaskrendix",
+    credit: "Art by BrasioPkmn. Sprites by Jaskrendix."
+  },
+  {
+    slug: "shelagu",
+    type: "earth",
+    shape: "leviathan",
+    family: "lesmagu",
+    authors: "BrasioPkmn, Lejun",
+    credit: "Design and art by BrasioPkmn. Sprites by Lejun."
+  },
+  {
+    slug: "crustagu",
+    type: "water",
+    shape: "leviathan",
+    family: "lesmagu",
+    authors: "BrasioPkmn, HippasusTwo, Jaskrendix",
+    credit: "Design and art by BrasioPkmn. Front and back sprites by Jaskrendix and HippasusTwo. Face sprites by JaskRendix."
+  },
+  {
+    slug: "medipup",
+    type: "normal",
+    shape: "varmint",
+    family: "medipup",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/52-53-Medipup-Doctsky-666806015"
+  },
+  {
+    slug: "doctsky",
+    type: "normal",
+    shape: "hunter",
+    family: "medipup",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/52-53-Medipup-Doctsky-666806015"
+  },
+  {
+    slug: "ruffalo",
+    type: "normal",
+    shape: "landrace",
+    family: "ruffalo",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "pearamanca",
+    type: "wood",
+    shape: "blob",
+    family: "pearamanca",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/70-Pearamanca-672358836"
+  },
+  {
+    slug: "scarlant",
+    type: "earth",
+    shape: "varmint",
+    family: "scarlant",
+    authors: "HippasusTwo, WDFA-Final",
+    credit: "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+  },
+  {
+    slug: "shull",
+    type: "earth",
+    shape: "blob",
+    family: "scarlant",
+    authors: "HippasusTwo, WDFA-Final",
+    credit: "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+  },
+  {
+    slug: "myrmison",
+    type: "earth",
+    shape: "humanoid",
+    family: "scarlant",
+    authors: "HippasusTwo, WDFA-Final",
+    credit: "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+  },
+  {
+    slug: "thumpurn",
+    type: "fire",
+    shape: "brute",
+    family: "thumpurn",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "volconey",
+    type: "fire",
+    shape: "varmint",
+    family: "thumpurn",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "asudopt",
+    type: "frost",
+    shape: "flier",
+    family: "asudopt",
+    authors: "HippasusTwo, tamashihoshi",
+    credit: "Design and art by tamashihoshi. Sprites by HippasusTwo.",
+    source: "https://forum.tuxemon.org/thread.php?pid=657"
+  },
+  {
+    slug: "uglip",
+    type: "water",
+    shape: "piscine",
+    family: "uglip",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/44-Uglip-666022996"
+  },
+  {
+    slug: "jeluna",
+    type: "water",
+    shape: "blob",
+    family: "jeluna",
+    authors: "FrozenFeather, Jaskrendix, Piacarrot",
+    credit: "Design and original sprite by FrozenFeather and Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot ; Back and face sprites by JaskRendix",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "hoarse",
+    type: "shadow",
+    shape: "landrace",
+    family: "hoarse",
+    authors: "HippasusTwo, Rsg167",
+    credit: "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+  },
+  {
+    slug: "equill",
+    type: "shadow",
+    shape: "landrace",
+    family: "hoarse",
+    authors: "HippasusTwo, Rsg167",
+    credit: "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+  },
+  {
+    slug: "hoarseshoo",
+    type: "venom",
+    shape: "blob",
+    family: "hoarse",
+    authors: "HippasusTwo, Rsg167",
+    credit: "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+  },
+  {
+    slug: "gliffary",
+    type: "cosmic",
+    shape: "sprite",
+    family: "gliffary",
+    authors: "FrozenFeather, Jaskrendix, Piacarrot",
+    credit: "Design and original sprite by FrozenFeather and Piacarrot. Back and face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "boxorox",
+    type: "earth",
+    shape: "humanoid",
+    family: "boxorox",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "claymorior",
+    type: "earth",
+    shape: "humanoid",
+    family: "claymorior",
+    authors: "HippasusTwo, Jaskrendix, JustinNuggets, Piacarrot",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "regalance",
+    type: "earth",
+    shape: "humanoid",
+    family: "claymorior",
+    authors: "Jaskrendix, JustinNuggets, Piacarrot",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Back sprite and face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "nebufin",
+    type: "water",
+    shape: "polliwog",
+    family: "nebufin",
+    authors: "HippasusTwo, Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+  },
+  {
+    slug: "galasces",
+    type: "water",
+    shape: "polliwog",
+    family: "nebufin",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+  },
+  {
+    slug: "novaquarius",
+    type: "water",
+    shape: "polliwog",
+    family: "nebufin",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+  },
+  {
+    slug: "hissiorite",
+    type: "fire",
+    shape: "serpent",
+    family: "hissiorite",
+    authors: "Princess-phoenix",
+    credit: "Art and sprites by princess-phoenix.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Hissiorite-892197800"
+  },
+  {
+    slug: "cobarett",
+    type: "fire",
+    shape: "serpent",
+    family: "hissiorite",
+    authors: "Princess-phoenix",
+    credit: "Art and sprites by princess-phoenix.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Cobarett-892198611"
+  },
+  {
+    slug: "pythonova",
+    type: "fire",
+    shape: "serpent",
+    family: "hissiorite",
+    authors: "Princess-phoenix",
+    credit: "Art and sprites by princess-phoenix.",
+    source: "https://www.deviantart.com/princess-phoenix/art/Pythonova-892199158"
+  },
+  {
+    slug: "burrlock",
+    type: "wood",
+    shape: "blob",
+    family: "burrlock",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "cacaburr",
+    type: "wood",
+    shape: "blob",
+    family: "burrlock",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "eskipup",
+    type: "frost",
+    shape: "hunter",
+    family: "eskipup",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "houndice",
+    type: "frost",
+    shape: "hunter",
+    family: "eskipup",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "flounce",
+    type: "fire",
+    shape: "hunter",
+    family: "flounce",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HippasusTwo. Face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "knindling",
+    type: "fire",
+    shape: "hunter",
+    family: "flounce",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "gourda",
+    type: "wood",
+    shape: "blob",
+    family: "gourda",
+    authors: "HippasusTwo, Jaskrendix, Piacarrot, Ultidonki",
+    credit: "Design and original sprite by Piacarrot. Front and back sprites by HippasusTwo. Back sprite tweaked by ultidonki. Face sprites by Jaskrendix.Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "stonifly",
+    type: "earth",
+    shape: "grub",
+    family: "stonifly",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/58-60-Stonifly-Cocrune-Runesquito-666806337"
+  },
+  {
+    slug: "cocrune",
+    type: "earth",
+    shape: "blob",
+    family: "stonifly",
+    authors: "Sanglorian, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Sanglorian.",
+    source: "https://serpexnessie.deviantart.com/art/58-60-Stonifly-Cocrune-Runesquito-666806337"
+  },
+  {
+    slug: "teddisun",
+    type: "cosmic",
+    shape: "humanoid",
+    family: "teddisun",
+    authors: "Leo",
+    credit: "Leokids made this with help from Ultidonki."
+  },
+  {
+    slug: "sprightly",
+    type: "wood",
+    shape: "blob",
+    family: "sprightly",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "uprout",
+    type: "wood",
+    shape: "blob",
+    family: "sprightly",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "stomic",
+    type: "metal",
+    shape: "blob",
+    family: "stomic",
+    authors: "HippasusTwo, Jaskrendix, WDFA-Final",
+    credit: "Art and design by WDFA-Final. Sprites by JaskRendix."
+  },
+  {
+    slug: "gastronium",
+    type: "metal",
+    shape: "blob",
+    family: "stomic",
+    authors: "Jaskrendix, WDFA-Final",
+    credit: "Illustration by WDFA-Final. Sprites by JaskRendix."
+  },
+  {
+    slug: "cackleen",
+    type: "shadow",
+    shape: "sprite",
+    family: "cackleen",
+    authors: "HippasusTwo, Jaskrendix, Piacarrot",
+    credit: "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "brumi",
+    type: "shadow",
+    shape: "sprite",
+    family: "cackleen",
+    authors: "HippasusTwo, Jaskrendix, Piacarrot",
+    credit: "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "bewhich",
+    type: "shadow",
+    shape: "humanoid",
+    family: "cackleen",
+    authors: "HippasusTwo, Piacarrot",
+    credit: "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+  },
+  {
+    slug: "medushock",
+    type: "lightning",
+    shape: "polliwog",
+    family: "medushock",
+    authors: "Kyu, Lejun",
+    credit: "Design by Kyu. Named by Sanglorian. Sprites by Lejun."
+  },
+  {
+    slug: "poinchin",
+    type: "venom",
+    shape: "grub",
+    family: "poinchin",
+    authors: "PandiRocks-17, Sanglorian, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back sprite and face sprites by Sanglorian. Art by PandiRocks-17.",
+    source: "https://serpexnessie.deviantart.com/art/50-51-Poinchin-Saurchin-666805809"
+  },
+  {
+    slug: "saurchin",
+    type: "venom",
+    shape: "dragon",
+    family: "poinchin",
+    authors: "PandiRocks-17, Sanglorian, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian from the front sprite by Serpexnessie. Art by PandiRocks-17.",
+    source: "https://serpexnessie.deviantart.com/art/50-51-Poinchin-Saurchin-666805809"
+  },
+  {
+    slug: "babysnitch",
+    type: "shadow",
+    shape: "hunter",
+    family: "babysnitch",
+    authors: "DarkMilkyWay1701, HippasusTwo, Sanglorian",
+    credit: "Art by DarkMilkyWay1701. Coloured by Sanglorian.",
+    source: "https://darkmilkyway1701.deviantart.com/art/Fakemons-for-sale-Theme-Alice-in-pokeland-431621860"
+  },
+  {
+    slug: "baddrscratch",
+    type: "earth",
+    shape: "hunter",
+    family: "babysnitch",
+    authors: "DarkMilkyWay1701, HippasusTwo, Sanglorian",
+    credit: "Art by DarkMilkyWay1701. Coloured by Sanglorian.",
+    source: "https://darkmilkyway1701.deviantart.com/art/Fakemons-for-sale-Theme-Alice-in-pokeland-431621860"
+  },
+  {
+    slug: "weedsea",
+    type: "water",
+    shape: "blob",
+    family: "weedsea",
+    authors: "HippasusTwo, Jaskrendix, Sanglorian, mjco",
+    credit: "Design and front sprites by mjco. 64px front sprite resized by Sanglorian. Front and back sprites by HippasusTwo. Face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "weedlantis",
+    type: "water",
+    shape: "dragon",
+    family: "weedsea",
+    authors: "HippasusTwo, Jaskrendix, Sanglorian, mjco",
+    credit: "Design and front sprites by mjco. Front and back sprites by HippasusTwo. Face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "banling",
+    type: "wood",
+    shape: "brute",
+    family: "banling",
+    authors: "Sanglorian, WDFA-Final",
+    credit: "Design and front and back sprites by WDFA-Final. Face sprites adapted from the front sprite by Sanglorian.",
+    source: "https://forum.tuxemon.org/thread.php?pid=948"
+  },
+  {
+    slug: "yamada",
+    type: "shadow",
+    shape: "sprite",
+    family: "yamada",
+    authors: "Piacarrot",
+    credit: "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "shimmerain",
+    type: "water",
+    shape: "piscine",
+    family: "shimmerain",
+    authors: "HippasusTwo, Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "chickadee",
+    type: "normal",
+    shape: "flier",
+    family: "chickadee",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "birdee",
+    type: "normal",
+    shape: "flier",
+    family: "chickadee",
+    authors: "Isaiah658, Jaskrendix",
+    credit: "Front sprite by Isaiah658. Face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+    source: "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+  },
+  {
+    slug: "pickoon",
+    type: "normal",
+    shape: "hunter",
+    family: "pickoon",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back sprite by HippasusTwo.",
+    source: "https://serpexnessie.deviantart.com/art/68-69-Pickoon-Raccscal-669261777"
+  },
+  {
+    slug: "raccscal",
+    type: "normal",
+    shape: "varmint",
+    family: "pickoon",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back by HippasusTwo.",
+    source: "https://serpexnessie.deviantart.com/art/68-69-Pickoon-Raccscal-669261777"
+  },
+  {
+    slug: "pawsand",
+    type: "earth",
+    shape: "blob",
+    family: "pawsand",
+    authors: "Jaskrendix, mjco",
+    credit: "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "bishosand",
+    type: "earth",
+    shape: "humanoid",
+    family: "pawsand",
+    authors: "HippasusTwo, Jaskrendix, mjco",
+    credit: "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "knightsand",
+    type: "earth",
+    shape: "humanoid",
+    family: "pawsand",
+    authors: "HippasusTwo, Jaskrendix, mjco",
+    credit: "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "rooksand",
+    type: "earth",
+    shape: "blob",
+    family: "pawsand",
+    authors: "Jaskrendix, Sanglorian, mjco",
+    credit: "Design and front sprites by mjco. 64px front sprite resized by Sanglorian. Back and face sprites adapted by Jaskrendix.",
+    source: "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+  },
+  {
+    slug: "virware",
+    type: "metal",
+    shape: "sprite",
+    family: "virware",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/41-42-Virware-Trojerror-665604928"
+  },
+  {
+    slug: "trojerror",
+    type: "metal",
+    shape: "sprite",
+    family: "virware",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/41-42-Virware-Trojerror-665604928"
+  },
+  {
+    slug: "cohldrabi",
+    type: "wood",
+    shape: "sprite",
+    family: "cohldrabi",
+    authors: "Jaskrendix, Sanglorian, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Sanglorian. Back sprite adapted by Jaskrendix.",
+    source: "https://forum.tuxemon.org/thread.php?pid=1779"
+  },
+  {
+    slug: "lettice",
+    type: "wood",
+    shape: "humanoid",
+    family: "cohldrabi",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/001-003-Coldrabi-Lettice-Frostuce-665601209"
+  },
+  {
+    slug: "frostuce",
+    type: "wood",
+    shape: "humanoid",
+    family: "cohldrabi",
+    authors: "HippasusTwo, Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/001-003-Coldrabi-Lettice-Frostuce-665601209"
+  },
+  {
+    slug: "carcharock",
+    type: "earth",
+    shape: "dragon",
+    family: "carcharock",
+    authors: "Jaskrendix, JustinNuggets, Piacarrot",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Face sprites by Jaskrendix. Backsprite by HippasusTwo. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://www.deviantart.com/piacarrot/art/Fakemon-Free-for-use-Batch-668006857"
+  },
+  {
+    slug: "toucanary",
+    type: "sky",
+    shape: "flier",
+    family: "toucanary",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "raptoucan",
+    type: "sky",
+    shape: "flier",
+    family: "toucanary",
+    authors: "Jaskrendix, Spalding004",
+    credit: "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+    source: "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+  },
+  {
+    slug: "hoodoll",
+    type: "wood",
+    shape: "blob",
+    family: "hoodoll",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+    source: "https://serpexnessie.deviantart.com/art/23-24-Hoodoll-Wolololl-665603278"
+  },
+  {
+    slug: "wolololl",
+    type: "wood",
+    shape: "humanoid",
+    family: "hoodoll",
+    authors: "Jaskrendix, Serpexnessie",
+    credit: "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back by HippasusTwo.",
+    source: "https://serpexnessie.deviantart.com/art/23-24-Hoodoll-Wolololl-665603278"
+  },
+  {
+    slug: "gupphish",
+    type: "water",
+    shape: "piscine",
+    family: "gupphish",
+    authors: "HippasusTwo, Jaskrendix, JustinNuggets, Piacarrot",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot.",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "gupphire",
+    type: "water",
+    shape: "piscine",
+    family: "gupphish",
+    authors: "Jaskrendix, JustinNuggets, Piacarrot, Sanglorian",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "golnagi",
+    type: "water",
+    shape: "piscine",
+    family: "gupphish",
+    authors: "Jaskrendix, JustinNuggets, Piacarrot, Sanglorian",
+    credit: "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+    source: "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+  },
+  {
+    slug: "agnsher",
+    type: "fire",
+    shape: "flier",
+    family: "agnsher",
+    authors: "Aviculor, HippasusTwo, Levaine, Sanglorian",
+    credit: "Manual fusion of Agnite and Tweesher, by Sanglorian from sprites by aviculor and Levaine. Adapted by HippasusTwo."
+  }
+];
+
+// src/themes/dex.ts
+init_html();
+
+// raw:src/themes/dex.css?raw
+var dex_default2 = ':root{--radius: 0;--page: light-dark(#fbfaf2, #1d2436);--ink: light-dark(#2b3044, #eef0f8);--soft: light-dark(#565c74, #b4bbd2);--line: light-dark(#c9c8bb, #465072);--frame: light-dark(#4a5170, #8d98c4);--back: light-dark(#a9d3cf, #131826);--back-2: light-dark(#9fcbc7, #171d2d)}body{color:var(--ink);font-size:.9375rem;background:conic-gradient(var(--back-2) 25%,var(--back) 0 50%,var(--back-2) 0 75%,var(--back) 0) 0 0 / 32px 32px}.habitat{--h: 145;--c: .1}.water{--h: 245}.fire{--h: 35;--c: .12}.cosmic{--h: 300}.earth{--h: 70;--c: .08}.lightning{--h: 95;--c: .13}.metal{--h: 265;--c: .03}.frost{--h: 210;--c: .07}.venom{--h: 335}.sky{--h: 225;--c: .09}.shadow{--h: 285;--c: .05}.normal{--h: 55;--c: .05}.habitat{--tint: light-dark( oklch(.9 calc(var(--c) * .55) var(--h)), oklch(.33 calc(var(--c) * .5) var(--h)) );--tint-2: light-dark( oklch(.865 calc(var(--c) * .7) var(--h)), oklch(.365 calc(var(--c) * .55) var(--h)) );--strong: light-dark( oklch(.47 var(--c) var(--h)), oklch(.47 calc(var(--c) * .85) var(--h)) );--deep: light-dark( oklch(.36 calc(var(--c) * .8) var(--h)), oklch(.24 calc(var(--c) * .5) var(--h)) )}header,.scene,.talk,.tools,nav,.box,footer,.empty{margin:4px;background:var(--page);box-shadow:0 -4px var(--frame),0 4px var(--frame),-4px 0 var(--frame),4px 0 var(--frame)}.game{max-width:90rem;margin:0 auto;padding:.75rem 1rem 1rem}.columns{display:grid;grid-template-columns:minmax(0,1fr) 26rem;gap:1.25rem;margin-top:1rem}aside{position:sticky;top:72px;align-self:start;display:grid;gap:.75rem}header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:.625rem 1rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem}h1{font:400 1.0625rem / 1.5 var(--display)}header p{color:var(--soft)}.progress{display:flex;align-items:center;gap:.625rem;flex:1 1 16rem;max-width:26rem;margin-left:auto;font:400 .625rem / 1 var(--display)}.bar{flex:1;height:12px;padding:2px;border:2px solid var(--frame)}.bar span{display:block;height:100%;min-width:2px;background:linear-gradient(#7fe08a 50%,#3dae55 0)}.trail{--at: 0;position:sticky;top:0;z-index:5;height:52px;margin:0 4px;box-shadow:0 4px var(--frame),-4px 0 var(--frame),4px 0 var(--frame);background:linear-gradient(light-dark(#d9b77c,#57503f),light-dark(#d9b77c,#57503f)) 0 100% / 100% 12px no-repeat,linear-gradient(light-dark(#7cc081,#2f5a41),light-dark(#7cc081,#2f5a41)) 0 calc(100% - 12px) / 100% 8px no-repeat,linear-gradient(light-dark(#c4ecec,#1a2140),light-dark(#e6f7f3,#27305a))}.post,.walker{position:absolute;left:calc(20px + var(--at) * (100% - 48px));bottom:10px}.post{--width: min(32px, (100% - 48px) / var(--posts));bottom:12px;width:var(--width);margin-left:calc(var(--width) / -2)}.house{display:block;width:100%;aspect-ratio:16 / 14}.post:hover .house{translate:0 -3px}.h0{fill:light-dark(oklch(.62 calc(var(--c) * 1.4) var(--h)),oklch(.6 calc(var(--c) * 1.3) var(--h)))}.h1{fill:light-dark(oklch(.48 calc(var(--c) * 1.2) var(--h)),oklch(.45 calc(var(--c) * 1.1) var(--h)))}.h2{fill:light-dark(#f7efdb,#a9a6b8)}.h3{fill:#7a4b2e}.h5{fill:light-dark(#33384f,#0d1120)}.post[data-current] .h4,.post[data-current] .house{--window: #ffd95e}.h4{fill:var(--window, light-dark(#8fb8cf, #39426a))}.post[data-complete]:after{content:"\\2605";position:absolute;top:-10px;left:6px;color:#f6c445;-webkit-text-stroke:3px #262b3f;paint-order:stroke fill;font:400 18px/1 sans-serif}.walker{bottom:6px;width:32px;height:44px;margin-left:-50px;left:max(32px + 18px,20px + var(--at) * (100% - 48px));background:-32px -148px / 96px 256px no-repeat;image-rendering:pixelated;pointer-events:none;transition:left .25s linear}.walker[data-back]{background-position-y:-84px}.walker[data-walking]{animation:step .45s steps(1) infinite}@keyframes step{0%{background-position-x:0}25%,75%{background-position-x:-32px}50%{background-position-x:-64px}}.pane{display:grid;gap:.75rem}.scene{position:relative;height:17rem;overflow:clip;overflow-clip-margin:4px;background:repeating-linear-gradient(transparent 0 12px,#ffffff24 12px 16px) 0 100% / 100% 40% no-repeat,linear-gradient(var(--ground),var(--ground)) 0 100% / 100% 40% no-repeat,linear-gradient(var(--sky-1) 0 25%,var(--sky-2) 0 50%,var(--sky-3) 0 75%,var(--sky-4) 0) 0 0 / 100% 60% no-repeat;--ground: light-dark( oklch(.8 calc(var(--c) * .9) var(--h)), oklch(.36 calc(var(--c) * .7) var(--h)) );--sky-1: light-dark(oklch(.84 .07 calc(var(--h) + 50)), #161b33);--sky-2: light-dark(oklch(.88 .055 calc(var(--h) + 50)), #1c2342);--sky-3: light-dark(oklch(.92 .04 calc(var(--h) + 50)), #242c50);--sky-4: light-dark(oklch(.96 .02 calc(var(--h) + 50)), #2e375f)}.platform{position:absolute;left:66%;bottom:12px;width:264px;translate:-50%}.edge{fill:light-dark(oklch(.56 var(--c) var(--h)),oklch(.26 calc(var(--c) * .6) var(--h)))}.top{fill:light-dark(oklch(.72 var(--c) var(--h)),oklch(.46 calc(var(--c) * .8) var(--h)))}.shine{fill:light-dark(oklch(.78 var(--c) var(--h)),oklch(.52 calc(var(--c) * .8) var(--h)))}.sprite,.face{--zoom: 1.5;display:block;width:calc(64px * var(--zoom));height:calc(64px * var(--zoom));background-size:calc(128px * var(--zoom)) calc(88px * var(--zoom));background-repeat:no-repeat;image-rendering:pixelated}.big{--zoom: 3;position:absolute;left:66%;bottom:36px;translate:-50%;animation:breathe 1.1s steps(2,jump-none) infinite alternate}.plate{position:absolute;top:10px;left:10px;max-width:11.5rem;padding:.375rem .625rem;background:var(--page);border:2px solid var(--frame);box-shadow:4px 4px #0003}.plate-name{font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plate-row{display:flex;gap:1rem;margin-top:.25rem;color:var(--soft);font:400 .5625rem / 1.4 var(--display)}.state:after{content:"New!";color:var(--accent-ink)}[data-found] .state:after{content:"Found!";color:light-dark(#1c7535,#7fe08a)}.talk{height:10.75rem;padding:.875rem 1rem;overflow-y:auto;box-shadow:0 -4px var(--frame),0 4px var(--frame),-4px 0 var(--frame),4px 0 var(--frame),inset 0 0 0 4px light-dark(#e7e3cf,#2b3450)}.talk-text{font-size:1rem}.markers{display:flex;flex-wrap:wrap;gap:.25rem .75rem;margin-top:.25rem;font-weight:700}.host{color:var(--soft);font-size:.875rem}.export,.mode,.sounds,.repository,.filter,.empty button{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:0 .75rem;background:var(--page);border:2px solid var(--frame);box-shadow:inset 0 -4px light-dark(#e2dfcf,#2b3450);font-weight:700;text-decoration:none}.appeared{margin-bottom:.25rem;font:400 .75rem / 1.5 var(--display)}.menu{display:grid;grid-template-columns:7.5rem minmax(0,1fr);margin:4px;background:light-dark(#3d5a80,#28406a);box-shadow:0 -4px var(--frame),0 4px var(--frame),-4px 0 var(--frame),4px 0 var(--frame)}.menu p{align-self:center;padding:.75rem;color:#fff;font:400 .75rem / 1.7 var(--display)}.options{display:grid;grid-template-columns:1fr 1fr;padding:.5rem;background:var(--page);border-left:4px solid var(--frame)}.options>*{display:flex;align-items:center;min-height:2.75rem;padding:0 .25rem;background:none;border:0;font:400 .75rem / 1 var(--display);text-decoration:none}.options>:before{content:"";flex:none;width:8px;height:12px;margin:0 .5rem;background:var(--accent-ink);clip-path:polygon(0 0,100% 50%,0 100%);visibility:hidden}.options:not(:hover,:focus-within)>:first-child:before,.options:not(:hover)>:focus:before,.options>:hover:before{visibility:visible}.options>:hover{background:light-dark(#eceadb,#2b3450)}main{display:grid;gap:1rem;align-content:start;min-width:0}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.625rem}.search{flex:1 1 12rem;min-width:0;height:2.5rem;padding:0 .75rem;background:light-dark(#fff,#131826);border:2px solid var(--frame);border-radius:0}.search::placeholder{color:var(--soft);opacity:1}.count{color:var(--soft);padding:0 .25rem}.states{display:flex}.states button{min-height:2.5rem;padding:0 .75rem;background:var(--page);border:2px solid var(--frame);font-weight:700}.states button+button{border-left:0}.states b{color:var(--soft)}.states [aria-pressed=true],.states [aria-pressed=true] b{background:var(--ink);color:var(--page)}.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 4px}.filter{min-height:2.25rem;gap:.375rem}.filter[aria-pressed=true]{background:var(--ink);color:var(--page);box-shadow:none}nav{padding:.5rem}nav ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.25rem}nav a{display:flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:0 .5rem;line-height:1.2;font-weight:700;font-size:.875rem;text-decoration:none}nav a b{margin-left:auto;color:var(--soft)}nav a:hover,nav a[aria-current]{background:var(--tint)}.face{--zoom: 1;flex:none;width:24px;height:24px;background-position:0 -64px}nav a:hover .face{animation:blink .6s steps(1) infinite}.box{scroll-margin-top:76px}.ribbon{position:sticky;top:56px;z-index:3;display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:stretch;text-align:center;background:var(--strong);color:#fff;box-shadow:0 4px var(--deep),0 -4px var(--frame)}.ribbon>div{padding:.625rem .25rem}h2{font:400 .8125rem / 1.5 var(--display)}.ribbon p{font-size:.875rem;font-weight:700}.found{margin-left:.75rem}.complete{display:none;color:#ffe08a}[data-complete] .complete{display:inline}.turn{display:grid;place-items:center;text-decoration:none}a.turn:hover{background:var(--deep)}.ribbon :focus-visible{outline-color:#fff;outline-offset:-4px}.wall{padding:1.25rem .75rem .75rem;background-color:var(--tint)}.wall-0 .wall{background-image:conic-gradient(var(--tint-2) 25%,transparent 0 50%,var(--tint-2) 0 75%,transparent 0);background-size:48px 48px}.wall-1 .wall{background-image:repeating-linear-gradient(transparent 0 16px,var(--tint-2) 16px 32px)}.wall-2 .wall{background-image:conic-gradient(at 16px 16px,transparent 75%,var(--tint-2) 0);background-size:48px 48px}.wall-3 .wall{background-image:repeating-linear-gradient(90deg,transparent 0 24px,var(--tint-2) 24px 48px)}h3{margin:.5rem .25rem;font-size:1rem}.creatures{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr));gap:.5rem}.creatures>li{display:flex;flex-direction:column;align-items:center;padding:.5rem .375rem .625rem;text-align:center}.cover{font-weight:800;line-height:1.25;text-decoration:none}.id{margin:.125rem 0 .25rem;font:400 .5625rem / 1.2 var(--display);color:var(--soft)}.creatures>[data-found]:before{content:"\\2713";position:absolute;top:.375rem;left:.5rem;width:1.375rem;background:#2f8f4a;color:#fff;border:2px solid #17351f;font:800 .8125rem / 1.125rem var(--font);text-align:center}.creatures .symbols{position:absolute;top:.375rem;right:.5rem;font-size:.8125rem}.creatures .text,.detail{display:none}.creatures>li[data-selected]{background:var(--page);box-shadow:0 -4px var(--frame),0 4px var(--frame),-4px 0 var(--frame),4px 0 var(--frame);z-index:1}[data-selected]>.sprite{animation:hop .5s steps(2,jump-none) infinite alternate}.creatures .cover:focus-visible{outline:none}.creatures>li:has(.cover:focus-visible){outline:3px solid var(--accent-ink);outline-offset:5px}footer{padding:.75rem 1rem}.empty{padding:1.5rem;text-align:center}.empty button{margin-top:.75rem}.pane .big{animation:breathe 1.1s steps(2,jump-none) infinite alternate,shine .28s linear both}.sparkles{position:absolute;left:66%;bottom:130px;width:4px;height:4px;opacity:0;animation:sparkle .42s steps(6) .08s}@keyframes shine{0%,40%{filter:brightness(0) invert(1)}41%{filter:brightness(2.5)}to{filter:brightness(1)}}@keyframes sparkle{0%{opacity:1;box-shadow:0 -20px #fff,20px 0 #fff,0 20px #fff,-20px 0 #fff,14px -14px #ffe08a,14px 14px #ffe08a,-14px 14px #ffe08a,-14px -14px #ffe08a}to{opacity:1;box-shadow:0 -100px #fff,110px 0 #fff,0 90px #fff,-110px 0 #fff,76px -76px #ffe08a,76px 70px #ffe08a,-76px 70px #ffe08a,-76px -76px #ffe08a}}.sounds[aria-pressed=true] .off,.sounds[aria-pressed=false] .on{display:none}@keyframes breathe{to{transform:translateY(3px)}}@keyframes hop{to{transform:translateY(-4px)}}@keyframes blink{50%{background-position:-24px -64px}}@media(max-height:47rem)and (min-width:60.01rem){.scene{height:14rem}.talk{height:10.75rem}}@media(max-width:60rem){.game{padding:.5rem}.columns{grid-template-columns:minmax(0,1fr)}.progress{max-width:none}.states{flex:1 1 100%}.states button{flex:1}aside{display:none}nav ul{grid-template-columns:1fr}.search{flex-basis:100%}.creatures{grid-template-columns:minmax(0,1fr)}.creatures>li,.creatures>li[data-selected]{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:0 .75rem;align-items:start;padding:.625rem;text-align:left;background:var(--page);box-shadow:none}.creatures .sprite{--zoom: 1;grid-row:1 / 4;animation:none}.creatures .text{display:block;color:var(--soft)}}@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important}:root{scroll-behavior:auto}.walker{transition:none}}';
+
+// raw:src/themes/dex-credits.css?raw
+var dex_credits_default = "body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif;color-scheme:light dark;overflow-wrap:anywhere}h1{line-height:1.2}h2,li p{margin:0;font-size:1rem}ul{padding:0}li{display:flex;gap:1rem;margin:1.25rem 0}i{flex:none;width:64px;height:64px;image-rendering:pixelated}";
+
+// src/themes/dex-houses.ts
+init_html();
+var PARTS = "rRwdyk";
+var HOUSES = [
+  [
+    ".......kk.......",
+    "......krrk......",
+    ".....krrrrk.....",
+    "....krrrrrrk....",
+    "...krrrrrrrrk...",
+    "..krrrrrrrrrrk..",
+    ".kRRRRRRRRRRRRk.",
+    ".kkkkkkkkkkkkkk.",
+    "..kwwwwwwwwwwk..",
+    "..kwyywddwyywk..",
+    "..kwyywddwyywk..",
+    "..kwwwwddwwwwk..",
+    "..kwwwwddwwwwk..",
+    "..kkkkkkkkkkkk.."
+  ],
+  [
+    "................",
+    "..kkkkkkkkkkkk..",
+    ".krrrrrrrrrrrrk.",
+    ".krrrrrrrrrrrrk.",
+    ".kRRRRRRRRRRRRk.",
+    ".kkkkkkkkkkkkkk.",
+    "..kwwwwwwwwwwk..",
+    "..krrwwrrwwrrk..",
+    "..kwwwwwwwwwwk..",
+    "..kyyyywwddwwk..",
+    "..kyyyywwddwwk..",
+    "..kyyyywwddwwk..",
+    "..kwwwwwwddwwk..",
+    "..kkkkkkkkkkkk.."
+  ],
+  [
+    ".......kk.......",
+    "......krrk......",
+    ".....krrrrk.....",
+    "....kRRRRRRk....",
+    "....kkkkkkkk....",
+    "....kwwwwwwk....",
+    "....kwyyyywk....",
+    "....kwyyyywk....",
+    "....kwwwwwwk....",
+    "..kkkrrrrrrkkk..",
+    "..kwwwwddwwwwk..",
+    "..kwyywddwyywk..",
+    "..kwwwwddwwwwk..",
+    "..kkkkkkkkkkkk.."
+  ]
+];
+var houses = raw2(
+  `<svg hidden>${HOUSES.map(
+    (rows, index2) => `<symbol id="house-${index2}" viewBox="0 0 16 14">${rows.flatMap(
+      (row14, y) => [...row14.matchAll(/([a-z])\1*/gi)].map(
+        ({ 0: run, index: x }) => `<rect class="h${PARTS.indexOf(run[0] ?? "")}" x="${x}" y="${y}" width="${run.length}" height="1"/>`
+      )
+    ).join("")}</symbol>`
+  ).join("")}</svg>`
+);
+var house = (index2) => raw2(
+  `<svg class="house" shape-rendering="crispEdges"><use href="#house-${index2 % HOUSES.length}"/></svg>`
+);
+
+// src/themes/dex.ts
+init_parts();
+var creatures = dex_creatures_default;
+var siteItems = (group) => [
+  ...group.items,
+  ...group.children.flatMap(siteItems)
+];
+var HABITATS = [
+  "wood",
+  "water",
+  "fire",
+  "cosmic",
+  "earth",
+  "lightning",
+  "metal",
+  "frost",
+  "venom",
+  "sky",
+  "shadow",
+  "normal"
+];
+var firstWord = (title) => title.toLowerCase().match(/[\p{L}\p{N}]+/u)?.[0] ?? "";
+function toSubjects(items, common) {
+  const subjects = [];
+  for (const item of items) {
+    const last2 = subjects.at(-1);
+    const word = firstWord(item.title);
+    const isSame = word.length > 2 && !common.has(word) && last2?.[0] && firstWord(last2[0].title) === word;
+    if (isSame) last2.push(item);
+    else subjects.push([item]);
+  }
+  return subjects;
+}
+var STARTERS = /* @__PURE__ */ new Set(["budaye", "axolightl", "agnite", "eskipup"]);
+function readHomes(page) {
+  const pattern = /data-creature="([\w-]+)"[\s\S]*?data-link href="([^"]*)"/g;
+  return new Map(
+    [...page.matchAll(pattern)].map(([, slug = "", url = ""]) => [
+      url.replaceAll("&amp;", "&"),
+      slug
+    ])
+  );
+}
+function settle(groups, title, previous3) {
+  const common = new Set(title.toLowerCase().split(/[^\p{L}\p{N}]+/u));
+  const homes = /* @__PURE__ */ new Map();
+  let free = [];
+  const refill = () => {
+    const families = /* @__PURE__ */ new Map();
+    for (const creature of creatures) {
+      const family = families.get(creature.family);
+      if (family) family.push(creature);
+      else families.set(creature.family, [creature]);
+    }
+    free = [...families.values()];
+  };
+  refill();
+  const bySlug = new Map(creatures.map((one3) => [one3.slug, one3]));
+  const kept = /* @__PURE__ */ new Set();
+  for (const item of groups.flatMap(siteItems)) {
+    const creature = bySlug.get(previous3.get(item.url) ?? "");
+    if (!creature || homes.has(item.id) || kept.has(creature)) continue;
+    homes.set(item.id, creature);
+    kept.add(creature);
+  }
+  free = free.map((family) => family.filter((creature) => !kept.has(creature))).filter(({ length }) => length > 0);
+  groups.forEach((group, index2) => {
+    const habitat = HABITATS[index2 % HABITATS.length];
+    const isLocal = ([first2]) => first2?.type === habitat;
+    const subjects = toSubjects(
+      siteItems(group).filter(({ id }) => !homes.has(id)),
+      common
+    );
+    const large = subjects.filter(({ length }) => length > 1).sort((a, b) => b.length - a.length);
+    for (const subject of large) {
+      for (let from = 0; from < subject.length; ) {
+        const missing = subject.length - from;
+        const families = free.filter((family2) => isLocal(family2) && family2.length > 1).sort((a, b) => a.length - b.length);
+        const family = families.find(({ length }) => length >= missing) ?? families.at(-1);
+        if (!family) break;
+        free.splice(free.indexOf(family), 1);
+        for (const creature of family.slice(0, missing)) {
+          homes.set(subject[from++].id, creature);
+        }
+      }
+    }
+    const rest = siteItems(group).filter(({ id }) => !homes.has(id));
+    const isStarter = (family) => family.some(({ slug }) => STARTERS.has(slug));
+    const chosen = [];
+    for (let missing = rest.length; missing > 0; ) {
+      if (free.length === 0) refill();
+      const [local] = free.filter(isLocal).sort(
+        (a, b) => Number(isStarter(b)) - Number(isStarter(a)) || a.length - b.length
+      );
+      const family = local ?? free.at(-1);
+      free.splice(free.indexOf(family), 1);
+      chosen.push(family.slice(0, missing));
+      missing -= family.length;
+    }
+    const shape = ([first2]) => first2?.shape ?? "";
+    const settled = chosen.sort(
+      (a, b) => Number(isStarter(b)) - Number(isStarter(a)) || shape(a).localeCompare(shape(b))
+    ).flat();
+    rest.forEach((item, position3) => {
+      homes.set(item.id, settled[position3]);
+    });
+  });
+  return homes;
+}
+var number2 = (value2) => String(value2).padStart(3, "0");
+var platform = (() => {
+  const [width, height] = [88, 18];
+  const rows = (inset, top, tall) => Array.from({ length: tall }, (_, y) => {
+    const t = (y + 0.5) / (tall / 2) - 1;
+    const half = Math.round((width / 2 - inset) * Math.sqrt(1 - t * t));
+    return `<rect x="${width / 2 - half}" y="${y + top}" width="${half * 2}" height="1"/>`;
+  }).join("");
+  return raw2(
+    `<svg class="platform" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges" aria-hidden="true"><g class="edge">${rows(0, 0, height)}</g><g class="top">${rows(2, 1, height - 4)}</g><g class="shine">${rows(12, 3, height - 9)}</g></svg>`
+  );
+})();
+function creditsPage(used) {
+  const linked = (text8) => text8.split(/(https?:\/\/[^\s()]+[^\s().,])/).map(
+    (part, index2) => index2 % 2 ? html8`<a href="${part}">${part}</a>` : part
+  );
+  const name = (slug) => slug.replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase());
+  return html8`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Credits of the creatures</title>
+<style>${raw2(dex_credits_default)}</style>
+</head>
+<body>
+<h1>Credits of the creatures</h1>
+<p><a href="./">Back to the list</a></p>
+<p>The drawings are from <a href="https://www.tuxemon.org">Tuxemon</a>, an open source game, and were not changed. Unless noted below, they are under the license of the <a href="https://wiki.tuxemon.org">Tuxemon wiki</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<ul>
+<li><i style="width:32px;margin:0 16px;background:url(creatures/walker.png) -32px 0/96px 256px"></i><div><h2>The explorer</h2><p>Drawn by <a href="https://opengameart.org/users/pboop">pboop</a> for the character <a href="https://wiki.tuxemon.org/Cat_Girl">Cat Girl</a>.</p></div></li>
+${used.map(
+    ({ slug, authors, credit, source }) => html8`<li><i style="background:url(creatures/${slug}.png)"></i><div><h2><a href="https://wiki.tuxemon.org/${name(slug).replaceAll(" ", "_")}">${name(slug)}</a></h2><p>${linked(credit)}</p><p>By ${authors}${source && html8`. <a href="${source}">Original</a>`}</p></div></li>`
+  )}
+</ul>
+</body>
+</html>
+`.value;
+}
+var dex = {
+  name: "dex",
+  description: "Creatures to discover, for lists of up to 150 links",
+  defaults: {
+    color: "#e4572e",
+    font: "nunito",
+    mode: "auto",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  display: "press-start-2p",
+  surfaces: { light: "#fbfaf2", dark: "#1d2436" },
+  css: dex_default2,
+  files: (page) => {
+    const used = new Set(
+      [...page.matchAll(/data-creature="([\w-]+)"/g)].map(([, slug]) => slug)
+    );
+    return [
+      { path: "creatures/walker.png" },
+      ...[...used].map((slug) => ({ path: `creatures/${slug}.png` })),
+      {
+        path: "credits.html",
+        content: creditsPage(creatures.filter(({ slug }) => used.has(slug)))
+      }
+    ];
+  },
+  render: async (site, _settings, { previousPage, base = "" }) => {
+    const sprite = ({ slug }, className = "sprite") => html8`<span class="${className}" style="background-image:url(${base}creatures/${slug}.png)" aria-hidden="true"></span>`;
+    const homes = settle(
+      site.groups,
+      site.title,
+      readHomes(await previousPage?.() ?? "")
+    );
+    const numbers = new Map(
+      [...new Set(site.groups.flatMap(siteItems).map(({ id }) => id))].map(
+        (id, index2) => [id, index2 + 1]
+      )
+    );
+    const total = numbers.size;
+    const card4 = (item, group) => {
+      const creature = homes.get(item.id);
+      const id = number2(numbers.get(item.id) ?? 0);
+      return html8`<li ${itemAttributes(item, site)} data-creature="${creature.slug}">
+${sprite(creature)}
+<span class="id">${id}</span>
+${link3(item, "cover")}
+<p class="text">${description(item)}</p>
+<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
+<div class="detail" data-detail>
+<div class="scene ${habitatOf(site.groups.indexOf(group))}">
+${platform}${sprite(creature, "sprite big")}<span class="sparkles" aria-hidden="true"></span>
+<div class="plate"><p class="plate-name">${item.title}</p><p class="plate-row"><span>No. ${id}</span><span class="state"></span></p></div>
+</div>
+<div class="talk"><p class="appeared">${item.title} appeared!</p><p class="talk-text">${description(item) || item.host}</p>${markerList(item)}<p class="host">${item.host}</p></div>
+</div>
+</li>`;
+    };
+    const box = (group, index2) => {
+      const items = siteItems(group);
+      const [first2, last2] = [items[0], items.at(-1)].map(
+        (item) => number2(numbers.get(item?.id ?? "") ?? 0)
+      );
+      const [previous3, next] = [site.groups[index2 - 1], site.groups[index2 + 1]];
+      return html8`<section id="${group.id}" class="box ${habitatOf(index2)}" data-group>
+${isGrouped(site) && html8`<div class="ribbon">
+${previous3 ? html8`<a class="turn" href="#${previous3.id}" aria-label="Previous: ${previous3.title}">◀</a>` : html8`<span class="turn"></span>`}
+<div><h2>${group.title}</h2><p><span>${first2}–${last2}</span> <span class="found" data-js><span data-found-in>0</span>/${items.length} found</span><span class="complete"> ★ Complete!</span></p></div>
+${next ? html8`<a class="turn" href="#${next.id}" aria-label="Next: ${next.title}">▶</a>` : html8`<span class="turn"></span>`}
+</div>`}
+<div class="wall">${flatten([group]).map(
+        (part) => part.items.length > 0 && html8`${part.depth > 0 && html8`<h3>${part.title}</h3>`}<ul class="creatures">${part.items.map((item) => card4(item, group))}</ul>`
+      )}</div>
+</section>`;
+    };
+    return html8`<div class="game">
+<header>
+<div class="title"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="progress" data-js><span class="tag">Found</span><span class="bar"><span data-found-bar></span></span><span class="numbers"><span data-found-total>0</span>/${total}</span></div>
+<div class="actions">${repositoryLink(site)}${exportButton}<button type="button" class="sounds" data-sounds data-js aria-pressed="false" aria-label="Sounds" title="Sounds"><svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 6h3v-1h1v-1h1v-1h1v-1h1v12h-1v-1h-1v-1h-1v-1h-1v-1h-3z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1z"/><path class="off" d="M10 6h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1z"/></svg></button>${modeToggle}</div>
+</header>
+<div class="trail" data-trail data-js aria-hidden="true" style="--posts:${site.groups.length}">${houses}${isGrouped(site) && site.groups.map(
+      (group, index2) => html8`<a class="post ${habitatOf(index2)}" href="#${group.id}" tabindex="-1" title="${group.title}" style="--at:${(index2 + 1) / site.groups.length}" data-post="${group.id}">${house(index2)}</a>`
+    )}<span class="walker" style="background-image:url(${base}creatures/walker.png)"></span></div>
+<div class="columns">
+<main>
+<div class="tools">${searchField("Search by name or subject\u2026")}${count(site)}
+<div class="states" role="group" aria-label="Show" data-js>${[
+      ["all", "All", total],
+      ["found", "Found", 0],
+      ["missing", "To find", total]
+    ].map(
+      ([value2, label, amount]) => html8`<button type="button" data-state="${value2}" aria-pressed="${String(value2 === "all")}">${label} <b>${amount}</b></button>`
+    )}</div></div>
+${markerFilters(site)}
+${isGrouped(site) && html8`<nav aria-label="Sections"><ul>${site.groups.map((group, index2) => {
+      const first2 = siteItems(group)[0];
+      const creature = first2 && homes.get(first2.id);
+      return html8`<li class="${habitatOf(index2)}"><a href="#${group.id}" data-nav>${creature && sprite(creature, "face")}<span>${group.title}</span><b>${group.count}</b></a></li>`;
+    })}</ul></nav>`}
+${site.groups.map(box)}
+${empty3}
+<footer><p>Creatures from <a href="https://www.tuxemon.org">Tuxemon</a>, drawn by its contributors. <a href="credits.html">See who drew each one</a>.</p></footer>
+</main>
+<aside aria-label="Selected link">
+<div class="pane" data-pane data-js></div>
+<div class="menu" data-js><p>What will you do?</p>
+<div class="options" data-options><a class="visit" data-visit href="#" target="_blank" rel="noopener">Visit</a><button type="button" data-step="1">Next</button><button type="button" data-step="0">Surprise</button><button type="button" data-step="-1">Go back</button></div></div>
+</aside>
+</div>
+</div>
+<script>${raw2(dex_default)}</script>`;
+  }
+};
+var habitatOf = (index2) => `habitat ${HABITATS[index2 % HABITATS.length]} wall-${index2 % 4}`;
+
 // src/themes/elements.ts
 init_html();
 
@@ -38281,11 +41041,11 @@ function symbolOf(name) {
   const [one3 = "", two = ""] = first2;
   return one3.toUpperCase() + (second?.[0] ?? two).toLowerCase();
 }
-var tile = (item, number3) => html8`<span class="symbol" aria-hidden="true" data-symbol="${symbolOf(item.title)}" data-number="${number3}"></span>`;
-var row7 = (item, number3, site) => html8`<li ${itemAttributes(item, site)} style="${hue(item.sections[0]?.index ?? 0)}">
-${tile(item, number3)}${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
+var tile = (item, number4) => html8`<span class="symbol" aria-hidden="true" data-symbol="${symbolOf(item.title)}" data-number="${number4}"></span>`;
+var row7 = (item, number4, site) => html8`<li ${itemAttributes(item, site)} style="${hue(item.sections[0]?.index ?? 0)}">
+${tile(item, number4)}${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
 <div class="detail" data-detail>
-<div class="sample" style="${hue(item.sections[0]?.index ?? 0)}">${tile(item, number3)}</div>
+<div class="sample" style="${hue(item.sections[0]?.index ?? 0)}">${tile(item, number4)}</div>
 <p class="detail-name">${item.title}</p>
 <p class="path">${item.sections.map(({ title }) => title).join(" / ")}</p>
 <p class="text">${description(item)}</p>
@@ -39185,7 +41945,7 @@ init_parts();
 var swiss_default = ":root{--radius: 0;--page: light-dark(#ffffff, #111111);--ink: light-dark(#0a0a0a, #f5f5f5);--soft: light-dark(#555555, #b0b0b0);--line: light-dark(#d4d4d4, #3a3a3a);--side: clamp(1.25rem, 3.5vw, 3rem);scroll-padding-top:1.5rem}body{max-width:100rem;margin:0 auto;padding:1.75rem var(--side) 6rem;background:var(--page);color:var(--ink);font-size:.9375rem;line-height:1.4}header{display:grid;gap:1.25rem 3rem;padding-bottom:1.5rem;border-bottom:3px solid}h1{font-size:clamp(2.5rem,7vw,6rem);font-weight:900;font-stretch:110%;line-height:.9;letter-spacing:-.045em;overflow-wrap:anywhere;text-transform:uppercase;text-wrap:balance}.intro p{font-size:1.25rem;font-weight:700;line-height:1.25}.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem}.intro .tools{margin-top:1rem}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.25rem;padding:0 .75rem;background:none;border:1.5px solid var(--ink);font-size:.8125rem;font-weight:700;text-decoration:none}.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.mode{justify-content:center;width:2.25rem;padding:0}.finder{gap:.75rem 1.5rem;padding:1.25rem 0}.search{flex:1 1 14rem;height:2.5rem;padding:0;background:none;border:0;border-bottom:1.5px solid;border-radius:0;font-size:1rem}.search::placeholder{color:var(--soft)}.filter{border-color:var(--line)}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.count{font-weight:700;font-variant-numeric:tabular-nums}summary{padding:.75rem 0;border-top:1.5px solid;font-weight:700;cursor:pointer}nav li{border-bottom:1px solid var(--line)}nav a{display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:baseline;padding:.4375rem 0;font-weight:600;text-decoration:none}nav a:before{content:attr(data-number);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}nav a:hover,nav a[aria-current]{color:var(--accent-ink)}main section{margin-top:3.5rem}main>section:first-child{margin-top:0}h2{display:flex;align-items:baseline;gap:.75rem;padding-bottom:.625rem;border-bottom:1.5px solid var(--accent-ink);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:900;line-height:1;letter-spacing:-.03em;text-transform:uppercase}h2:before{content:attr(data-number);color:var(--accent-ink);font-size:1.4em;font-variant-numeric:tabular-nums}main section section{margin-top:2rem}h3{padding-bottom:.5rem;border-bottom:1px solid;font-size:1.0625rem;font-weight:800}.links li{display:grid;gap:.125rem 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--line)}.cover{font-size:1rem;font-weight:750;text-decoration:none}li:hover .cover{color:var(--accent-ink)}.text{color:var(--soft)}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;font-size:.8125rem;font-weight:600}.empty{padding:3rem 0;font-size:1.25rem;font-weight:700}.empty button{margin-top:1rem;padding:.625rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;font-size:.9375rem;font-weight:700}@media(min-width:48rem){header{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}.links li{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(6rem,auto)}.markers{grid-column:3;justify-content:flex-end;max-width:11rem}}@media(min-width:60rem){.layout:has(>details){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:3rem;margin-top:1rem}summary{display:none}nav{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;border-top:1.5px solid}details,details::details-content{height:100%}}";
 
 // src/themes/swiss.ts
-var number2 = (index2) => String(index2 + 1).padStart(2, "0");
+var number3 = (index2) => String(index2 + 1).padStart(2, "0");
 var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</li>`;
 var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
@@ -39210,11 +41970,11 @@ var swiss = {
 <div class="tools finder" data-js>${searchField("Search\u2026")}${markerFilters(site)}${count(site)}</div>
 <div class="layout">
 ${isGrouped(site) && html8`<details open data-folded><summary>Sections</summary><nav aria-label="Sections"><ul>${site.groups.map(
-    (group, index2) => html8`<li><a href="#${group.id}" data-nav data-number="${number2(index2)}"><span>${group.title} (${group.count})</span></a></li>`
+    (group, index2) => html8`<li><a href="#${group.id}" data-nav data-number="${number3(index2)}"><span>${group.title} (${group.count})</span></a></li>`
   )}</ul></nav></details>`}
 <main>
 ${site.groups.map(
-    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number2(index2)}">${group.title}</h2>`}${list12(group, site)}</section>`
+    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number3(index2)}">${group.title}</h2>`}${list12(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -39610,7 +42370,8 @@ var themes = [
   comic,
   toolbox,
   swatch,
-  profile
+  profile,
+  dex
 ];
 function findTheme(name) {
   const theme = themes.find((candidate) => candidate.name === name);
@@ -39755,7 +42516,7 @@ var isWebPage = (text8) => /^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)?<(?:!
 );
 
 // raw:src/client/client.js?raw
-var client_default = '(()=>{const A=document.documentElement,m=(e,n=document)=>[...n.querySelectorAll(e)],f=e=>document.querySelector(e),H=e=>e.toLowerCase().normalize("NFD").replace(/\\p{Diacritic}/gu,""),F=e=>e?e.split(" "):[],h=m("[data-item]").map((e,n)=>({element:e,index:n,id:e.dataset.item,name:e.dataset.name,text:H(`${e.textContent} ${e.dataset.host}`),markers:F(e.dataset.markers),sections:F(e.dataset.sections)})),P=m("[data-group]").reverse(),w=m("[data-nav]"),T=new Set(h.map(({id:e})=>e)).size,u=f("[data-search]"),R=f("[data-sort]"),k=new Set;let b="";const q=m("[data-sheet]"),$=m("[data-open]"),j=e=>document.getElementById(e.slice(1)),C=e=>j(e)?.closest("[data-sheet]");let L=C(location.hash)??q[0];function O(e){L=e;for(const n of q)n.toggleAttribute("data-active",n===e);for(const n of $)C(n.hash)===e?n.setAttribute("aria-current","true"):n.removeAttribute("aria-current")}const J=e=>!e.hidden&&!e.closest("[data-sheet]:not([data-active])");function y(){const e=H(u?.value??"").split(/\\s+/).filter(Boolean),n=new Set;for(const o of h){const a=(!b||o.sections.includes(b))&&(k.size===0||o.markers.some(t=>k.has(t)))&&e.every(t=>o.text.includes(t));o.element.hidden=!a,a&&n.add(o.id)}for(const o of P){const{length:a}=o.querySelectorAll("[data-item]:not([hidden])");o.hidden=a===0;const t=o.querySelector("[data-group-count]");t&&(t.textContent=a)}for(const o of w)o.parentElement.hidden=document.getElementById(o.hash.slice(1))?.hidden??!1;for(const o of $){const a=o.closest("li"),t=j(o.hash);!a||!t||(a.hidden=t.hidden,o.querySelector("[data-open-count]").textContent=t.querySelectorAll("[data-item]:not([hidden])").length)}L?.hidden&&O(q.find(o=>!o.hidden)??L);for(const o of m("[data-count]"))o.textContent=n.size===T?`${T} links`:`${n.size} of ${T} links`;const s=f("[data-empty]");s&&(s.hidden=n.size>0),document.dispatchEvent(new Event("list:update"))}function S(e,n){for(const s of e)s.setAttribute("aria-pressed",String(n(s)))}u?.addEventListener("input",y);const E=m("[data-marker]");for(const e of E)e.addEventListener("click",()=>{const{marker:n}=e.dataset;k.delete(n)||k.add(n),S(E,s=>k.has(s.dataset.marker)),y()});const D=f("select[data-section-filter]"),K=m("button[data-section-filter]"),V=()=>{const e=new Set(h.filter(({sections:s})=>!b||s.includes(b)).flatMap(s=>s.markers));for(const s of E){const{marker:o}=s.dataset;s.hidden=!e.has(o),s.hidden&&k.delete(o)}S(E,s=>k.has(s.dataset.marker));const n=E[0]?.parentElement;n&&(n.hidden=e.size===0)},N=e=>{b=e,V(),D&&(D.value=e),S(K,n=>n.value===e),y()};D?.addEventListener("change",()=>N(D.value));for(const e of K)e.addEventListener("click",()=>N(e.value));R?.addEventListener("change",()=>{const e=R.value==="name",n=[...h].sort((s,o)=>e?s.name.localeCompare(o.name):s.index-o.index);for(const{element:s}of n)s.parentElement.append(s);y()});const _=m("[data-sort-column]");for(const e of _)e.addEventListener("click",()=>{const n=e.closest("th"),s=n.getAttribute("aria-sort")==="ascending";for(const t of _)t.closest("th").removeAttribute("aria-sort");n.setAttribute("aria-sort",s?"descending":"ascending");const o=({element:t})=>t.cells[n.cellIndex].textContent.trim(),a=[...h].sort((t,r)=>{const[c,d]=[o(t),o(r)];return!c||!d?c?-1:d?1:0:c.localeCompare(d)*(s?-1:1)});for(const{element:t}of a)t.parentElement.append(t)});for(const e of $)e.addEventListener("click",()=>{O(C(e.hash)),document.dispatchEvent(new Event("list:update"))});q.length>0&&addEventListener("hashchange",()=>{const e=C(location.hash);!e||e===L||(O(e),document.dispatchEvent(new Event("list:update")))}),f("[data-clear]")?.addEventListener("click",()=>{u&&(u.value=""),k.clear(),S(E,()=>!1),N(""),u?.focus()}),f("[data-mode-toggle]")?.addEventListener("click",()=>{const e=A.dataset.mode?A.dataset.mode==="dark":matchMedia("(prefers-color-scheme: dark)").matches;A.dataset.mode=e?"light":"dark";try{localStorage.setItem("awwwesome:mode",A.dataset.mode)}catch{}});for(const e of m("[data-copy]"))e.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e.dataset.copy),e.dataset.copied="",setTimeout(()=>delete e.dataset.copied,1500)}catch{}});const B=m("[data-favorite]");if(B.length>0){const e=`awwwesome:favorites:${location.pathname.replace(/index\\.html$/,"")}`,n=f("[data-favorites]"),s=r=>r.querySelector("[data-link]"),o=r=>s(r.closest("[data-item]")).getAttribute("href");let a=[];try{const r=JSON.parse(localStorage.getItem(e));Array.isArray(r)&&(a=r)}catch{}const t=()=>{S(B,c=>a.includes(o(c)));const r=a.flatMap(c=>{const d=h.find(({element:l})=>s(l).getAttribute("href")===c);if(!d)return[];const g=document.createElement("a");g.textContent=d.name,Object.assign(g,{href:c,target:"_blank",rel:"noopener"});const i=document.createElement("li");return i.append(g),[i]});n.hidden=r.length===0,n.querySelector("ul").replaceChildren(...r)};for(const r of B)r.addEventListener("click",()=>{const c=o(r);a=a.includes(c)?a.filter(d=>d!==c):[...a,c];try{localStorage.setItem(e,JSON.stringify(a))}catch{}t()});t()}const p=f("[data-exporter]");if(p){const e=p.querySelector("form"),n=p.querySelector("[data-export-scope]"),s=JSON.parse(p.querySelector("[data-folders]").textContent),o=t=>[...new Map(t.map(r=>[r.id,r])).values()],a=()=>o(h.filter(t=>!t.element.hidden));f("[data-export]")?.addEventListener("click",()=>{const{length:t}=a(),r=t>0&&t<T;n.hidden=!r,e.elements.scope.value=r?"filtered":"all",p.querySelector("[data-export-count]").textContent=t,p.returnValue="",p.showModal()}),p.addEventListener("click",t=>{t.target===p&&p.close()}),e.addEventListener("submit",t=>{if(t.submitter?.value!=="download")return;const r=e.elements.scope.value==="filtered"?a():o(h),c=G(document.title,r,e.elements.folders?.checked?s:[]),d=URL.createObjectURL(new Blob([c],{type:"text/html"})),g=document.createElement("a");g.href=d,g.download="bookmarks.html",g.click(),setTimeout(()=>URL.revokeObjectURL(d),1e4)})}function G(e,n,s){const o=i=>i.replace(/\\s+/g," ").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),a=new Map(s.map(i=>[i.id,i.title])),t={items:[],children:new Map},r=new Map(s.map(({id:i},l)=>[i,l])),c=i=>r.get(i.sections.at(-1))??-1,d=[...n].sort((i,l)=>c(i)-c(l));for(const i of d){let l=t;for(const v of i.sections)a.has(v)&&(l.children.has(v)||l.children.set(v,{items:[],children:new Map}),l=l.children.get(v));l.items.push(i)}const g=(i,{items:l,children:v},x)=>[`${x}<DT><H3>${o(i)}</H3>`,`${x}<DL><p>`,...l.map(({name:U,element:z})=>{const W=z.querySelector("[data-link]").getAttribute("href");return`${x}    <DT><A HREF="${o(W)}">${o(U)}</A>`}),...[...v].flatMap(([U,z])=>g(a.get(U),z,`${x}    `)),`${x}</DL><p>`];return["<!DOCTYPE NETSCAPE-Bookmark-file-1>",\'<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\',"<TITLE>Bookmarks</TITLE>","<H1>Bookmarks</H1>","<DL><p>",...g(e,t,"    "),"</DL><p>",""].join(`\n`)}const Q=e=>e.matches("input, select, textarea, [contenteditable]");document.addEventListener("keydown",e=>{e.metaKey||e.ctrlKey||e.altKey||(e.key==="/"&&!Q(e.target)?(e.preventDefault(),u?.focus()):e.key==="Escape"&&e.target===u&&(u.value="",y()))});const I=f("[data-folded]");if(I){const e=matchMedia("(min-width: 60rem)"),n=()=>{I.open=e.matches};e.addEventListener("change",n),I.addEventListener("click",s=>{s.target.closest("a")&&!e.matches&&(I.open=!1)}),n()}if(w.length>0){const e=new Set,n=o=>{for(const a of w)a===o?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")};n(w[0]);const s=new IntersectionObserver(o=>{for(const{target:t,isIntersecting:r}of o)r?e.add(t.id):e.delete(t.id);const a=w.findLast(t=>e.has(t.hash.slice(1)));a&&n(a)},{rootMargin:"-15% 0px -80%"});for(const o of P)o.id&&s.observe(o)}const M=f("[data-pane]");if(M||f("[data-cursor]")){let e=null;const n=()=>h.map(({element:t})=>t).filter(J).sort((t,r)=>t.compareDocumentPosition(r)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1),s=t=>{if(t===e||(e?.removeAttribute("data-selected"),e=t,M?.replaceChildren(),!t)||(t.setAttribute("data-selected",""),!M))return;const r=t.querySelector("[data-detail]");M.append(...r.cloneNode(!0).childNodes)},o=t=>{const r=n(),c=r[r.indexOf(e)+t];c?(s(c),c.querySelector("a").focus()):t<0&&u?.focus()};document.addEventListener("list:update",()=>{(!e||!J(e))&&s(n()[0]??null)});let a;for(const{element:t}of h)t.addEventListener("focusin",()=>s(t)),t.addEventListener("mouseenter",()=>{clearTimeout(a),a=setTimeout(()=>s(t),90)}),t.addEventListener("mouseleave",()=>clearTimeout(a));document.addEventListener("keydown",t=>{const r=t.target.closest("[data-item]"),c=t.target===document.body;if(t.key==="ArrowDown"||t.key==="ArrowUp"){if(t.target!==u&&!r&&!c)return;t.preventDefault(),t.target===u&&t.key==="ArrowDown"?e?.querySelector("a").focus():o(t.key==="ArrowDown"?1:-1)}else t.key==="Enter"&&t.target===u&&e?.querySelector("a").click()})}O(L),y()})();';
+var client_default = '(()=>{const x=document.documentElement,m=(e,n=document)=>[...n.querySelectorAll(e)],f=e=>document.querySelector(e),H=e=>e.toLowerCase().normalize("NFD").replace(/\\p{Diacritic}/gu,""),F=e=>e?e.split(" "):[],h=m("[data-item]").map((e,n)=>({element:e,index:n,id:e.dataset.item,name:e.dataset.name,text:H(`${e.textContent} ${e.dataset.host}`),markers:F(e.dataset.markers),sections:F(e.dataset.sections)})),P=m("[data-group]").reverse(),w=m("[data-nav]"),T=new Set(h.map(({id:e})=>e)).size,u=f("[data-search]"),R=f("[data-sort]"),k=new Set;let b="";const q=m("[data-sheet]"),$=m("[data-open]"),j=e=>document.getElementById(e.slice(1)),C=e=>j(e)?.closest("[data-sheet]");let L=C(location.hash)??q[0];function O(e){L=e;for(const n of q)n.toggleAttribute("data-active",n===e);for(const n of $)C(n.hash)===e?n.setAttribute("aria-current","true"):n.removeAttribute("aria-current")}const J=e=>!e.hidden&&!e.closest("[data-sheet]:not([data-active])");function y(){const e=H(u?.value??"").split(/\\s+/).filter(Boolean),n=new Set;for(const o of h){const a=!o.element.hasAttribute("data-left-out")&&(!b||o.sections.includes(b))&&(k.size===0||o.markers.some(t=>k.has(t)))&&e.every(t=>o.text.includes(t));o.element.hidden=!a,a&&n.add(o.id)}for(const o of P){const{length:a}=o.querySelectorAll("[data-item]:not([hidden])");o.hidden=a===0;const t=o.querySelector("[data-group-count]");t&&(t.textContent=a)}for(const o of w)o.parentElement.hidden=document.getElementById(o.hash.slice(1))?.hidden??!1;for(const o of $){const a=o.closest("li"),t=j(o.hash);!a||!t||(a.hidden=t.hidden,o.querySelector("[data-open-count]").textContent=t.querySelectorAll("[data-item]:not([hidden])").length)}L?.hidden&&O(q.find(o=>!o.hidden)??L);for(const o of m("[data-count]"))o.textContent=n.size===T?`${T} links`:`${n.size} of ${T} links`;const s=f("[data-empty]");s&&(s.hidden=n.size>0),document.dispatchEvent(new Event("list:update"))}function S(e,n){for(const s of e)s.setAttribute("aria-pressed",String(n(s)))}u?.addEventListener("input",y);const E=m("[data-marker]");for(const e of E)e.addEventListener("click",()=>{const{marker:n}=e.dataset;k.delete(n)||k.add(n),S(E,s=>k.has(s.dataset.marker)),y()});const D=f("select[data-section-filter]"),K=m("button[data-section-filter]"),V=()=>{const e=new Set(h.filter(({sections:s})=>!b||s.includes(b)).flatMap(s=>s.markers));for(const s of E){const{marker:o}=s.dataset;s.hidden=!e.has(o),s.hidden&&k.delete(o)}S(E,s=>k.has(s.dataset.marker));const n=E[0]?.parentElement;n&&(n.hidden=e.size===0)},N=e=>{b=e,V(),D&&(D.value=e),S(K,n=>n.value===e),y()};D?.addEventListener("change",()=>N(D.value));for(const e of K)e.addEventListener("click",()=>N(e.value));R?.addEventListener("change",()=>{const e=R.value==="name",n=[...h].sort((s,o)=>e?s.name.localeCompare(o.name):s.index-o.index);for(const{element:s}of n)s.parentElement.append(s);y()});const _=m("[data-sort-column]");for(const e of _)e.addEventListener("click",()=>{const n=e.closest("th"),s=n.getAttribute("aria-sort")==="ascending";for(const t of _)t.closest("th").removeAttribute("aria-sort");n.setAttribute("aria-sort",s?"descending":"ascending");const o=({element:t})=>t.cells[n.cellIndex].textContent.trim(),a=[...h].sort((t,r)=>{const[c,d]=[o(t),o(r)];return!c||!d?c?-1:d?1:0:c.localeCompare(d)*(s?-1:1)});for(const{element:t}of a)t.parentElement.append(t)});for(const e of $)e.addEventListener("click",()=>{O(C(e.hash)),document.dispatchEvent(new Event("list:update"))});q.length>0&&addEventListener("hashchange",()=>{const e=C(location.hash);!e||e===L||(O(e),document.dispatchEvent(new Event("list:update")))}),f("[data-clear]")?.addEventListener("click",()=>{u&&(u.value=""),k.clear(),S(E,()=>!1),N(""),u?.focus()}),f("[data-mode-toggle]")?.addEventListener("click",()=>{const e=x.dataset.mode?x.dataset.mode==="dark":matchMedia("(prefers-color-scheme: dark)").matches;x.dataset.mode=e?"light":"dark";try{localStorage.setItem("awwwesome:mode",x.dataset.mode)}catch{}});for(const e of m("[data-copy]"))e.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e.dataset.copy),e.dataset.copied="",setTimeout(()=>delete e.dataset.copied,1500)}catch{}});const B=m("[data-favorite]");if(B.length>0){const e=`awwwesome:favorites:${location.pathname.replace(/index\\.html$/,"")}`,n=f("[data-favorites]"),s=r=>r.querySelector("[data-link]"),o=r=>s(r.closest("[data-item]")).getAttribute("href");let a=[];try{const r=JSON.parse(localStorage.getItem(e));Array.isArray(r)&&(a=r)}catch{}const t=()=>{S(B,c=>a.includes(o(c)));const r=a.flatMap(c=>{const d=h.find(({element:l})=>s(l).getAttribute("href")===c);if(!d)return[];const g=document.createElement("a");g.textContent=d.name,Object.assign(g,{href:c,target:"_blank",rel:"noopener"});const i=document.createElement("li");return i.append(g),[i]});n.hidden=r.length===0,n.querySelector("ul").replaceChildren(...r)};for(const r of B)r.addEventListener("click",()=>{const c=o(r);a=a.includes(c)?a.filter(d=>d!==c):[...a,c];try{localStorage.setItem(e,JSON.stringify(a))}catch{}t()});t()}const p=f("[data-exporter]");if(p){const e=p.querySelector("form"),n=p.querySelector("[data-export-scope]"),s=JSON.parse(p.querySelector("[data-folders]").textContent),o=t=>[...new Map(t.map(r=>[r.id,r])).values()],a=()=>o(h.filter(t=>!t.element.hidden));f("[data-export]")?.addEventListener("click",()=>{const{length:t}=a(),r=t>0&&t<T;n.hidden=!r,e.elements.scope.value=r?"filtered":"all",p.querySelector("[data-export-count]").textContent=t,p.returnValue="",p.showModal()}),p.addEventListener("click",t=>{t.target===p&&p.close()}),e.addEventListener("submit",t=>{if(t.submitter?.value!=="download")return;const r=e.elements.scope.value==="filtered"?a():o(h),c=G(document.title,r,e.elements.folders?.checked?s:[]),d=URL.createObjectURL(new Blob([c],{type:"text/html"})),g=document.createElement("a");g.href=d,g.download="bookmarks.html",g.click(),setTimeout(()=>URL.revokeObjectURL(d),1e4)})}function G(e,n,s){const o=i=>i.replace(/\\s+/g," ").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),a=new Map(s.map(i=>[i.id,i.title])),t={items:[],children:new Map},r=new Map(s.map(({id:i},l)=>[i,l])),c=i=>r.get(i.sections.at(-1))??-1,d=[...n].sort((i,l)=>c(i)-c(l));for(const i of d){let l=t;for(const v of i.sections)a.has(v)&&(l.children.has(v)||l.children.set(v,{items:[],children:new Map}),l=l.children.get(v));l.items.push(i)}const g=(i,{items:l,children:v},A)=>[`${A}<DT><H3>${o(i)}</H3>`,`${A}<DL><p>`,...l.map(({name:U,element:z})=>{const W=z.querySelector("[data-link]").getAttribute("href");return`${A}    <DT><A HREF="${o(W)}">${o(U)}</A>`}),...[...v].flatMap(([U,z])=>g(a.get(U),z,`${A}    `)),`${A}</DL><p>`];return["<!DOCTYPE NETSCAPE-Bookmark-file-1>",\'<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\',"<TITLE>Bookmarks</TITLE>","<H1>Bookmarks</H1>","<DL><p>",...g(e,t,"    "),"</DL><p>",""].join(`\n`)}const Q=e=>e.matches("input, select, textarea, [contenteditable]");document.addEventListener("keydown",e=>{e.metaKey||e.ctrlKey||e.altKey||(e.key==="/"&&!Q(e.target)?(e.preventDefault(),u?.focus()):e.key==="Escape"&&e.target===u&&(u.value="",y()))});const I=f("[data-folded]");if(I){const e=matchMedia("(min-width: 60rem)"),n=()=>{I.open=e.matches};e.addEventListener("change",n),I.addEventListener("click",s=>{s.target.closest("a")&&!e.matches&&(I.open=!1)}),n()}if(w.length>0){const e=new Set,n=o=>{for(const a of w)a===o?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")};n(w[0]);const s=new IntersectionObserver(o=>{for(const{target:t,isIntersecting:r}of o)r?e.add(t.id):e.delete(t.id);const a=w.findLast(t=>e.has(t.hash.slice(1)));a&&n(a)},{rootMargin:"-15% 0px -80%"});for(const o of P)o.id&&s.observe(o)}const M=f("[data-pane]");if(M||f("[data-cursor]")){let e=null;const n=()=>h.map(({element:t})=>t).filter(J).sort((t,r)=>t.compareDocumentPosition(r)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1),s=t=>{if(t===e||(e?.removeAttribute("data-selected"),e=t,M?.replaceChildren(),!t)||(t.setAttribute("data-selected",""),!M))return;const r=t.querySelector("[data-detail]");M.append(...r.cloneNode(!0).childNodes)},o=t=>{const r=n(),c=r[r.indexOf(e)+t];c?(s(c),c.querySelector("a").focus()):t<0&&u?.focus()};document.addEventListener("list:update",()=>{(!e||!J(e))&&s(n()[0]??null)});let a;for(const{element:t}of h)t.addEventListener("focusin",()=>s(t)),t.addEventListener("mouseenter",()=>{clearTimeout(a),a=setTimeout(()=>s(t),90)}),t.addEventListener("mouseleave",()=>clearTimeout(a));document.addEventListener("keydown",t=>{const r=t.target.closest("[data-item]"),c=t.target===document.body;if(t.key==="ArrowDown"||t.key==="ArrowUp"){if(t.target!==u&&!r&&!c)return;t.preventDefault(),t.target===u&&t.key==="ArrowDown"?e?.querySelector("a").focus():o(t.key==="ArrowDown"?1:-1)}else t.key==="Enter"&&t.target===u&&e?.querySelector("a").click()})}O(L),y()})();';
 
 // raw:src/client/head.js?raw
 var head_default = 'const root=document.documentElement;root.classList.add("js");try{const t=localStorage.getItem("awwwesome:mode");(t==="light"||t==="dark")&&(root.dataset.mode=t)}catch{}';
@@ -39943,6 +42704,7 @@ async function renderSite(markdown, config, source, fontsBase = "", url, templat
     return {
       html: renderTemplate2(template, data2, url),
       fonts: [],
+      files: [],
       links: site.items.length
     };
   }
@@ -39955,7 +42717,10 @@ async function renderSite(markdown, config, source, fontsBase = "", url, templat
     ...colorVariables(color2, theme)
   ].join(";");
   const icon2 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${color2}"/><path d="M9 11h14M9 16h14M9 21h9" stroke="${textOn(color2)}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
-  const body3 = await theme.render(site, settings, resources);
+  const body3 = await theme.render(site, settings, {
+    ...resources,
+    base: fontsBase
+  });
   const page = html8`<!doctype html>
 <html lang="${site.language}" ${settings.mode !== "auto" && html8`data-mode="${settings.mode}"`}>
 <head>
@@ -39977,6 +42742,7 @@ ${decorations && seasonLayer}
   return {
     html: page.value,
     fonts: fonts.flatMap(fontFiles),
+    files: theme.files?.(page.value) ?? [],
     links: site.items.length
   };
 }
@@ -40000,6 +42766,25 @@ async function locate({ path: name, module }) {
     () => beside,
     () => fileURLToPath2(import.meta.resolve(module))
   );
+}
+async function locateAsset(name) {
+  const beside = fileURLToPath2(new URL(name, import.meta.url));
+  return access(beside).then(
+    () => beside,
+    () => fileURLToPath2(new URL(`../assets/${name}`, import.meta.url))
+  );
+}
+var TIMEOUT2 = 1e4;
+async function readPublished(address) {
+  if (!address) return "";
+  const response = await fetch(address, {
+    signal: AbortSignal.timeout(TIMEOUT2)
+  }).catch(() => void 0);
+  if (response?.ok) return response.text();
+  if (response?.status !== 404) {
+    console.warn(`${address} could not be read: creatures may change of link`);
+  }
+  return "";
 }
 async function readList(directory, file, repository, folder2 = "") {
   const list16 = path2.join(directory, file);
@@ -40064,6 +42849,9 @@ async function build({
       async findFavicons(items) {
         favicons = await downloadFavicons(items);
         return new Map([...favicons].map(([host, { path: path4 }]) => [host, path4]));
+      },
+      async previousPage() {
+        return await readFirst2(out, ["index.html"]) || readPublished(address);
       }
     }
   );
@@ -40078,6 +42866,12 @@ async function build({
     const target = path2.join(out, font.path);
     await mkdir(path2.dirname(target), { recursive: true });
     await copyFile(await locate(font), target);
+  }
+  for (const { path: name, content: content3 } of site.files) {
+    const target = path2.join(out, name);
+    await mkdir(path2.dirname(target), { recursive: true });
+    if (content3 === void 0) await copyFile(await locateAsset(name), target);
+    else await writeFile(target, content3);
   }
   for (const favicon of favicons.values()) {
     const target = path2.join(out, favicon.path);

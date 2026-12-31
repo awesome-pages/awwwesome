@@ -1,5 +1,5 @@
-// Puts the fonts of every theme beside the script of the GitHub Action
-import { copyFile, mkdir, rm } from 'node:fs/promises';
+// Puts what the themes need beside the script of the GitHub Action
+import { copyFile, cp, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FONT_NAMES, fontFiles } from '../dist/index.js';
@@ -12,3 +12,6 @@ for (const { path: name, module } of FONT_NAMES.flatMap(fontFiles)) {
 		path.join('action', name),
 	);
 }
+
+await rm('action/creatures', { recursive: true, force: true });
+await cp('assets/creatures', 'action/creatures', { recursive: true });

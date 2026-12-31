@@ -7,6 +7,7 @@ import { classic } from './classic';
 import { columns } from './columns';
 import { comic } from './comic';
 import { desktop } from './desktop';
+import { dex } from './dex';
 import { elements } from './elements';
 import { guide } from './guide';
 import { minimal } from './minimal';
@@ -42,6 +43,7 @@ export const themes = [
 	toolbox,
 	swatch,
 	profile,
+	dex,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

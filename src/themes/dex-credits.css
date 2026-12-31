@@ -1,0 +1,32 @@
+body {
+	max-width: 46rem;
+	margin: 2rem auto;
+	padding: 0 1rem;
+	font:
+		1rem / 1.5 system-ui,
+		sans-serif;
+	color-scheme: light dark;
+	overflow-wrap: anywhere;
+}
+h1 {
+	line-height: 1.2;
+}
+h2,
+li p {
+	margin: 0;
+	font-size: 1rem;
+}
+ul {
+	padding: 0;
+}
+li {
+	display: flex;
+	gap: 1rem;
+	margin: 1.25rem 0;
+}
+i {
+	flex: none;
+	width: 64px;
+	height: 64px;
+	image-rendering: pixelated;
+}

@@ -78,3 +78,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Tuxemon
+
+The creatures of the `dex` theme, in `assets/creatures`, are from [Tuxemon](https://www.tuxemon.org) and were not changed. They are in the files of the action and, only the ones in use, in the sites.
+
+They are not under the license of this project. The [Tuxemon wiki](https://wiki.tuxemon.org) publishes them under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless otherwise noted, and some of them are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The authors and the terms of each one, as the wiki gives them, are in `src/dex-creatures.json`, and each site shows them in its `credits.html`.
+
+The explorer, `walker.png`, was drawn by [pboop](https://opengameart.org/users/pboop) for the character [Cat Girl](https://wiki.tuxemon.org/Cat_Girl).

@@ -61,6 +61,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `comic` | A comic book page with panels and speech bubbles |
 | `toolbox` | A friendly catalog of tools, with an icon for each section. See [A catalog of tools](#a-catalog-of-tools) |
 | `swatch` | Paint samples, with a scale of tones for each section. See [Paint samples](#paint-samples) |
+| `dex` | A game of creatures to discover, one for each link. See [Creatures to discover](#creatures-to-discover) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -120,6 +121,23 @@ theme:
 - `color` is the hue of the first section. The others are equally apart from it.
 - After eight links, the tones of a section start again.
 - With `wada`, each link receives the closest color of the dictionary, and none is used twice in a list of up to 159 links.
+
+## Creatures to discover
+
+In the `dex` theme, a creature lives in each link, and opening the link is finding it. It looks better with up to 12 sections and about 150 links.
+
+```yaml
+theme:
+  name: dex
+```
+
+- Each section is a habitat, with creatures of its own type. Links side by side that start with the same word, such as "Open Graph Debugger" and "Open Graph Preview", are a family.
+- Each section is also a house on the way at the top, and the explorer walks to the one being read.
+- The sounds start turned off, and each visitor can turn them on.
+- The links found are kept in the browser of each visitor, and nowhere else.
+- A link keeps its creature when the list changes: the build reads it from the site that is online, when it knows the address. The action always knows it, and the command needs `--url`.
+- There are 277 creatures. Longer lists repeat them.
+- The drawings are from [Tuxemon](https://www.tuxemon.org), an open source game, and their licenses ask for credit. The site comes with a page, `credits.html`, that names who drew each one. Keep the link to it.
 
 ## A page for your own links
 

@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
@@ -34,9 +34,34 @@ function themeFonts(): Plugin {
 	};
 }
 
+/** The drawings of the "dex" theme, for the preview as well */
+function creatures(): Plugin {
+	const folder = fileURLToPath(new URL('../assets/creatures', import.meta.url));
+	let out = '';
+	return {
+		name: 'creatures',
+		configResolved(config) {
+			out = path.resolve(config.root, config.build.outDir);
+		},
+		configureServer(server) {
+			server.middlewares.use(async (request, response, next) => {
+				const name = request.url?.match(/\/creatures\/([\w-]+\.png)$/)?.[1];
+				if (!name) return next();
+				const file = await readFile(path.join(folder, name)).catch(() => null);
+				if (!file) return next();
+				response.setHeader('Content-Type', 'image/png');
+				response.end(file);
+			});
+		},
+		async writeBundle() {
+			await cp(folder, path.join(out, 'creatures'), { recursive: true });
+		},
+	};
+}
+
 export default defineConfig({
 	base: './',
-	plugins: [react(), themeFonts()],
+	plugins: [react(), themeFonts(), creatures()],
 	build: {
 		outDir: '../dist-app',
 		emptyOutDir: true,

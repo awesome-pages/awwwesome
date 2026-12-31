@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import {
@@ -9,6 +10,7 @@ import {
 	toOklab,
 } from '../src/color';
 import { readConfig } from '../src/config';
+import creatures from '../src/dex-creatures.json';
 import { renderSite } from '../src/render';
 import { describe as describeSite, seoFiles, toAddress } from '../src/seo';
 import type { Site } from '../src/site';
@@ -620,6 +622,132 @@ it('should convert colors from and to OKLCH', () => {
 	const vivid = fromOklch([0.7, 0.4, 150]);
 	expect(toOklab(vivid)[0]).toBeCloseTo(0.7, 1);
 	expect(Math.abs(hueOf(vivid) - 150)).toBeLessThan(2);
+});
+
+describe('the dex theme', () => {
+	const DEX = 'theme: { name: dex }';
+	const list = (names: string[]) =>
+		`# My list\n## One\n${names.map((name) => `- [${name}](https://${name.toLowerCase().replaceAll(' ', '-')}.dev) - Text.\n`).join('')}`;
+	const homes = (html: string) =>
+		new Map(
+			[
+				...new JSDOM(html).window.document.querySelectorAll<HTMLElement>(
+					'[data-creature]',
+				),
+			].map(({ dataset }) => [dataset.name, dataset.creature]),
+		);
+	const render = (names: string[], previous = '') =>
+		renderSite(
+			list(names),
+			readConfig(DEX),
+			SOURCE,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			{ previousPage: async () => previous },
+		);
+	const familyOf = (slug = '') =>
+		creatures.find((creature) => creature.slug === slug)?.family;
+
+	it('should give another creature to each link, and repeat only after all', async () => {
+		const names = (length: number) =>
+			Array.from({ length }, (_, index) => `L${index}`);
+		const few = homes((await render(names(creatures.length))).html);
+		expect(new Set(few.values()).size).toBe(creatures.length);
+
+		const many = homes((await render(names(creatures.length + 5))).html);
+		expect(many.size).toBe(creatures.length + 5);
+		expect([...many.values()]).not.toContain(undefined);
+	});
+
+	it('should give a family to the links about the same subject', async () => {
+		const found = homes((await render(['Zed', 'Crawl one', 'Crawl two'])).html);
+		const families = [...found.values()].map(familyOf);
+
+		expect(families[1]).toBe(families[2]);
+		expect(families[0]).not.toBe(families[1]);
+	});
+
+	it('should keep the creature of each link when the list changes', async () => {
+		const before = await render(['B', 'C', 'D', 'E']);
+		const after = homes((await render(['A', 'B', 'D', 'E'], before.html)).html);
+
+		for (const name of ['B', 'D', 'E']) {
+			expect(after.get(name)).toBe(homes(before.html).get(name));
+		}
+		expect(new Set(after.values()).size).toBe(4);
+	});
+
+	it('should bring the drawings in use, and the credits of who made them', async () => {
+		const { html, files } = await render(['A', 'B']);
+		const used = [...homes(html).values()];
+
+		expect(files.map(({ path }) => path)).toEqual([
+			'creatures/walker.png',
+			...used.map((slug) => `creatures/${slug}.png`),
+			'credits.html',
+		]);
+		const credits = files.at(-1)?.content ?? '';
+		for (const slug of used) {
+			const { authors } = creatures.find((one) => one.slug === slug) ?? {};
+			expect(new JSDOM(credits).window.document.body.textContent).toContain(
+				authors,
+			);
+		}
+	});
+
+	it('should have the drawing and the credit of every creature', () => {
+		for (const { slug, authors, credit } of creatures) {
+			expect(existsSync(`assets/creatures/${slug}.png`)).toBe(true);
+			expect(authors && credit).toBeTruthy();
+		}
+	});
+
+	it('should remember the links already opened and show only them', async () => {
+		const document = await page(DEX);
+		const click = (selector: string) =>
+			document.querySelector<HTMLElement>(selector)?.click();
+		const text = (selector: string) =>
+			document.querySelector(selector)?.textContent;
+
+		click('[data-name="Ace"] [data-link]');
+		expect(text('[data-found-total]')).toBe('1');
+		expect(text('[data-state="missing"] b')).toBe('2');
+
+		click('[data-state="found"]');
+		expect(names(document)).toEqual(['Ace']);
+		click('[data-state="missing"]');
+		expect(names(document)).toEqual(['Zed', 'Blog']);
+		click('[data-clear]');
+		expect(names(document)).toEqual(['Zed', 'Ace', 'Blog']);
+
+		click('[data-name="Blog"] [data-link]');
+		expect(
+			document.querySelector('#reading')?.hasAttribute('data-complete'),
+		).toBe(true);
+	});
+
+	it('should be silent until the visitor asks for sounds', async () => {
+		const document = await page(DEX);
+		const speaker = document.querySelector<HTMLElement>('[data-sounds]');
+		const isOn = () => speaker?.getAttribute('aria-pressed');
+
+		expect(isOn()).toBe('false');
+		speaker?.click();
+		expect(isOn()).toBe('true');
+		expect(document.defaultView?.localStorage.getItem('awwwesome:sounds')).toBe(
+			'on',
+		);
+	});
+
+	it('should visit the selected link from the menu', async () => {
+		const document = await page(DEX);
+		const visit = () =>
+			document.querySelector('[data-visit]')?.getAttribute('aria-label');
+		await Promise.resolve();
+		expect(visit()).toBe('Visit Zed');
+	});
 });
 
 describe('the swatch theme', () => {

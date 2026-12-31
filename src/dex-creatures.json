@@ -1,0 +1,2415 @@
+[
+	{
+		"slug": "rockitten",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "rockitten",
+		"authors": "Leo, Tamashihoshi, ShadowApex",
+		"credit": "Original design by ShadowApex. Sprites by ShadowApex. Face sprites by Leo."
+	},
+	{
+		"slug": "rockat",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "rockitten",
+		"authors": "Leo",
+		"credit": "Original design and sprites by Leo."
+	},
+	{
+		"slug": "jemuar",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "rockitten",
+		"authors": "Extyrannomon, Leo, Sanglorian, Tamashihoshi",
+		"credit": "Original design by Leo. Sprites by tamashihoshi. Back sprite by Sanglorian. Other art by extyrannomon. Name by Sanglorian."
+	},
+	{
+		"slug": "nut",
+		"type": "metal",
+		"shape": "blob",
+		"family": "nut",
+		"authors": "Sanglorian, TacoBot",
+		"credit": "Original design and sprites by TacoBot. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?id=59"
+	},
+	{
+		"slug": "bolt",
+		"type": "metal",
+		"shape": "blob",
+		"family": "nut",
+		"authors": "TacoBot",
+		"credit": "Original design by TacoBot. Sprites by TacoBot. Face sprites by Sanglorian and TacoBot.",
+		"source": "https://forum.tuxemon.org/thread.php?id=59"
+	},
+	{
+		"slug": "arthrobolt",
+		"type": "lightning",
+		"shape": "humanoid",
+		"family": "nut",
+		"authors": "Leo, josepharaoh99",
+		"credit": "Original design by josepharaoh99. Sprites by josepharaoh99. Other art by Leo.",
+		"source": "https://forum.tuxemon.org/thread.php?id=72"
+	},
+	{
+		"slug": "tweesher",
+		"type": "frost",
+		"shape": "flier",
+		"family": "tweesher",
+		"authors": "DevilDman, Leo, Sanglorian",
+		"credit": "Original design by Leo and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian. Name by DevilDman. Overland sprites by HippasusTwo."
+	},
+	{
+		"slug": "heronquak",
+		"type": "frost",
+		"shape": "flier",
+		"family": "tweesher",
+		"authors": "DevilDman, Leo, Levaine, Sanglorian",
+		"credit": "Original design by Leo. Other art and name by DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "eaglace",
+		"type": "frost",
+		"shape": "flier",
+		"family": "tweesher",
+		"authors": "DevilDman, Leo, Levaine, Sanglorian",
+		"credit": "Original design by Leo. Other art and name by DevilDman. Sprites by Levaine. Back sprite by Sanglorian."
+	},
+	{
+		"slug": "lambert",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "lambert",
+		"authors": "Bonny John, Chairry-Art, DevilDman, Levaine, Sanglorian, Smiley-Fakemon",
+		"credit": "Original design by Sanglorian. Front sprite by Levaine and Chairry-Art. Other art by Smiley-Fakemon, DevilDman and Bonny John. Other sprites by Sanglorian and Levaine."
+	},
+	{
+		"slug": "legko",
+		"type": "wood",
+		"shape": "serpent",
+		"family": "lambert",
+		"authors": "Chairry-Art, DevilDman, Sanglorian",
+		"credit": "Original design by Sanglorian. Front sprite by Chairry-Art. Other art by DevilDman. Other sprites by Sanglorian."
+	},
+	{
+		"slug": "moloch",
+		"type": "wood",
+		"shape": "brute",
+		"family": "lambert",
+		"authors": "Chairry-Art, DevilDman, Extyrannomon, Harris Fagotto, Leo, Levaine, Sanglorian",
+		"credit": "Original design by Leo. Sprites by Sanglorian. Other art by extyrannomon, DevilDman, Harris Fagotto and Leo. Other sprites by Levaine and Chairry-Art."
+	},
+	{
+		"slug": "agnite",
+		"type": "fire",
+		"shape": "dragon",
+		"family": "agnite",
+		"authors": "Chairry-Art, Leo, Levaine, Sanglorian, extyrannomon, aviculor",
+		"credit": "Original design by Leo. Other art by Sanglorian and extyrannomon. Front and face sprites by aviculor. Back sprite by Sanglorian. Other sprites by Levaine and Chairry-Art."
+	},
+	{
+		"slug": "agnidon",
+		"type": "fire",
+		"shape": "dragon",
+		"family": "agnite",
+		"authors": "Chairry-Art, Leo, Sanglorian, extyrannomon",
+		"credit": "Original design by Leo. Other art by extyrannomon. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art."
+	},
+	{
+		"slug": "agnigon",
+		"type": "fire",
+		"shape": "dragon",
+		"family": "agnite",
+		"authors": "Chairry-Art, Extyrannomon, Leo, Levaine, Sanglorian",
+		"credit": "Original design by Leo. Other art by extyrannomon. Sprites by Levaine. Back sprite by Sanglorian. Other sprites by Chairry-Art."
+	},
+	{
+		"slug": "grintot",
+		"type": "earth",
+		"shape": "brute",
+		"family": "grintot",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "grinflare",
+		"type": "earth",
+		"shape": "brute",
+		"family": "grintot",
+		"authors": "Royaba, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Royaba and Spalding004. Back sprite by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "grintrock",
+		"type": "lightning",
+		"shape": "brute",
+		"family": "grintot",
+		"authors": "Royaba, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004 and Royaba. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "memnomnom",
+		"type": "normal",
+		"shape": "hunter",
+		"family": "memnomnom",
+		"authors": "Bonny John, Chairry-Art, Leo, MTC-Studio, Sanglorian",
+		"credit": "Original design and sprites by Sanglorian. Other art by Leo, MTC-Studio and Bonny John. Other sprites by Chairry-Art."
+	},
+	{
+		"slug": "miaownolith",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "memnomnom",
+		"authors": "Bonny John, Levaine, MTC-Studio, Sanglorian",
+		"credit": "Original design by Sanglorian. Other art by MTC-Studio and Bonny John. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "pyraminx",
+		"type": "cosmic",
+		"shape": "hunter",
+		"family": "memnomnom",
+		"authors": "Josepharaoh99, Leo",
+		"credit": "Original design and sprites by Leo. Sprites tweaked by josepharaoh99."
+	},
+	{
+		"slug": "mauai",
+		"type": "metal",
+		"shape": "humanoid",
+		"family": "memnomnom",
+		"authors": "Chairry-Art, Jaskrendix",
+		"credit": "Design and front sprite by Chairry-Art. Back and face sprites by Jaskrendix.",
+		"source": "https://www.deviantart.com/chairry-art/art/Tuxemon-Re-Imagined-020-021-827755250"
+	},
+	{
+		"slug": "dollfin",
+		"type": "water",
+		"shape": "leviathan",
+		"family": "dollfin",
+		"authors": "Cavalcadeur, Chairry-Art, HippasusTwo, Leo, Tamashihoshi",
+		"credit": "Original design and sprites by Cavalcadeur. Other art by Leo. Face sprites by tamashihoshi. Other sprites by Chairry-Art. Updated sprites by HippasusTwo."
+	},
+	{
+		"slug": "delfeco",
+		"type": "water",
+		"shape": "piscine",
+		"family": "dollfin",
+		"authors": "Chairry-Art, HippasusTwo",
+		"credit": "Design and front sprites by Chairry-Art. Face sprites by HippasusTwo.",
+		"source": "https://www.deviantart.com/chairry-art/art/Tuxemon-Re-Imagined-023-024-827756419"
+	},
+	{
+		"slug": "bigfin",
+		"type": "water",
+		"shape": "leviathan",
+		"family": "dollfin",
+		"authors": "Cavalcadeur, HippasusTwo, Kelvin Shadewing, Leo, Levaine, Rsg167, Sanglorian, Tamashihoshi, extyrannomon",
+		"credit": "Original design by Cavalcadeur. Redesign by extyrannomon. Sprites by Cavalcadeur, rsg167, Kelvin Shadewing, HippasusTwo, Sanglorian, tamashihoshi and Levaine. Other art by Leo."
+	},
+	{
+		"slug": "sharpfin",
+		"type": "water",
+		"shape": "piscine",
+		"family": "dollfin",
+		"authors": "Extyrannomon, Leo, Sanglorian",
+		"credit": "Original design by Leo and extyrannomon. Sprites by Sanglorian."
+	},
+	{
+		"slug": "budaye",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "budaye",
+		"authors": "Bonny John, Leo, Levaine, ReallyDarkandWindie, Sanglorian",
+		"credit": "Original design by Leo. Other art by ReallyDarkandWindy and Bonny John. Sprited by Levaine and Sanglorian. Sprite by Levaine. Back sprite by Sanglorian."
+	},
+	{
+		"slug": "bamboon",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "budaye",
+		"authors": "Mike Bramson, Sanglorian, Yalyn",
+		"credit": "Original design by Mike Bramson. Sprites by Mike Bramson. Sprites tweaked by Sanglorian. Other art by Yalyn."
+	},
+	{
+		"slug": "frondly",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "budaye",
+		"authors": "Leo, Levaine, ReallyDarkandWindie, Sanglorian",
+		"credit": "Original design by Leo. Other art by ReallyDarkandWindie. Sprites by Levaine. Back sprite by Sanglorian."
+	},
+	{
+		"slug": "ignibus",
+		"type": "fire",
+		"shape": "leviathan",
+		"family": "ignibus",
+		"authors": "Cavalcadeur, HippasusTwo, Leo, Sanglorian",
+		"credit": "Originally design by Cavalcadeur. Other art by Leo. Front sprite by Leo. Back and face sprites by Sanglorian. Other sprites by Cavalcadeur, HippasusTwo and Sanglorian. Name by josepharaoh99.",
+		"source": "https://forum.tuxemon.org/thread.php?id=43"
+	},
+	{
+		"slug": "embazook",
+		"type": "metal",
+		"shape": "serpent",
+		"family": "ignibus",
+		"authors": "Josepharaoh99, Leo, Sanglorian",
+		"credit": "Original design by Leo. Front sprite by josepharaoh99. Other sprites by Sanglorian. Name by josepharaoh99."
+	},
+	{
+		"slug": "eruptibus",
+		"type": "earth",
+		"shape": "landrace",
+		"family": "ignibus",
+		"authors": "Leo, josepharaoh99",
+		"credit": "Original design by Leo. Sprites by josepharaoh99 and Leo."
+	},
+	{
+		"slug": "cataspike",
+		"type": "metal",
+		"shape": "grub",
+		"family": "cataspike",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "puparmor",
+		"type": "metal",
+		"shape": "blob",
+		"family": "cataspike",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "weavifly",
+		"type": "metal",
+		"shape": "grub",
+		"family": "cataspike",
+		"authors": "HippasusTwo, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian. Alternative sprites tweaked by HippasusTwo.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "vamporm",
+		"type": "venom",
+		"shape": "grub",
+		"family": "vamporm",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "dracune",
+		"type": "venom",
+		"shape": "blob",
+		"family": "vamporm",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "fluttaflap",
+		"type": "sky",
+		"shape": "grub",
+		"family": "vamporm",
+		"authors": "Giovani rubio, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Redesign by giovani_rubio. Sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "aardorn",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "aardorn",
+		"authors": "Giovani rubio, Sanglorian, Magic-Purple-Hermit",
+		"credit": "Released under a Creative Commons Attribution-ShareAlike 3.0 licence in 2010 on DeviantArt. Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian. Magic-Purple-Hermit would like to be told if the creature is used. Art by giovani_rubio.",
+		"source": "http://magic-purple-hermit.deviantart.com/art/Aardvark-Fakemon-155672307"
+	},
+	{
+		"slug": "aardart",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "aardorn",
+		"authors": "Josepharaoh99, Sanglorian, Magic-Purple-Hermit",
+		"credit": "Released under a Creative Commons Attribution-ShareAlike 3.0 licence in 2010 on DeviantArt. Original design, sprites and name by Magic-Purple-Hermit. Sprites tweaked by Sanglorian. Face sprites by josepharaoh99. Magic-Purple-Hermit would like to be told if the creature is used.",
+		"source": "http://magic-purple-hermit.deviantart.com/art/Aardvark-Fakemon-155672307"
+	},
+	{
+		"slug": "squabbit",
+		"type": "heroic",
+		"shape": "varmint",
+		"family": "squabbit",
+		"authors": "NikitaKurylev",
+		"credit": "Original design and sprites by NikitaKurylev.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1356#p1356"
+	},
+	{
+		"slug": "rabbitosaur",
+		"type": "heroic",
+		"shape": "varmint",
+		"family": "squabbit",
+		"authors": "NikitaKurylev",
+		"credit": "Original design and sprites by NikitaKurylev.",
+		"source": "https://forum.tuxemon.org/thread.php?id=72&p=2"
+	},
+	{
+		"slug": "eyenemy",
+		"type": "cosmic",
+		"shape": "serpent",
+		"family": "eyenemy",
+		"authors": "Cavalcadeur",
+		"credit": "Original design and sprites by Cavalcadeur."
+	},
+	{
+		"slug": "eyesore",
+		"type": "cosmic",
+		"shape": "serpent",
+		"family": "eyenemy",
+		"authors": "Cavalcadeur, Josepharaoh99, Sanglorian",
+		"credit": "Original design and sprites by Cavalcadeur. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian. Other sprites by josepharaoh99."
+	},
+	{
+		"slug": "pipis",
+		"type": "sky",
+		"shape": "flier",
+		"family": "pipis",
+		"authors": "Lanea Zimmerman, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and front sprite by Spalding004. Back and face sprites by Sanglorian. Overland sprite by Lanea Zimmerman.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "strella",
+		"type": "sky",
+		"shape": "flier",
+		"family": "pipis",
+		"authors": "Lanea Zimmerman, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian. Overland sprites by Lanea Zimmerman.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "nudikill",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "nudikill",
+		"authors": "DevilDman, Levaine, Sanglorian",
+		"credit": "Original design by Sanglorian and DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "nudimind",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "nudimind",
+		"authors": "DevilDman, Levaine, Sanglorian",
+		"credit": "Original design by DevilDman. Sprites by Levaine. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "katapill",
+		"type": "metal",
+		"shape": "grub",
+		"family": "katapill",
+		"authors": "Adam Fegarido, Leo, Sanglorian, tamashihoshi",
+		"credit": "Original design by Leo. Art by Adam Fegarido. Sprites by tamashihoshi. Sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "katacoon",
+		"type": "metal",
+		"shape": "grub",
+		"family": "katapill",
+		"authors": "Adam Fegarido, Leo, Tamashihoshi",
+		"credit": "Original design by Leo. Sprites by tamashihoshi. Main art by Adam Fegarido."
+	},
+	{
+		"slug": "bugnin",
+		"type": "metal",
+		"shape": "brute",
+		"family": "katapill",
+		"authors": "Adam Fegarido, Cavalcadeur, Josepharaoh99, Leo, tamashihoshi",
+		"credit": "Original design by Leo. Front sprite by Leo and Cavalcadeur. Back sprite by tamashihoshi and josepharaoh99. Face sprites by josepharaoh99. Main art by Adam Fegarido. Other art by tamashihoshi.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=657"
+	},
+	{
+		"slug": "sumchon",
+		"type": "metal",
+		"shape": "brute",
+		"family": "katapill",
+		"authors": "Adam Fegarido, Leo, tamashihoshi",
+		"credit": "Original design by tamashihoshi. Redesign and art by Leo. Sprites by tamashihoshi. Main art by Adam Fegarido.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=342#p342"
+	},
+	{
+		"slug": "anu",
+		"type": "cosmic",
+		"shape": "varmint",
+		"family": "anu",
+		"authors": "Sanglorian, princess-phoenix",
+		"credit": "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Design and sprites by princess-phoenix. Face sprites tweaked by Sanglorian. Back sprite by Sanglorian.",
+		"source": "http://princess-phoenix.deviantart.com/art/The-Anu-340145664"
+	},
+	{
+		"slug": "cardiling",
+		"type": "fire",
+		"shape": "flier",
+		"family": "cardiling",
+		"authors": "Kyu, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Independently, Kyu came up with a Fire-type cardinal monster, so we combined the two.",
+		"source": "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+	},
+	{
+		"slug": "cardiwing",
+		"type": "fire",
+		"shape": "flier",
+		"family": "cardiling",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+	},
+	{
+		"slug": "cardinale",
+		"type": "fire",
+		"shape": "flier",
+		"family": "cardiling",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Sprites by Spalding004. Back sprite by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Cardiling-Fakemon-Sprite-337509777"
+	},
+	{
+		"slug": "anoleaf",
+		"type": "wood",
+		"shape": "varmint",
+		"family": "anoleaf",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "gectile",
+		"type": "wood",
+		"shape": "humanoid",
+		"family": "anoleaf",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face and back sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "velocitile",
+		"type": "wood",
+		"shape": "humanoid",
+		"family": "anoleaf",
+		"authors": "Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "fluoresfin",
+		"type": "lightning",
+		"shape": "piscine",
+		"family": "fluoresfin",
+		"authors": "Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1720#p1720"
+	},
+	{
+		"slug": "incandesfin",
+		"type": "lightning",
+		"shape": "piscine",
+		"family": "fluoresfin",
+		"authors": "Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1720#p1720"
+	},
+	{
+		"slug": "lightmare",
+		"type": "lightning",
+		"shape": "leviathan",
+		"family": "fluoresfin",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie. Back sprite tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1720"
+	},
+	{
+		"slug": "possessun",
+		"type": "shadow",
+		"shape": "blob",
+		"family": "cairfrey",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "dandicub",
+		"type": "wood",
+		"shape": "blob",
+		"family": "dandicub",
+		"authors": "Sanglorian, SlickedbackArtisan",
+		"credit": "Original design and sprites by Sanglorian. Art by slickedbackArtisan."
+	},
+	{
+		"slug": "dandylion",
+		"type": "wood",
+		"shape": "hunter",
+		"family": "dandicub",
+		"authors": "Josepharaoh99, Leo, ProfessorGreen, SlickedbackArtisan",
+		"credit": "Original design by ProfessorGreen. Other art by Leo and slickedbackArtisan. Sprites by josepharaoh99. Front sprite tweaked by Leo. Other sprites by ProfessorGreen."
+	},
+	{
+		"slug": "embra",
+		"type": "fire",
+		"shape": "blob",
+		"family": "embra",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "ruption",
+		"type": "fire",
+		"shape": "brute",
+		"family": "embra",
+		"authors": "Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "shybulb",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "shybulb",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprites by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "narcileaf",
+		"type": "wood",
+		"shape": "blob",
+		"family": "shybulb",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "tikoal",
+		"type": "wood",
+		"shape": "blob",
+		"family": "tikoal",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "tikorch",
+		"type": "wood",
+		"shape": "blob",
+		"family": "tikoal",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "hatchling",
+		"type": "sky",
+		"shape": "flier",
+		"family": "hatchling",
+		"authors": "tamashihoshi",
+		"credit": "Original design and sprites by tamashihoshi."
+	},
+	{
+		"slug": "birdling",
+		"type": "sky",
+		"shape": "flier",
+		"family": "hatchling",
+		"authors": "Chickenshowman, Sanglorian, tamashihoshi",
+		"credit": "Design and front sprite by tamashihoshi. Back and face sprites by Chickenshowman. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "bursa",
+		"type": "fire",
+		"shape": "humanoid",
+		"family": "bursa",
+		"authors": "Josepharaoh99, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by josepharaoh99.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "flambear",
+		"type": "fire",
+		"shape": "brute",
+		"family": "bursa",
+		"authors": "Spalding004, Tamashihoshi",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by tamashihoshi.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "forturtle",
+		"type": "cosmic",
+		"shape": "humanoid",
+		"family": "forturtle",
+		"authors": "Chickenshowman",
+		"credit": "Original design and sprites by Chickenshowman.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1746"
+	},
+	{
+		"slug": "prophetoise",
+		"type": "fire",
+		"shape": "humanoid",
+		"family": "forturtle",
+		"authors": "Chickenshowman",
+		"credit": "Original design and sprites by Chickenshowman.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1746"
+	},
+	{
+		"slug": "pythwire",
+		"type": "lightning",
+		"shape": "serpent",
+		"family": "pythwire",
+		"authors": "Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1739"
+	},
+	{
+		"slug": "ouroboutlet",
+		"type": "lightning",
+		"shape": "serpent",
+		"family": "pythwire",
+		"authors": "Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1739"
+	},
+	{
+		"slug": "sockeserp",
+		"type": "lightning",
+		"shape": "serpent",
+		"family": "pythwire",
+		"authors": "Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1739"
+	},
+	{
+		"slug": "grimachin",
+		"type": "metal",
+		"shape": "hunter",
+		"family": "grimachin",
+		"authors": "Leo, Sanglorian",
+		"credit": "Design and artwork by Leo. Name by Sanglorian. Sprites by Sanglorian."
+	},
+	{
+		"slug": "tigrock",
+		"type": "metal",
+		"shape": "hunter",
+		"family": "grimachin",
+		"authors": "Leo",
+		"credit": "Original design and sprites by Leo."
+	},
+	{
+		"slug": "tumbleworm",
+		"type": "venom",
+		"shape": "grub",
+		"family": "tumbleworm",
+		"authors": "Cavalcadeur, Sanglorian, josepharaoh99",
+		"credit": "Original design by josepharaoh99. Sprites by Cavalcadeur. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?id=120"
+	},
+	{
+		"slug": "tumblebee",
+		"type": "venom",
+		"shape": "flier",
+		"family": "tumbleworm",
+		"authors": "Cavalcadeur, Sanglorian, josepharaoh99",
+		"credit": "Design by josepharaoh99. Sprites by Cavalcadeur. Back sprite by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?id=120"
+	},
+	{
+		"slug": "sampsack",
+		"type": "heroic",
+		"shape": "brute",
+		"family": "sampsack",
+		"authors": "Josepharaoh99, Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by josepharaoh99. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "sampsage",
+		"type": "cosmic",
+		"shape": "humanoid",
+		"family": "sampsage",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "abesnaki",
+		"type": "cosmic",
+		"shape": "serpent",
+		"family": "abesnaki",
+		"authors": "Tamashihoshi, mysterynoodler",
+		"credit": "Original design and sprites by mysterynoodler. Face sprites by tamashihoshi."
+	},
+	{
+		"slug": "araignee",
+		"type": "venom",
+		"shape": "grub",
+		"family": "araignee",
+		"authors": "Cavalcadeur, Chickenshowman",
+		"credit": "Original design by Cavalcadeur. Front sprite by Cavalcadeur. Other sprites by Chickenshowman."
+	},
+	{
+		"slug": "axolightl",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "axolightl",
+		"authors": "Cavalcadeur, DevilDman, Leo, tamashihoshi",
+		"credit": "Original design by Cavalcadeur. Art by Leo and DevilDman. Sprites by Cavalcadeur. Face sprites by tamashihoshi."
+	},
+	{
+		"slug": "ampystoma",
+		"type": "lightning",
+		"shape": "brute",
+		"family": "axolightl",
+		"authors": "DevilDman, HippasusTwo, Jaskrendix",
+		"credit": "Design and art by DevilDman. Named by Tricoelacanth. Sprites by JaskRendix and HippasusTwo."
+	},
+	{
+		"slug": "conifrost",
+		"type": "wood",
+		"shape": "blob",
+		"family": "conifrost",
+		"authors": "Spalding004, treetrnk",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by treetrnk. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "djinnbo",
+		"type": "fire",
+		"shape": "humanoid",
+		"family": "djinnbo",
+		"authors": "Cavalcadeur, Sanglorian, Superpowers Asset Packs, rsg167, slickedbackArtisan",
+		"credit": "Original design by Cavalcadeur. Sprites by rsg167. Face sprites tweaked by Sanglorian. Other sprites by Cavalcadeur. Overland sprite from the Superpowers Asset Packs. Main art by slickedbackArtisan."
+	},
+	{
+		"slug": "dune_pincher",
+		"type": "normal",
+		"shape": "grub",
+		"family": "dune_pincher",
+		"authors": "tamashihoshi",
+		"credit": "Original design and sprites by tamashihoshi."
+	},
+	{
+		"slug": "foofle",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "foofle",
+		"authors": "Josepharaoh99, Leo, Nikai Region, Tamashihoshi",
+		"credit": "Original design and sprites by josepharaoh99. Other art by Leo, josepharaoh99 and Nikai Region. Face sprites by tamashihoshi."
+	},
+	{
+		"slug": "ghosteeth",
+		"type": "shadow",
+		"shape": "blob",
+		"family": "ghosteeth",
+		"authors": "tamashihoshi",
+		"credit": "Original design and sprites by tamashihoshi."
+	},
+	{
+		"slug": "hydrone",
+		"type": "metal",
+		"shape": "humanoid",
+		"family": "hydrone",
+		"authors": "josepharaoh99",
+		"credit": "Original design and sprites by josepharaoh99."
+	},
+	{
+		"slug": "lapinou",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "lapinou",
+		"authors": "Cavalcadeur, Chickenshowman",
+		"credit": "Original design and front sprite by Cavalcadeur. Back and face sprites by Chickenshowman."
+	},
+	{
+		"slug": "manosting",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "manosting",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "masknake",
+		"type": "cosmic",
+		"shape": "serpent",
+		"family": "masknake",
+		"authors": "tamashihoshi",
+		"credit": "Original design and sprites by tamashihoshi."
+	},
+	{
+		"slug": "pigabyte",
+		"type": "metal",
+		"shape": "blob",
+		"family": "pigabyte",
+		"authors": "Sanglorian, josepharaoh99",
+		"credit": "Original design and sprites by josepharaoh99. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "propellercat",
+		"type": "normal",
+		"shape": "flier",
+		"family": "propellercat",
+		"authors": "Tamashihoshi, TheSplashDragon",
+		"credit": "Original idea by TheSplashDragon. Design and sprites by tamashihoshi."
+	},
+	{
+		"slug": "sludgehog",
+		"type": "earth",
+		"shape": "landrace",
+		"family": "sludgehog",
+		"authors": "josepharaoh99",
+		"credit": "Original design and sprites by josepharaoh99."
+	},
+	{
+		"slug": "spighter",
+		"type": "venom",
+		"shape": "grub",
+		"family": "spighter",
+		"authors": "Lanea Zimmerman, Spalding004, tamashihoshi",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by tamashihoshi. Overland sprites by Lanea Zimmerman.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "botbot",
+		"type": "metal",
+		"shape": "grub",
+		"family": "botbot",
+		"authors": "Leo, Sanglorian",
+		"credit": "Original design by Leo. Sprites by Sanglorian."
+	},
+	{
+		"slug": "k9",
+		"type": "metal",
+		"shape": "hunter",
+		"family": "botbot",
+		"authors": "Leo, Sanglorian",
+		"credit": "Original design by Leo. Sprites by Sanglorian."
+	},
+	{
+		"slug": "zunna",
+		"type": "normal",
+		"shape": "blob",
+		"family": "zunna",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Zunna-Fakemon-448560486"
+	},
+	{
+		"slug": "chloragon",
+		"type": "wood",
+		"shape": "dragon",
+		"family": "chloragon",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "sapragon",
+		"type": "wood",
+		"shape": "dragon",
+		"family": "chloragon",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "dragarbor",
+		"type": "wood",
+		"shape": "dragon",
+		"family": "chloragon",
+		"authors": "Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Sprites tweaked by Sanglorian and HippasusTwo.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "rhincus",
+		"type": "earth",
+		"shape": "flier",
+		"family": "rhincus",
+		"authors": "Josepharaoh99, Redshrike, Sanglorian",
+		"credit": "Design and front sprite by josepharaoh99. Back sprite by Sanglorian. Face sprites by Redshrike. Face sprites tweaked by Sanglorian."
+	},
+	{
+		"slug": "shammer",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "shammer",
+		"authors": "Josepharaoh99, Redshrike, Sanglorian",
+		"credit": "Original design and sprites by josepharaoh99, revamp by HippasusTwo. Face sprites by Sanglorian and Redshrike."
+	},
+	{
+		"slug": "yiinaang",
+		"type": "shadow",
+		"shape": "blob",
+		"family": "yiinaang",
+		"authors": "Sanglorian, Spalding004, tamashihoshi",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and sprites by Spalding004. Back sprite by tamashihoshi. Face sprites tweaked by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "snarlon",
+		"type": "shadow",
+		"shape": "hunter",
+		"family": "snarlon",
+		"authors": "Sanglorian, SlickedbackArtisan",
+		"credit": "Original design and sprites by Sanglorian. Main art by slickedbackArtisan."
+	},
+	{
+		"slug": "foxfire",
+		"type": "fire",
+		"shape": "varmint",
+		"family": "foxfire",
+		"authors": "Leo, Sanglorian",
+		"credit": "Original design and sprites by Sanglorian. Other art by Leo."
+	},
+	{
+		"slug": "vulpyre",
+		"type": "fire",
+		"shape": "hunter",
+		"family": "foxfire",
+		"authors": "HippasusTwo, Leo",
+		"credit": "Design by Leo. Sprites by HippasusTwo."
+	},
+	{
+		"slug": "nostray",
+		"type": "water",
+		"shape": "piscine",
+		"family": "nostray",
+		"authors": "Sanglorian",
+		"credit": "Original design and sprites by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?id=65"
+	},
+	{
+		"slug": "shnark",
+		"type": "water",
+		"shape": "piscine",
+		"family": "nostray",
+		"authors": "Impossible Realms, Sanglorian",
+		"credit": "Design and front and face sprites by Sanglorian. Back sprite by Impossible Realms."
+	},
+	{
+		"slug": "chillimp",
+		"type": "frost",
+		"shape": "brute",
+		"family": "chillimp",
+		"authors": "Chickenshowman",
+		"credit": "Original design and sprites by Chickenshowman.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1727#p1727"
+	},
+	{
+		"slug": "snowrilla",
+		"type": "frost",
+		"shape": "brute",
+		"family": "chillimp",
+		"authors": "Chickenshowman, Sanglorian",
+		"credit": "Design and front and back sprites by Chickenshowman. Face sprites adapted from the front sprite by Sanglorian."
+	},
+	{
+		"slug": "wrougon",
+		"type": "metal",
+		"shape": "dragon",
+		"family": "wrougon",
+		"authors": "Chickenshowman, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design and front sprite by Spalding004. Back and face sprites by Chickenshowman.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "allagon",
+		"type": "metal",
+		"shape": "dragon",
+		"family": "wrougon",
+		"authors": "Chickenshowman, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Original design by Spalding004. Front sprite by Spalding004. Other sprites by Chickenshowman.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "ferricran",
+		"type": "metal",
+		"shape": "dragon",
+		"family": "wrougon",
+		"authors": "Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Sanglorian.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "seirein",
+		"type": "fire",
+		"shape": "blob",
+		"family": "seirein",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Original design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "loliferno",
+		"type": "fire",
+		"shape": "humanoid",
+		"family": "seirein",
+		"authors": "Jaskrendix, Lejun, Serpexnessie",
+		"credit": "Front sprite by Serpexnessie. Back and face sprites by Lejun. Blurb by Jaskrendix.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1849"
+	},
+	{
+		"slug": "fruitera",
+		"type": "wood",
+		"shape": "flier",
+		"family": "fruitera",
+		"authors": "Rawng, Sanglorian, jozzer26",
+		"credit": "Design by jozzer26. Front and back sprites by Rawng. Face sprites adapted from the front sprite by Sanglorian.",
+		"source": "http://jozzer26.deviantart.com/art/Fruit-bat-starter-504344836"
+	},
+	{
+		"slug": "megafruitera",
+		"type": "wood",
+		"shape": "flier",
+		"family": "fruitera",
+		"authors": "HippasusTwo, Leo",
+		"credit": "Sprited by HippasusTwo from art by Leo."
+	},
+	{
+		"slug": "spectera",
+		"type": "wood",
+		"shape": "flier",
+		"family": "fruitera",
+		"authors": "HippasusTwo, Leo",
+		"credit": "Sprited by HippasusTwo from art by Leo."
+	},
+	{
+		"slug": "chromeye",
+		"type": "metal",
+		"shape": "blob",
+		"family": "chromeye",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "angrito",
+		"type": "metal",
+		"shape": "blob",
+		"family": "chromeye",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "happito",
+		"type": "metal",
+		"shape": "blob",
+		"family": "chromeye",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "neutrito",
+		"type": "metal",
+		"shape": "blob",
+		"family": "chromeye",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "sadito",
+		"type": "metal",
+		"shape": "blob",
+		"family": "chromeye",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and sprites by Serpexnessie. Face sprites tweaked by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1766"
+	},
+	{
+		"slug": "fancair",
+		"type": "lightning",
+		"shape": "sprite",
+		"family": "fancair",
+		"authors": "DevilDman, Levaine, Sanglorian",
+		"credit": "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian."
+	},
+	{
+		"slug": "windeye",
+		"type": "lightning",
+		"shape": "humanoid",
+		"family": "fancair",
+		"authors": "DevilDman, Levaine, Sanglorian",
+		"credit": "Original design by Sanglorian's former coworkers and donated to the project. Art and redesign by DevilDman. Front sprite by Levaine. Back sprite by Sanglorian."
+	},
+	{
+		"slug": "pairagrin",
+		"type": "sky",
+		"shape": "flier",
+		"family": "pairagrin",
+		"authors": "Adam Chevalier, Tamashihoshi",
+		"credit": "Concept by xirsoi. Art by tamashihoshi.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2376"
+	},
+	{
+		"slug": "pairagrim",
+		"type": "sky",
+		"shape": "flier",
+		"family": "pairagrin",
+		"authors": "Adam Chevalier, Thadeusart",
+		"credit": "Designed by xirsoi. Art by thadeusart.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2376"
+	},
+	{
+		"slug": "skwib",
+		"type": "normal",
+		"shape": "polliwog",
+		"family": "skwib",
+		"authors": "Sanglorian, fauxlens",
+		"credit": "Designed and illustrated by fauxlens. Sprites by Sanglorian.",
+		"source": "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+	},
+	{
+		"slug": "octabode",
+		"type": "earth",
+		"shape": "polliwog",
+		"family": "skwib",
+		"authors": "Sanglorian, fauxlens",
+		"credit": "Designed and illustrated by fauxlens. Sprites by Sanglorian.",
+		"source": "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+	},
+	{
+		"slug": "tsushimi",
+		"type": "wood",
+		"shape": "dragon",
+		"family": "drashimi",
+		"authors": "Lejun, Princess-phoenix",
+		"credit": "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Sushi-Fakemon-862163087"
+	},
+	{
+		"slug": "tobishimi",
+		"type": "wood",
+		"shape": "dragon",
+		"family": "drashimi",
+		"authors": "Lejun, Princess-phoenix",
+		"credit": "Art and 80px sprites by princess-phoenix. 64px and face sprites by Lejun.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Sushi-Fakemon-862163087"
+	},
+	{
+		"slug": "baoby",
+		"type": "wood",
+		"shape": "landrace",
+		"family": "baoby",
+		"authors": "Princess-phoenix",
+		"credit": "Name, art, sprites and blurb by princess-phoenix.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Baoby-890198113"
+	},
+	{
+		"slug": "baobaraffe",
+		"type": "wood",
+		"shape": "landrace",
+		"family": "baoby",
+		"authors": "Princess-phoenix",
+		"credit": "Name, art, sprites and blurb by princess-phoenix.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Baobaraffe-890199408"
+	},
+	{
+		"slug": "boltnu",
+		"type": "metal",
+		"shape": "blob",
+		"family": "boltnu",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+		"source": "https://thebritanniaregion.deviantart.com/journal/Fakemon-for-Sale-680318198"
+	},
+	{
+		"slug": "exclawvate",
+		"type": "metal",
+		"shape": "dragon",
+		"family": "boltnu",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+		"source": "https://thebritanniaregion.deviantart.com/journal/Fakemon-for-Sale-680318198"
+	},
+	{
+		"slug": "tetrchimp",
+		"type": "lightning",
+		"shape": "humanoid",
+		"family": "tetrchimp",
+		"authors": "CrisFarias, Involuntary Twitch",
+		"credit": "Original art by CrisFarias. Front and back sprites by Involuntary Twitch.",
+		"source": "https://www.deviantart.com/crisfarias/art/Fakemon-Auction-749152782"
+	},
+	{
+		"slug": "apeoro",
+		"type": "lightning",
+		"shape": "humanoid",
+		"family": "tetrchimp",
+		"authors": "CrisFarias, Involuntary Twitch",
+		"credit": "Original art by CrisFarias. Front, back and face sprites by Involuntary Twitch.",
+		"source": "https://www.deviantart.com/crisfarias/art/Fakemon-Auction-749152782"
+	},
+	{
+		"slug": "turnipper",
+		"type": "wood",
+		"shape": "hunter",
+		"family": "turnipper",
+		"authors": "DarkySG, Levaine, Sanglorian",
+		"credit": "Original art by DarkySG. Front sprite by Levaine. Back and face sprites tweaked by Sanglorian.",
+		"source": "https://darkysg.deviantart.com/art/Turnip-Dog-Fakemon-Sold-710226082"
+	},
+	{
+		"slug": "beenstalker",
+		"type": "wood",
+		"shape": "hunter",
+		"family": "turnipper",
+		"authors": "DarkySG, Levaine, Sanglorian",
+		"credit": "Original art by DarkySG. Front sprite by Levaine. Back and face sprites tweaked by Sanglorian.",
+		"source": "https://darkysg.deviantart.com/art/Beanstalk-Dog-Fakemon-Sold-710631414"
+	},
+	{
+		"slug": "wendigger",
+		"type": "wood",
+		"shape": "brute",
+		"family": "turnipper",
+		"authors": "DarkySG, HippasusTwo, Jaskrendix, Levaine",
+		"credit": "Original art by DarkySG. Sprite by Levaine. Backsprite HippasusTwo.",
+		"source": "https://darkysg.deviantart.com/art/Wendigo-Fakemon-Sold-710801236"
+	},
+	{
+		"slug": "altie",
+		"type": "cosmic",
+		"shape": "humanoid",
+		"family": "altie",
+		"authors": "HippasusTwo, Sanglorian, Tamashihoshi, Hugop",
+		"credit": "Original design and front sprite by Hugop. Back and face sprites by tamashihoshi, Sanglorian and HippasusTwo.",
+		"source": "https://forum.tuxemon.org/thread.php?id=118"
+	},
+	{
+		"slug": "metesaur",
+		"type": "earth",
+		"shape": "flier",
+		"family": "metesaur",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion.",
+		"source": "https://thebritanniaregion.deviantart.com/art/Metesaur-and-Quetzalrockilus-659421858"
+	},
+	{
+		"slug": "qetzlrokilus",
+		"type": "earth",
+		"shape": "flier",
+		"family": "metesaur",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Sprites by Involuntary Twitch from art and design by TheBritanniaRegion.",
+		"source": "https://thebritanniaregion.deviantart.com/art/Metesaur-and-Quetzalrockilus-659421858"
+	},
+	{
+		"slug": "jelillow",
+		"type": "water",
+		"shape": "blob",
+		"family": "jelillow",
+		"authors": "Lejun, TheBritanniaRegion",
+		"credit": "Art and design by TheBritanniaRegion. Sprites by Lejun.",
+		"source": "https://thebritanniaregion.deviantart.com/art/Jelillow-and-Bedoo-704805093"
+	},
+	{
+		"slug": "merlicun",
+		"type": "cosmic",
+		"shape": "varmint",
+		"family": "merlicun",
+		"authors": "princess-phoenix",
+		"credit": "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us.",
+		"source": "http://princess-phoenix.deviantart.com/art/Merlicun-340144534"
+	},
+	{
+		"slug": "firomenis",
+		"type": "metal",
+		"shape": "dragon",
+		"family": "merlicun",
+		"authors": "princess-phoenix",
+		"credit": "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Blurb by princess-phoenix.",
+		"source": "http://princess-phoenix.deviantart.com/art/Firomenis-340145234"
+	},
+	{
+		"slug": "brewdin",
+		"type": "water",
+		"shape": "varmint",
+		"family": "brewdin",
+		"authors": "Kyu, Lejun",
+		"credit": "Designed by Kyu. Name by Sanglorian. Sprites by Lejun"
+	},
+	{
+		"slug": "tumblequill",
+		"type": "earth",
+		"shape": "varmint",
+		"family": "tumblequill",
+		"authors": "Andre Doruk, Giovani rubio, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Other sprites by Andre Duruk. Art by giovani_rubio.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1849"
+	},
+	{
+		"slug": "tumbledillo",
+		"type": "earth",
+		"shape": "varmint",
+		"family": "tumblequill",
+		"authors": "Andre Doruk, Serpexnessie",
+		"credit": "Front sprite by Serpexnessie. Face sprites and back sprite by Andre Doruk.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1849"
+	},
+	{
+		"slug": "nuenflu",
+		"type": "venom",
+		"shape": "varmint",
+		"family": "nuenflu",
+		"authors": "Sanglorian, princess-phoenix",
+		"credit": "princess-phoenix has released Project Freemon under a Creative Commons Attribution-ShareAlike 3.0 Unported licence for us. Front sprite by princess-phoenix. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian from the front sprite.",
+		"source": "http://princess-phoenix.deviantart.com/art/Squirrelish-Creature-340146426"
+	},
+	{
+		"slug": "snock",
+		"type": "normal",
+		"shape": "serpent",
+		"family": "snock",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+		"source": "https://thebritanniaregion.deviantart.com/art/Snock-and-Pythock-665499159"
+	},
+	{
+		"slug": "pythock",
+		"type": "shadow",
+		"shape": "serpent",
+		"family": "snock",
+		"authors": "Involuntary Twitch, TheBritanniaRegion",
+		"credit": "Design and art by TheBritanniaRegion. Sprites by Involuntary Twitch.",
+		"source": "https://thebritanniaregion.deviantart.com/art/Snock-and-Pythock-665499159"
+	},
+	{
+		"slug": "lunight",
+		"type": "shadow",
+		"shape": "sprite",
+		"family": "lunight",
+		"authors": "FrozenFeather, Jaskrendix, Lejun, Piacarrot",
+		"credit": "Design and original sprite by FrozenFeather and Piacarrot. 64px and face sprites by Lejun. Blurb by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "solight",
+		"type": "fire",
+		"shape": "sprite",
+		"family": "solight",
+		"authors": "FrozenFeather, Lejun, Piacarrot",
+		"credit": "Design and original sprite by FrozenFeather and Piacarrot. 64px and face sprites by Lejun. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "bumbulus",
+		"type": "sky",
+		"shape": "blob",
+		"family": "bumbulus",
+		"authors": "Sanglorian, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Blurb by Spalding004. Back sprite by Sanglorian. Face sprites tweaked from the front sprite.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "nimbulex",
+		"type": "lightning",
+		"shape": "blob",
+		"family": "bumbulus",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "howl",
+		"type": "normal",
+		"shape": "flier",
+		"family": "howl",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "cateye",
+		"type": "cosmic",
+		"shape": "hunter",
+		"family": "cateye",
+		"authors": "Cavalcadeur",
+		"credit": "Original design and sprites by Cavalcadeur."
+	},
+	{
+		"slug": "fuzzlet",
+		"type": "cosmic",
+		"shape": "blob",
+		"family": "fuzzlet",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "fuzzina",
+		"type": "cosmic",
+		"shape": "blob",
+		"family": "fuzzlet",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "flisces",
+		"type": "water",
+		"shape": "piscine",
+		"family": "flisces",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Flisces-Fakemon-Sprite-353644076"
+	},
+	{
+		"slug": "mingdyn",
+		"type": "fire",
+		"shape": "dragon",
+		"family": "mingdyn",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "uneye",
+		"type": "shadow",
+		"shape": "blob",
+		"family": "uneye",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "lendos",
+		"type": "shadow",
+		"shape": "blob",
+		"family": "uneye",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "ziggurat",
+		"type": "earth",
+		"shape": "varmint",
+		"family": "ziggurat",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "urcheedle",
+		"type": "earth",
+		"shape": "blob",
+		"family": "urcheedle",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1779"
+	},
+	{
+		"slug": "cherubat",
+		"type": "sky",
+		"shape": "flier",
+		"family": "cherubat",
+		"authors": "Jaskrendix, Sanglorian, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites tweaked by Sanglorian, based on the front sprite. Back sprite by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/49-Cherubat-666023537"
+	},
+	{
+		"slug": "ambuwl",
+		"type": "cosmic",
+		"shape": "sprite",
+		"family": "ambuwl",
+		"authors": "HippasusTwo, Jaskrendix, Piacarrot, Sanglorian",
+		"credit": "Design, original sprite and blurb by Piacarrot. Recolour by Sanglorian. Sprites adapted by HippasusTwo. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "woodoor",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "woodoor",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/47-48-Woodoor-Blasdoor-666023229"
+	},
+	{
+		"slug": "blasdoor",
+		"type": "metal",
+		"shape": "sprite",
+		"family": "woodoor",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, adapted from the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/47-48-Woodoor-Blasdoor-666023229"
+	},
+	{
+		"slug": "kernel",
+		"type": "lightning",
+		"shape": "sprite",
+		"family": "kernel",
+		"authors": "Jaskrendix",
+		"credit": "Design and sprites by Jaskrendix."
+	},
+	{
+		"slug": "tux",
+		"type": "frost",
+		"shape": "flier",
+		"family": "tux",
+		"authors": "Hyperdriveguy, Jaskrendix",
+		"credit": "Sprites by Jaskrendix. Alternative sprites by Hyperdriveguy."
+	},
+	{
+		"slug": "hotline",
+		"type": "metal",
+		"shape": "sprite",
+		"family": "hotline",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://www.deviantart.com/serpexnessie/art/35-Hotline-665604536"
+	},
+	{
+		"slug": "rinocereed",
+		"type": "wood",
+		"shape": "landrace",
+		"family": "rinocereed",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his free use fakemon under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Rinocereed-Fakemon-Sprite-370902269"
+	},
+	{
+		"slug": "potturmeist",
+		"type": "earth",
+		"shape": "blob",
+		"family": "potturmeist",
+		"authors": "Jaskrendix, fauxlens",
+		"credit": "Designed and illustrated by fauxlens. Face sprites by Jaskrendix, based on front sprite.",
+		"source": "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+	},
+	{
+		"slug": "potturney",
+		"type": "earth",
+		"shape": "blob",
+		"family": "potturmeist",
+		"authors": "Jaskrendix, Kohari nk, fauxlens",
+		"credit": "Designed and illustrated by fauxlens. Front and back sprites by Kohari nk. Face sprites by Jaskrendix, based on front sprite.",
+		"source": "http://fauxlens.deviantart.com/art/Fauxlens-Fakemon-Sale-I-ALL-SOLD-628429321"
+	},
+	{
+		"slug": "imbrickcile",
+		"type": "earth",
+		"shape": "sprite",
+		"family": "imbrickcile",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+	},
+	{
+		"slug": "bricgard",
+		"type": "earth",
+		"shape": "blob",
+		"family": "imbrickcile",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+	},
+	{
+		"slug": "brickhemoth",
+		"type": "earth",
+		"shape": "brute",
+		"family": "imbrickcile",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/38-40-Imbrickcile-Bricgard-Brickhemoth-665604791"
+	},
+	{
+		"slug": "waysprite",
+		"type": "frost",
+		"shape": "sprite",
+		"family": "waysprite",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+	},
+	{
+		"slug": "angesnow",
+		"type": "frost",
+		"shape": "humanoid",
+		"family": "waysprite",
+		"authors": "Giovani rubio, Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite. Art by giovani_rubio.",
+		"source": "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+	},
+	{
+		"slug": "demosnow",
+		"type": "frost",
+		"shape": "sprite",
+		"family": "waysprite",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+	},
+	{
+		"slug": "lucifice",
+		"type": "frost",
+		"shape": "sprite",
+		"family": "waysprite",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite.",
+		"source": "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+	},
+	{
+		"slug": "seraphice",
+		"type": "frost",
+		"shape": "humanoid",
+		"family": "waysprite",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites by Jaskrendix, based on the front sprite by Serpexnessie.",
+		"source": "https://serpexnessie.deviantart.com/art/61-65-Waysprite-Line-667561410"
+	},
+	{
+		"slug": "tadcool",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "tadcool",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "fribbit",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "tadcool",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "squink",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "squink",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face spries by Jaskrendix, based on the front sprite.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "hectapod",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "squink",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "slichen",
+		"type": "wood",
+		"shape": "blob",
+		"family": "slichen",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "glombroc",
+		"type": "earth",
+		"shape": "blob",
+		"family": "slichen",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Design and front sprite by Spalding004. Back and face sprites by Jaskrendix, based on the front sprite by Spalding004.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "conglolem",
+		"type": "earth",
+		"shape": "brute",
+		"family": "slichen",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "lesmagu",
+		"type": "earth",
+		"shape": "polliwog",
+		"family": "lesmagu",
+		"authors": "BrasioPkmn, Jaskrendix",
+		"credit": "Art by BrasioPkmn. Sprites by Jaskrendix."
+	},
+	{
+		"slug": "shelagu",
+		"type": "earth",
+		"shape": "leviathan",
+		"family": "lesmagu",
+		"authors": "BrasioPkmn, Lejun",
+		"credit": "Design and art by BrasioPkmn. Sprites by Lejun."
+	},
+	{
+		"slug": "crustagu",
+		"type": "water",
+		"shape": "leviathan",
+		"family": "lesmagu",
+		"authors": "BrasioPkmn, HippasusTwo, Jaskrendix",
+		"credit": "Design and art by BrasioPkmn. Front and back sprites by Jaskrendix and HippasusTwo. Face sprites by JaskRendix."
+	},
+	{
+		"slug": "medipup",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "medipup",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/52-53-Medipup-Doctsky-666806015"
+	},
+	{
+		"slug": "doctsky",
+		"type": "normal",
+		"shape": "hunter",
+		"family": "medipup",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/52-53-Medipup-Doctsky-666806015"
+	},
+	{
+		"slug": "ruffalo",
+		"type": "normal",
+		"shape": "landrace",
+		"family": "ruffalo",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "pearamanca",
+		"type": "wood",
+		"shape": "blob",
+		"family": "pearamanca",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/70-Pearamanca-672358836"
+	},
+	{
+		"slug": "scarlant",
+		"type": "earth",
+		"shape": "varmint",
+		"family": "scarlant",
+		"authors": "HippasusTwo, WDFA-Final",
+		"credit": "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+	},
+	{
+		"slug": "shull",
+		"type": "earth",
+		"shape": "blob",
+		"family": "scarlant",
+		"authors": "HippasusTwo, WDFA-Final",
+		"credit": "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+	},
+	{
+		"slug": "myrmison",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "scarlant",
+		"authors": "HippasusTwo, WDFA-Final",
+		"credit": "Design and front and back sprites by WDFA-Final. Front, back and face sprites by HippasusTwo."
+	},
+	{
+		"slug": "thumpurn",
+		"type": "fire",
+		"shape": "brute",
+		"family": "thumpurn",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "volconey",
+		"type": "fire",
+		"shape": "varmint",
+		"family": "thumpurn",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Front sprite by Spalding004. Back and face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "asudopt",
+		"type": "frost",
+		"shape": "flier",
+		"family": "asudopt",
+		"authors": "HippasusTwo, tamashihoshi",
+		"credit": "Design and art by tamashihoshi. Sprites by HippasusTwo.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=657"
+	},
+	{
+		"slug": "uglip",
+		"type": "water",
+		"shape": "piscine",
+		"family": "uglip",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Front sprite by Serpexnessie. Back and face sprites by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/44-Uglip-666022996"
+	},
+	{
+		"slug": "jeluna",
+		"type": "water",
+		"shape": "blob",
+		"family": "jeluna",
+		"authors": "FrozenFeather, Jaskrendix, Piacarrot",
+		"credit": "Design and original sprite by FrozenFeather and Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot ; Back and face sprites by JaskRendix",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "hoarse",
+		"type": "shadow",
+		"shape": "landrace",
+		"family": "hoarse",
+		"authors": "HippasusTwo, Rsg167",
+		"credit": "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+	},
+	{
+		"slug": "equill",
+		"type": "shadow",
+		"shape": "landrace",
+		"family": "hoarse",
+		"authors": "HippasusTwo, Rsg167",
+		"credit": "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+	},
+	{
+		"slug": "hoarseshoo",
+		"type": "venom",
+		"shape": "blob",
+		"family": "hoarse",
+		"authors": "HippasusTwo, Rsg167",
+		"credit": "Designed and sprited by Rsg167. Front and back sprites by HippasusTwo."
+	},
+	{
+		"slug": "gliffary",
+		"type": "cosmic",
+		"shape": "sprite",
+		"family": "gliffary",
+		"authors": "FrozenFeather, Jaskrendix, Piacarrot",
+		"credit": "Design and original sprite by FrozenFeather and Piacarrot. Back and face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "boxorox",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "boxorox",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "claymorior",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "claymorior",
+		"authors": "HippasusTwo, Jaskrendix, JustinNuggets, Piacarrot",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "regalance",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "claymorior",
+		"authors": "Jaskrendix, JustinNuggets, Piacarrot",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Back sprite and face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "nebufin",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "nebufin",
+		"authors": "HippasusTwo, Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+	},
+	{
+		"slug": "galasces",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "nebufin",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+	},
+	{
+		"slug": "novaquarius",
+		"type": "water",
+		"shape": "polliwog",
+		"family": "nebufin",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/007-009-Nebufin-Galasces-Novaquarius-665601928"
+	},
+	{
+		"slug": "hissiorite",
+		"type": "fire",
+		"shape": "serpent",
+		"family": "hissiorite",
+		"authors": "Princess-phoenix",
+		"credit": "Art and sprites by princess-phoenix.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Hissiorite-892197800"
+	},
+	{
+		"slug": "cobarett",
+		"type": "fire",
+		"shape": "serpent",
+		"family": "hissiorite",
+		"authors": "Princess-phoenix",
+		"credit": "Art and sprites by princess-phoenix.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Cobarett-892198611"
+	},
+	{
+		"slug": "pythonova",
+		"type": "fire",
+		"shape": "serpent",
+		"family": "hissiorite",
+		"authors": "Princess-phoenix",
+		"credit": "Art and sprites by princess-phoenix.",
+		"source": "https://www.deviantart.com/princess-phoenix/art/Pythonova-892199158"
+	},
+	{
+		"slug": "burrlock",
+		"type": "wood",
+		"shape": "blob",
+		"family": "burrlock",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "cacaburr",
+		"type": "wood",
+		"shape": "blob",
+		"family": "burrlock",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "eskipup",
+		"type": "frost",
+		"shape": "hunter",
+		"family": "eskipup",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "houndice",
+		"type": "frost",
+		"shape": "hunter",
+		"family": "eskipup",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "flounce",
+		"type": "fire",
+		"shape": "hunter",
+		"family": "flounce",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HippasusTwo. Face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "knindling",
+		"type": "fire",
+		"shape": "hunter",
+		"family": "flounce",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us. Back sprite by HappisusTwo. Face sprites by Jaskrendix.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "gourda",
+		"type": "wood",
+		"shape": "blob",
+		"family": "gourda",
+		"authors": "HippasusTwo, Jaskrendix, Piacarrot, Ultidonki",
+		"credit": "Design and original sprite by Piacarrot. Front and back sprites by HippasusTwo. Back sprite tweaked by ultidonki. Face sprites by Jaskrendix.Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "stonifly",
+		"type": "earth",
+		"shape": "grub",
+		"family": "stonifly",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/58-60-Stonifly-Cocrune-Runesquito-666806337"
+	},
+	{
+		"slug": "cocrune",
+		"type": "earth",
+		"shape": "blob",
+		"family": "stonifly",
+		"authors": "Sanglorian, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Sanglorian.",
+		"source": "https://serpexnessie.deviantart.com/art/58-60-Stonifly-Cocrune-Runesquito-666806337"
+	},
+	{
+		"slug": "teddisun",
+		"type": "cosmic",
+		"shape": "humanoid",
+		"family": "teddisun",
+		"authors": "Leo",
+		"credit": "Leokids made this with help from Ultidonki."
+	},
+	{
+		"slug": "sprightly",
+		"type": "wood",
+		"shape": "blob",
+		"family": "sprightly",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "uprout",
+		"type": "wood",
+		"shape": "blob",
+		"family": "sprightly",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "stomic",
+		"type": "metal",
+		"shape": "blob",
+		"family": "stomic",
+		"authors": "HippasusTwo, Jaskrendix, WDFA-Final",
+		"credit": "Art and design by WDFA-Final. Sprites by JaskRendix."
+	},
+	{
+		"slug": "gastronium",
+		"type": "metal",
+		"shape": "blob",
+		"family": "stomic",
+		"authors": "Jaskrendix, WDFA-Final",
+		"credit": "Illustration by WDFA-Final. Sprites by JaskRendix."
+	},
+	{
+		"slug": "cackleen",
+		"type": "shadow",
+		"shape": "sprite",
+		"family": "cackleen",
+		"authors": "HippasusTwo, Jaskrendix, Piacarrot",
+		"credit": "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "brumi",
+		"type": "shadow",
+		"shape": "sprite",
+		"family": "cackleen",
+		"authors": "HippasusTwo, Jaskrendix, Piacarrot",
+		"credit": "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "bewhich",
+		"type": "shadow",
+		"shape": "humanoid",
+		"family": "cackleen",
+		"authors": "HippasusTwo, Piacarrot",
+		"credit": "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2251#p2251"
+	},
+	{
+		"slug": "medushock",
+		"type": "lightning",
+		"shape": "polliwog",
+		"family": "medushock",
+		"authors": "Kyu, Lejun",
+		"credit": "Design by Kyu. Named by Sanglorian. Sprites by Lejun."
+	},
+	{
+		"slug": "poinchin",
+		"type": "venom",
+		"shape": "grub",
+		"family": "poinchin",
+		"authors": "PandiRocks-17, Sanglorian, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back sprite and face sprites by Sanglorian. Art by PandiRocks-17.",
+		"source": "https://serpexnessie.deviantart.com/art/50-51-Poinchin-Saurchin-666805809"
+	},
+	{
+		"slug": "saurchin",
+		"type": "venom",
+		"shape": "dragon",
+		"family": "poinchin",
+		"authors": "PandiRocks-17, Sanglorian, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back sprite by Sanglorian. Face sprites tweaked by Sanglorian from the front sprite by Serpexnessie. Art by PandiRocks-17.",
+		"source": "https://serpexnessie.deviantart.com/art/50-51-Poinchin-Saurchin-666805809"
+	},
+	{
+		"slug": "babysnitch",
+		"type": "shadow",
+		"shape": "hunter",
+		"family": "babysnitch",
+		"authors": "DarkMilkyWay1701, HippasusTwo, Sanglorian",
+		"credit": "Art by DarkMilkyWay1701. Coloured by Sanglorian.",
+		"source": "https://darkmilkyway1701.deviantart.com/art/Fakemons-for-sale-Theme-Alice-in-pokeland-431621860"
+	},
+	{
+		"slug": "baddrscratch",
+		"type": "earth",
+		"shape": "hunter",
+		"family": "babysnitch",
+		"authors": "DarkMilkyWay1701, HippasusTwo, Sanglorian",
+		"credit": "Art by DarkMilkyWay1701. Coloured by Sanglorian.",
+		"source": "https://darkmilkyway1701.deviantart.com/art/Fakemons-for-sale-Theme-Alice-in-pokeland-431621860"
+	},
+	{
+		"slug": "weedsea",
+		"type": "water",
+		"shape": "blob",
+		"family": "weedsea",
+		"authors": "HippasusTwo, Jaskrendix, Sanglorian, mjco",
+		"credit": "Design and front sprites by mjco. 64px front sprite resized by Sanglorian. Front and back sprites by HippasusTwo. Face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "weedlantis",
+		"type": "water",
+		"shape": "dragon",
+		"family": "weedsea",
+		"authors": "HippasusTwo, Jaskrendix, Sanglorian, mjco",
+		"credit": "Design and front sprites by mjco. Front and back sprites by HippasusTwo. Face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "banling",
+		"type": "wood",
+		"shape": "brute",
+		"family": "banling",
+		"authors": "Sanglorian, WDFA-Final",
+		"credit": "Design and front and back sprites by WDFA-Final. Face sprites adapted from the front sprite by Sanglorian.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=948"
+	},
+	{
+		"slug": "yamada",
+		"type": "shadow",
+		"shape": "sprite",
+		"family": "yamada",
+		"authors": "Piacarrot",
+		"credit": "Design and original sprite by Piacarrot. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "shimmerain",
+		"type": "water",
+		"shape": "piscine",
+		"family": "shimmerain",
+		"authors": "HippasusTwo, Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "chickadee",
+		"type": "normal",
+		"shape": "flier",
+		"family": "chickadee",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Back and face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "birdee",
+		"type": "normal",
+		"shape": "flier",
+		"family": "chickadee",
+		"authors": "Isaiah658, Jaskrendix",
+		"credit": "Front sprite by Isaiah658. Face sprites by Jaskrendix. Alternative sprites by Isaiah658.",
+		"source": "https://opengameart.org/content/isaiah658s-pixel-pack-2"
+	},
+	{
+		"slug": "pickoon",
+		"type": "normal",
+		"shape": "hunter",
+		"family": "pickoon",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back sprite by HippasusTwo.",
+		"source": "https://serpexnessie.deviantart.com/art/68-69-Pickoon-Raccscal-669261777"
+	},
+	{
+		"slug": "raccscal",
+		"type": "normal",
+		"shape": "varmint",
+		"family": "pickoon",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back by HippasusTwo.",
+		"source": "https://serpexnessie.deviantart.com/art/68-69-Pickoon-Raccscal-669261777"
+	},
+	{
+		"slug": "pawsand",
+		"type": "earth",
+		"shape": "blob",
+		"family": "pawsand",
+		"authors": "Jaskrendix, mjco",
+		"credit": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "bishosand",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "pawsand",
+		"authors": "HippasusTwo, Jaskrendix, mjco",
+		"credit": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "knightsand",
+		"type": "earth",
+		"shape": "humanoid",
+		"family": "pawsand",
+		"authors": "HippasusTwo, Jaskrendix, mjco",
+		"credit": "Design and front sprites by mjco. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "rooksand",
+		"type": "earth",
+		"shape": "blob",
+		"family": "pawsand",
+		"authors": "Jaskrendix, Sanglorian, mjco",
+		"credit": "Design and front sprites by mjco. 64px front sprite resized by Sanglorian. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://www.deviantart.com/mjco/art/Fakemon-Sale-Adoption-788243398"
+	},
+	{
+		"slug": "virware",
+		"type": "metal",
+		"shape": "sprite",
+		"family": "virware",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/41-42-Virware-Trojerror-665604928"
+	},
+	{
+		"slug": "trojerror",
+		"type": "metal",
+		"shape": "sprite",
+		"family": "virware",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/41-42-Virware-Trojerror-665604928"
+	},
+	{
+		"slug": "cohldrabi",
+		"type": "wood",
+		"shape": "sprite",
+		"family": "cohldrabi",
+		"authors": "Jaskrendix, Sanglorian, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Sanglorian. Back sprite adapted by Jaskrendix.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=1779"
+	},
+	{
+		"slug": "lettice",
+		"type": "wood",
+		"shape": "humanoid",
+		"family": "cohldrabi",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/001-003-Coldrabi-Lettice-Frostuce-665601209"
+	},
+	{
+		"slug": "frostuce",
+		"type": "wood",
+		"shape": "humanoid",
+		"family": "cohldrabi",
+		"authors": "HippasusTwo, Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/001-003-Coldrabi-Lettice-Frostuce-665601209"
+	},
+	{
+		"slug": "carcharock",
+		"type": "earth",
+		"shape": "dragon",
+		"family": "carcharock",
+		"authors": "Jaskrendix, JustinNuggets, Piacarrot",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Face sprites by Jaskrendix. Backsprite by HippasusTwo. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://www.deviantart.com/piacarrot/art/Fakemon-Free-for-use-Batch-668006857"
+	},
+	{
+		"slug": "toucanary",
+		"type": "sky",
+		"shape": "flier",
+		"family": "toucanary",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "raptoucan",
+		"type": "sky",
+		"shape": "flier",
+		"family": "toucanary",
+		"authors": "Jaskrendix, Spalding004",
+		"credit": "Spalding004 has released his Sitran Fakedex under a Creative Commons Attribution 4.0 International licence for us.",
+		"source": "http://spalding004.deviantart.com/art/Sitran-Region-FakeDex-370934685"
+	},
+	{
+		"slug": "hoodoll",
+		"type": "wood",
+		"shape": "blob",
+		"family": "hoodoll",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Back and face sprites adapted by Jaskrendix.",
+		"source": "https://serpexnessie.deviantart.com/art/23-24-Hoodoll-Wolololl-665603278"
+	},
+	{
+		"slug": "wolololl",
+		"type": "wood",
+		"shape": "humanoid",
+		"family": "hoodoll",
+		"authors": "Jaskrendix, Serpexnessie",
+		"credit": "Design and front sprite by Serpexnessie. Face sprites adapted by Jaskrendix. Back by HippasusTwo.",
+		"source": "https://serpexnessie.deviantart.com/art/23-24-Hoodoll-Wolololl-665603278"
+	},
+	{
+		"slug": "gupphish",
+		"type": "water",
+		"shape": "piscine",
+		"family": "gupphish",
+		"authors": "HippasusTwo, Jaskrendix, JustinNuggets, Piacarrot",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot.",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "gupphire",
+		"type": "water",
+		"shape": "piscine",
+		"family": "gupphish",
+		"authors": "Jaskrendix, JustinNuggets, Piacarrot, Sanglorian",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "golnagi",
+		"type": "water",
+		"shape": "piscine",
+		"family": "gupphish",
+		"authors": "Jaskrendix, JustinNuggets, Piacarrot, Sanglorian",
+		"credit": "Design and original sprite by JustinNuggets and Piacarrot. Recolour by Sanglorian. Face sprites by Jaskrendix. Attribution must include full credit as always, and a link to Piacarrot's DeviantArt page: https://www.deviantart.com/piacarrot",
+		"source": "https://forum.tuxemon.org/thread.php?pid=2249#p2249"
+	},
+	{
+		"slug": "agnsher",
+		"type": "fire",
+		"shape": "flier",
+		"family": "agnsher",
+		"authors": "Aviculor, HippasusTwo, Levaine, Sanglorian",
+		"credit": "Manual fusion of Agnite and Tweesher, by Sanglorian from sprites by aviculor and Levaine. Adapted by HippasusTwo."
+	}
+]

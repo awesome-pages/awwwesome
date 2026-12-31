@@ -136,6 +136,12 @@ export const EXAMPLES: Example[] = [
 		site: 'https://teles.dev.br/awesome-colors/',
 	},
 	{
+		repository: 'teles/awesome-seo',
+		theme: 'dex',
+		title: 'Awesome SEO',
+		description: 'Tools for search engine optimization',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',

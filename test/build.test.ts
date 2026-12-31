@@ -131,6 +131,37 @@ describe('icons of the websites', () => {
 	});
 });
 
+describe('creatures of the links', () => {
+	const slugOf = (html: string) => html.match(/data-creature="([\w-]+)"/)?.[1];
+
+	it('should come with the page, and stay the ones that are online', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { name: dex }');
+		const published =
+			'<li data-creature="tux"><a data-link href="https://a.dev">';
+		const download = vi.fn(async () => new Response(published));
+		vi.stubGlobal('fetch', download);
+
+		const html = await run({ url: 'https://example.com/list' });
+
+		expect(slugOf(html)).toBe('tux');
+		expect(download).toHaveBeenCalledTimes(1);
+		const files = await readdir(path.join(directory, 'out/creatures'));
+		expect(files.sort()).toEqual(['tux.png', 'walker.png']);
+		expect(
+			await readFile(path.join(directory, 'out/credits.html'), 'utf8'),
+		).toContain('Tux');
+	});
+
+	it('should be chosen again when the site is not online yet', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { name: dex }');
+		vi.stubGlobal('fetch', async () => new Response('', { status: 404 }));
+
+		expect(slugOf(await run({ url: 'https://example.com' }))).toBeTruthy();
+	});
+});
+
 describe('a file for the head of the page', () => {
 	it('should read the file beside the configuration', async () => {
 		await write('README.md', LIST);

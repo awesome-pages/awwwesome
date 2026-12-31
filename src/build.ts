@@ -30,6 +30,30 @@ async function locate({ path: name, module }: FontFile) {
 	);
 }
 
+/** Beside the script of the action, or in the folder of this package */
+async function locateAsset(name: string) {
+	const beside = fileURLToPath(new URL(name, import.meta.url));
+	return access(beside).then(
+		() => beside,
+		() => fileURLToPath(new URL(`../assets/${name}`, import.meta.url)),
+	);
+}
+
+const TIMEOUT = 10_000;
+
+/** What is online now. A site that is not published yet has no page. */
+async function readPublished(address?: string) {
+	if (!address) return '';
+	const response = await fetch(address, {
+		signal: AbortSignal.timeout(TIMEOUT),
+	}).catch(() => undefined);
+	if (response?.ok) return response.text();
+	if (response?.status !== 404) {
+		console.warn(`${address} could not be read: creatures may change of link`);
+	}
+	return '';
+}
+
 export interface BuildOptions {
 	/** Folder with the list and, if there is one, its configuration */
 	directory: string;
@@ -122,6 +146,9 @@ export async function build({
 				favicons = await downloadFavicons(items);
 				return new Map([...favicons].map(([host, { path }]) => [host, path]));
 			},
+			async previousPage() {
+				return (await readFirst(out, ['index.html'])) || readPublished(address);
+			},
 		},
 	);
 
@@ -136,6 +163,12 @@ export async function build({
 		const target = path.join(out, font.path);
 		await mkdir(path.dirname(target), { recursive: true });
 		await copyFile(await locate(font), target);
+	}
+	for (const { path: name, content } of site.files) {
+		const target = path.join(out, name);
+		await mkdir(path.dirname(target), { recursive: true });
+		if (content === undefined) await copyFile(await locateAsset(name), target);
+		else await writeFile(target, content);
 	}
 	for (const favicon of favicons.values()) {
 		const target = path.join(out, favicon.path);

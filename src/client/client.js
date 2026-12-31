@@ -57,6 +57,7 @@
 		const shown = new Set();
 		for (const item of items) {
 			const visible =
+				!item.element.hasAttribute('data-left-out') &&
 				(!section || item.sections.includes(section)) &&
 				(chosen.size === 0 || item.markers.some((m) => chosen.has(m))) &&
 				words.every((word) => item.text.includes(word));
