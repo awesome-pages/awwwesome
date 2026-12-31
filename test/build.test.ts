@@ -119,3 +119,32 @@ describe('a file for the head of the page', () => {
 		expect(await run()).toBe('<head></head>L');
 	});
 });
+
+it('should read only what is between the comments of the README', async () => {
+	await write(
+		'README.md',
+		`# L
+
+> About it
+
+- [Badge](https://badge.dev)
+
+<!--awesome-pages:start-->
+## S
+- [A](https://a.dev)
+<!--awesome-pages:ignore:start-->
+- [B](https://b.dev)
+<!--awesome-pages:ignore:end-->
+<!--awesome-pages:end-->
+
+## Sponsors
+- [C](https://c.dev)
+`,
+	);
+
+	const html = await run();
+
+	expect(html.match(/data-name="[^"]*"/g)).toEqual(['data-name="A"']);
+	expect(html).toContain('<h1>L</h1>');
+	expect(html).toContain('content="About it"');
+});
