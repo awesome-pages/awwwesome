@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { hasTemplate, readConfig } from './config';
 import { downloadFavicons, type Favicon } from './favicons';
 import type { FontFile } from './fonts';
+import { openPictures, PICTURES_FILE } from './pictures';
 import { downloadPreviews, type PreviewFile } from './previews';
 import { isRemote, isWebPage, toRaw } from './remote';
 import { renderSite } from './render';
@@ -69,6 +70,8 @@ export interface BuildOptions {
 	theme?: string;
 	/** Where the site will be. Without it, there is no canonical nor sitemap */
 	url?: string;
+	/** Where the last build is online, if it is not in that address */
+	previous?: string;
 }
 
 async function readList(
@@ -117,6 +120,7 @@ export async function build({
 	folder,
 	theme,
 	url,
+	previous = url,
 }: BuildOptions) {
 	const address = url ? toAddress(url) : undefined;
 	const config = readConfig(await readFirst(directory, CONFIG_FILES), theme);
@@ -135,6 +139,20 @@ export async function build({
 		head = await readBeside(directory, file, 'theme.head: the file');
 	}
 
+	const published = previous ? toAddress(previous) : undefined;
+	const pictures = openPictures(async (file) => {
+		try {
+			return await readFile(path.join(out, file));
+		} catch {}
+		try {
+			if (!published) return undefined;
+			const response = await fetch(new URL(file, published), {
+				signal: AbortSignal.timeout(TIMEOUT),
+			});
+			if (response.ok) return new Uint8Array(await response.arrayBuffer());
+		} catch {}
+		return undefined;
+	});
 	let favicons = new Map<string, Favicon>();
 	let previews = new Map<string, PreviewFile>();
 	const site = await renderSite(
@@ -147,11 +165,11 @@ export async function build({
 		head,
 		{
 			async findFavicons(items) {
-				favicons = await downloadFavicons(items);
+				favicons = await downloadFavicons(items, pictures);
 				return new Map([...favicons].map(([url, { path }]) => [url, path]));
 			},
 			async findPreviews(groups, amount) {
-				previews = await downloadPreviews(groups, amount);
+				previews = await downloadPreviews(groups, amount, pictures);
 				return previews;
 			},
 			async previousPage() {
@@ -179,11 +197,12 @@ export async function build({
 		else await writeFile(target, content);
 	}
 	// Many links can have the same icon
-	const pictures = new Set([...favicons.values(), ...previews.values()]);
-	for (const picture of pictures) {
+	for (const picture of new Set([...favicons.values(), ...previews.values()])) {
 		const target = path.join(out, picture.path);
 		await mkdir(path.dirname(target), { recursive: true });
 		await writeFile(target, picture.content);
 	}
+	const found = pictures.toFile();
+	if (found) await writeFile(path.join(out, PICTURES_FILE), found);
 	return { links: site.links, theme: config.theme.name };
 }

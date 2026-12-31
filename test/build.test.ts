@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { build } from '../src/build';
+import { openPictures } from '../src/pictures';
 import { sizeOf } from '../src/previews';
 
 const LIST = '# L\n## S\n- [A](https://a.dev) - One\n- [B](b.md) - Two\n';
@@ -203,6 +204,88 @@ describe('pictures of the chat theme', () => {
 		);
 		expect(html.match(/class="preview"/g)).toHaveLength(1);
 		expect(asked).not.toContain('https://a.dev/');
+	});
+});
+
+describe('pictures of the last build', () => {
+	const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
+	const TODAY = new Date('2026-12-31');
+	const found = async () => ({ path: 'favicons/a.dev.png', content: PNG });
+	/** The files that the last build left, on the day that it was made */
+	const lastBuild = async (
+		find: () => Promise<Awaited<ReturnType<typeof found>> | undefined>,
+		date: string,
+	) => {
+		const pictures = openPictures(async () => undefined, new Date(date));
+		await pictures.get('icons', 'a.dev', find);
+		const files: Record<string, Uint8Array> = {
+			'pictures.json': new TextEncoder().encode(pictures.toFile()),
+			'favicons/a.dev.png': PNG,
+		};
+		return async (file: string) => files[file];
+	};
+
+	it('should be used without asking the website again', async () => {
+		const pictures = openPictures(await lastBuild(found, '2026-12-20'), TODAY);
+		const find = vi.fn(found);
+		const picture = await pictures.get('icons', 'a.dev', find);
+		expect(picture?.content).toEqual(PNG);
+		expect(find).not.toHaveBeenCalled();
+		// It keeps its date, or it would never be old
+		expect(pictures.toFile()).toContain('2026-12-20');
+
+		await pictures.get('icons', 'new.dev', find);
+		expect(find).toHaveBeenCalledTimes(1);
+	});
+
+	it('should remember for some days who has none', async () => {
+		const none = async () => undefined;
+		const find = vi.fn(found);
+		const recent = await lastBuild(none, '2026-12-28');
+		await openPictures(recent, TODAY).get('icons', 'a.dev', find);
+		expect(find).not.toHaveBeenCalled();
+		const old = await lastBuild(none, '2026-12-01');
+		await openPictures(old, TODAY).get('icons', 'a.dev', find);
+		expect(find).toHaveBeenCalledTimes(1);
+	});
+
+	it('should be renewed when old, and kept if the website is down', async () => {
+		const pictures = openPictures(await lastBuild(found, '2026-10-01'), TODAY);
+		const find = vi.fn(async () => undefined);
+		const picture = await pictures.get('icons', 'a.dev', find);
+		expect(find).toHaveBeenCalledTimes(1);
+		expect(picture?.content).toEqual(PNG);
+	});
+
+	it('should not read nor write outside its folders', async () => {
+		const asked: string[] = [];
+		const entry = { path: 'favicons/../../secret.png', date: '2026-12-30' };
+		const pictures = openPictures(async (file) => {
+			asked.push(file);
+			return new TextEncoder().encode(
+				JSON.stringify({ icons: { 'a.dev': entry }, images: {} }),
+			);
+		}, TODAY);
+		const picture = await pictures.get('icons', 'a.dev', async () => undefined);
+		expect(picture).toBeUndefined();
+		expect(asked).toEqual(['pictures.json']);
+	});
+
+	it('should come from the site that is online', async () => {
+		await write('README.md', '# L\n## S\n- [A](https://a.dev)\n');
+		await write('awwwesome.yml', 'theme: { name: toolbox, tile: favicon }');
+		const read = await lastBuild(found, new Date().toISOString());
+		const download = vi.fn(async (address: string | URL) => {
+			const file = await read(String(address).replace('https://me.dev/l/', ''));
+			return new Response(file as BodyInit, { status: file ? 200 : 404 });
+		});
+		vi.stubGlobal('fetch', download);
+		const html = await run({ url: 'https://me.dev/l' });
+		expect(html).toContain('src="favicons/a.dev.png"');
+		expect(download.mock.calls.map(([address]) => String(address))).toEqual([
+			'https://me.dev/l/pictures.json',
+			'https://me.dev/l/favicons/a.dev.png',
+		]);
 	});
 });
 

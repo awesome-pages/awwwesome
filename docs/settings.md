@@ -196,6 +196,7 @@ theme:
 - What each visitor has seen is kept in their browser, and nowhere else. The first visit has nothing to compare with, so it shows no news.
 - When a link changes of address, it is new again.
 - Icons and images are downloaded when the site is generated, so visitors make no requests to other websites. It takes longer to generate, and the preview of the configurator does not have them. The images are the ones that each page has for when somebody shares it (`og:image`), so check that you can show them.
+- What was found is written in `pictures.json`, beside the page. The next time, the pictures come from your own site, and only the links that are new are asked. Each picture is renewed after a month or so, and a website without one is asked again after a week.
 - Each image is only loaded when the visitor gets near it. Images that are small, narrow or over 500 KB are left out, and so are the cards that GitHub draws for repositories without an image. Another link of the conversation gets the place.
 
 ## A search page
@@ -211,7 +212,7 @@ theme:
 - A word in the name of a link counts more than one in its description. Each result says its section, and links such as "(Demo, Source Code)" at the end of a description have a line of their own.
 - The sections are tabs with the number of results in each. When one section has more than half of the list, the ones inside it are used instead.
 - The search, the section and the page are in the address, so visitors can share what they found and go back.
-- `favicons` gives each result the icon of its website, or the picture of who owns the repository in GitHub. They are downloaded when the site is generated, which takes some minutes in a very long list. Without it, each result has an initial.
+- `favicons` gives each result the icon of its website, or the picture of who owns the repository in GitHub. They are downloaded when the site is generated, which takes some minutes the first time in a very long list. After that, only new links are asked. Without it, each result has an initial.
 
 ## A page for your own links
 

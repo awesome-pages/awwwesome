@@ -2,9 +2,12 @@
  * other websites for them. */
 import { createHash } from 'node:crypto';
 import { attribute, extensionOf, request } from './favicons';
+import { noPictures } from './pictures';
 import type { Preview } from './themes/theme';
 
 export interface PreviewFile extends Preview {
+	/** Address of the image */
+	origin?: string;
 	content: Uint8Array;
 }
 
@@ -116,7 +119,12 @@ async function findPreview(
 		const size = sizeOf(content);
 		if (!size || !isWide(size) || content.length > MAX_BYTES) return undefined;
 		const name = createHash('sha256').update(url).digest('hex').slice(0, 12);
-		return { path: `images/${name}.${extensionOf(content)}`, ...size, content };
+		return {
+			path: `images/${name}.${extensionOf(content)}`,
+			...size,
+			origin: image,
+			content,
+		};
 	} catch {
 		return undefined;
 	}
@@ -140,6 +148,7 @@ export function spread<T>(list: T[], amount: number): T[] {
 export async function downloadPreviews(
 	groups: string[][],
 	amount: number,
+	pictures = noPictures(),
 ): Promise<Map<string, PreviewFile>> {
 	const previews = new Map<string, PreviewFile>();
 	const seen = new Set<string>();
@@ -156,9 +165,13 @@ export async function downloadPreviews(
 				const batch = urls.splice(0, Math.min(missing, AT_ONCE));
 				await Promise.all(
 					batch.map(async (url) => {
-						const preview = await findPreview(url, seen);
-						if (!preview) return;
-						previews.set(url, preview);
+						const found = await pictures.get('images', url, () =>
+							findPreview(url, seen),
+						);
+						const { width, height } = found ?? {};
+						if (!found || !width || !height) return;
+						if (found.origin) seen.add(found.origin);
+						previews.set(url, { ...found, width, height });
 						missing--;
 					}),
 				);

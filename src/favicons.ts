@@ -1,5 +1,7 @@
 /** Icons of websites, downloaded once so that visitors do not ask for them. */
 
+import { noPictures } from './pictures';
+
 export interface Favicon {
 	/** Where it is served, relative to the page */
 	path: string;
@@ -103,6 +105,7 @@ export function makerOf(url: string): { name: string; address: string } {
 /** One for each website or owner, by the address of the link. */
 export async function downloadFavicons(
 	items: { url: string }[],
+	pictures = noPictures(),
 ): Promise<Map<string, Favicon>> {
 	const links = items
 		.filter(({ url }) => /^https?:/i.test(url))
@@ -114,7 +117,9 @@ export async function downloadFavicons(
 	const work = async () => {
 		for (let next = waiting.shift(); next; next = waiting.shift()) {
 			const [name, address] = next;
-			const favicon = await findFavicon(name, address);
+			const favicon = await pictures.get('icons', name, () =>
+				findFavicon(name, address),
+			);
 			if (favicon) favicons.set(name, favicon);
 		}
 	};

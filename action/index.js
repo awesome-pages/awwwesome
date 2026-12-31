@@ -7468,7 +7468,7 @@ var require_public_api = __commonJS({
       }
       return doc;
     }
-    function parse3(src, reviver, options) {
+    function parse4(src, reviver, options) {
       let _reviver = void 0;
       if (typeof reviver === "function") {
         _reviver = reviver;
@@ -7509,7 +7509,7 @@ var require_public_api = __commonJS({
         return value2.toString(options);
       return new Document.Document(value2, _replacer, options).toString(options);
     }
-    exports.parse = parse3;
+    exports.parse = parse4;
     exports.parseAllDocuments = parseAllDocuments;
     exports.parseDocument = parseDocument;
     exports.stringify = stringify4;
@@ -8094,7 +8094,7 @@ import { PassThrough } from "stream";
 import { sep, extname, resolve as resolve$1, dirname as dirname$1 } from "path";
 import { statSync, readFileSync as readFileSync$1, realpathSync, stat, readFile as readFile$1, realpath } from "fs";
 import { createRequire } from "module";
-import { createHash as createHash2, createHmac } from "crypto";
+import { createHash as createHash3, createHmac } from "crypto";
 function getType(code4) {
   return code4 >= 128 ? TYPES[code4] : ASCII_TYPES[code4];
 }
@@ -9855,7 +9855,7 @@ function isBase64(str) {
   return str.length % 4 !== 1 && /^[A-Za-z0-9+/]*$/.test(str);
 }
 function sha256(str) {
-  return createHash2("sha256").update(str, "utf8").digest("hex");
+  return createHash3("sha256").update(str, "utf8").digest("hex");
 }
 function hmacSha256(str, key2) {
   return createHmac("sha256", key2).update(str, "utf8").digest("hex");
@@ -42901,6 +42901,72 @@ function readConfig(yaml, themeName) {
 }
 var isExtraOf = (themeName, key2) => key2 in findTheme(themeName).extras;
 
+// src/pictures.ts
+import { createHash } from "crypto";
+var PICTURES_FILE = "pictures.json";
+var DAY = 24 * 60 * 60 * 1e3;
+var DAYS = { found: 30, missing: 7 };
+var SAFE_PATH = /^(?:favicons|images)\/[a-z0-9][\w.-]*$/i;
+function isFresh(key2, { path: path4, date: date2 }, now) {
+  const days = path4 ? DAYS.found : DAYS.missing;
+  const extra = createHash("sha256").update(key2).digest()[0] ?? 0;
+  const age = (now.getTime() - Date.parse(date2)) / DAY;
+  return age >= 0 && age < days + extra / 256 * (days / 2);
+}
+function parse3(text8) {
+  const empty4 = () => ({ icons: {}, images: {} });
+  try {
+    const { icons, images } = JSON.parse(text8 ?? "");
+    return { ...empty4(), ...icons && images ? { icons, images } : {} };
+  } catch {
+    return empty4();
+  }
+}
+function openPictures(read, now = /* @__PURE__ */ new Date()) {
+  const next = { icons: {}, images: {} };
+  let last2;
+  const readLast2 = async () => {
+    const content3 = await read(PICTURES_FILE);
+    return parse3(content3 && new TextDecoder().decode(content3));
+  };
+  const readAgain = async (entry) => {
+    const { path: path4 } = entry ?? {};
+    if (!entry || !path4 || !SAFE_PATH.test(path4)) return void 0;
+    const content3 = await read(path4);
+    if (!content3 || !extensionOf(content3)) return void 0;
+    const { date: _, ...picture } = entry;
+    return { ...picture, path: path4, content: content3 };
+  };
+  return {
+    async get(kind, key2, find3) {
+      last2 ??= readLast2();
+      const entries = (await last2)[kind];
+      const known = Object.hasOwn(entries, key2) ? entries[key2] : void 0;
+      if (known && isFresh(key2, known, now)) {
+        const picture2 = await readAgain(known);
+        if (picture2 || !known.path) {
+          next[kind][key2] = known;
+          return picture2;
+        }
+      }
+      const found = await find3() ?? await readAgain(known);
+      const { content: _, ...picture } = found ?? { content: void 0 };
+      next[kind][key2] = { ...picture, date: now.toISOString().slice(0, 10) };
+      return found;
+    },
+    toFile() {
+      if (!last2) return void 0;
+      const sort4 = (entries) => Object.fromEntries(
+        Object.entries(entries).sort(([a], [b]) => a < b ? -1 : 1)
+      );
+      const { icons, images } = next;
+      return `${JSON.stringify({ icons: sort4(icons), images: sort4(images) })}
+`;
+    }
+  };
+}
+var noPictures = () => openPictures(async () => void 0);
+
 // src/favicons.ts
 var TIMEOUT = 8e3;
 var MAX_BYTES = 2e5;
@@ -42969,7 +43035,7 @@ function makerOf(url) {
     address: `${origin}/${owner}`
   } : { name: host, address: `${origin}/` };
 }
-async function downloadFavicons(items) {
+async function downloadFavicons(items, pictures = noPictures()) {
   const links3 = items.filter(({ url }) => /^https?:/i.test(url)).map(({ url }) => ({ url, ...makerOf(url) }));
   const waiting = [
     ...new Map(links3.map(({ name, address }) => [name, address]))
@@ -42978,7 +43044,11 @@ async function downloadFavicons(items) {
   const work = async () => {
     for (let next = waiting.shift(); next; next = waiting.shift()) {
       const [name, address] = next;
-      const favicon = await findFavicon(name, address);
+      const favicon = await pictures.get(
+        "icons",
+        name,
+        () => findFavicon(name, address)
+      );
       if (favicon) favicons.set(name, favicon);
     }
   };
@@ -42992,7 +43062,7 @@ async function downloadFavicons(items) {
 }
 
 // src/previews.ts
-import { createHash } from "crypto";
+import { createHash as createHash2 } from "crypto";
 var MAX_BYTES2 = 5e5;
 var MIN_WIDTH = 400;
 var AT_ONCE2 = 8;
@@ -43077,8 +43147,13 @@ async function findPreview(url, seen) {
     const content3 = new Uint8Array(await response.arrayBuffer());
     const size2 = sizeOf2(content3);
     if (!size2 || !isWide(size2) || content3.length > MAX_BYTES2) return void 0;
-    const name = createHash("sha256").update(url).digest("hex").slice(0, 12);
-    return { path: `images/${name}.${extensionOf(content3)}`, ...size2, content: content3 };
+    const name = createHash2("sha256").update(url).digest("hex").slice(0, 12);
+    return {
+      path: `images/${name}.${extensionOf(content3)}`,
+      ...size2,
+      origin: image3,
+      content: content3
+    };
   } catch {
     return void 0;
   }
@@ -43096,7 +43171,7 @@ function spread(list16, amount2) {
     ...list16.filter((_, index2) => !chosen.has(index2))
   ];
 }
-async function downloadPreviews(groups, amount2) {
+async function downloadPreviews(groups, amount2, pictures = noPictures()) {
   const previews = /* @__PURE__ */ new Map();
   const seen = /* @__PURE__ */ new Set();
   const waiting = [...groups];
@@ -43111,9 +43186,15 @@ async function downloadPreviews(groups, amount2) {
         const batch = urls.splice(0, Math.min(missing, AT_ONCE2));
         await Promise.all(
           batch.map(async (url) => {
-            const preview = await findPreview(url, seen);
-            if (!preview) return;
-            previews.set(url, preview);
+            const found = await pictures.get(
+              "images",
+              url,
+              () => findPreview(url, seen)
+            );
+            const { width, height } = found ?? {};
+            if (!found || !width || !height) return;
+            if (found.origin) seen.add(found.origin);
+            previews.set(url, { ...found, width, height });
             missing--;
           })
         );
@@ -43443,7 +43524,8 @@ async function build({
   repository,
   folder: folder2,
   theme,
-  url
+  url,
+  previous: previous3 = url
 }) {
   const address = url ? toAddress(url) : void 0;
   const config = readConfig(await readFirst2(directory, CONFIG_FILES), theme);
@@ -43457,6 +43539,22 @@ async function build({
     const file = config.settings.head;
     head2 = await readBeside(directory, file, "theme.head: the file");
   }
+  const published = previous3 ? toAddress(previous3) : void 0;
+  const pictures = openPictures(async (file) => {
+    try {
+      return await readFile2(path2.join(out, file));
+    } catch {
+    }
+    try {
+      if (!published) return void 0;
+      const response = await fetch(new URL(file, published), {
+        signal: AbortSignal.timeout(TIMEOUT2)
+      });
+      if (response.ok) return new Uint8Array(await response.arrayBuffer());
+    } catch {
+    }
+    return void 0;
+  });
   let favicons = /* @__PURE__ */ new Map();
   let previews = /* @__PURE__ */ new Map();
   const site = await renderSite(
@@ -43469,11 +43567,11 @@ async function build({
     head2,
     {
       async findFavicons(items) {
-        favicons = await downloadFavicons(items);
+        favicons = await downloadFavicons(items, pictures);
         return new Map([...favicons].map(([url2, { path: path4 }]) => [url2, path4]));
       },
       async findPreviews(groups, amount2) {
-        previews = await downloadPreviews(groups, amount2);
+        previews = await downloadPreviews(groups, amount2, pictures);
         return previews;
       },
       async previousPage() {
@@ -43499,12 +43597,13 @@ async function build({
     if (content3 === void 0) await copyFile(await locateAsset(name), target);
     else await writeFile(target, content3);
   }
-  const pictures = /* @__PURE__ */ new Set([...favicons.values(), ...previews.values()]);
-  for (const picture of pictures) {
+  for (const picture of /* @__PURE__ */ new Set([...favicons.values(), ...previews.values()])) {
     const target = path2.join(out, picture.path);
     await mkdir(path2.dirname(target), { recursive: true });
     await writeFile(target, picture.content);
   }
+  const found = pictures.toFile();
+  if (found) await writeFile(path2.join(out, PICTURES_FILE), found);
   return { links: site.links, theme: config.theme.name };
 }
 
@@ -43536,6 +43635,12 @@ function git(directory, ...args) {
 var detectRepository = (directory) => process.env.GITHUB_REPOSITORY ?? git(directory, "remote", "get-url", "origin")?.match(
   /github\.com[:/](.+?\/.+?)(?:\.git)?\/?$/
 )?.[1];
+function publishedBy(repository) {
+  const [owner, name] = repository?.toLowerCase().split("/") ?? [];
+  if (!process.env.GITHUB_ACTIONS || !owner || !name) return void 0;
+  const site = `${owner}.github.io`;
+  return `https://${site}/${name === site ? "" : `${name}/`}`;
+}
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -43555,12 +43660,14 @@ async function main() {
   }
   const directory = path3.resolve(folder2);
   const out = path3.resolve(values.out);
+  const repository = values.repository ?? detectRepository(directory);
   const { links: links3, theme } = await build({
     directory,
     out,
     theme: values.theme,
     url: values.url,
-    repository: values.repository ?? detectRepository(directory),
+    previous: values.url || publishedBy(repository),
+    repository,
     folder: git(directory, "rev-parse", "--show-prefix")
   });
   console.log(

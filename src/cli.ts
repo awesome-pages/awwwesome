@@ -37,6 +37,14 @@ const detectRepository = (directory: string) =>
 		/github\.com[:/](.+?\/.+?)(?:\.git)?\/?$/,
 	)?.[1];
 
+/** In a pull request nothing is published, but the last site is still there. */
+function publishedBy(repository?: string): string | undefined {
+	const [owner, name] = repository?.toLowerCase().split('/') ?? [];
+	if (!process.env.GITHUB_ACTIONS || !owner || !name) return undefined;
+	const site = `${owner}.github.io`;
+	return `https://${site}/${name === site ? '' : `${name}/`}`;
+}
+
 async function main() {
 	const { values, positionals } = parseArgs({
 		allowPositionals: true,
@@ -57,12 +65,14 @@ async function main() {
 
 	const directory = path.resolve(folder);
 	const out = path.resolve(values.out);
+	const repository = values.repository ?? detectRepository(directory);
 	const { links, theme } = await build({
 		directory,
 		out,
 		theme: values.theme,
 		url: values.url,
-		repository: values.repository ?? detectRepository(directory),
+		previous: values.url || publishedBy(repository),
+		repository,
 		folder: git(directory, 'rev-parse', '--show-prefix'),
 	});
 	console.log(
