@@ -16,6 +16,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { hasPapers, word } from './suits';
 import css from './table.css?raw';
 import type { Theme } from './theme';
 
@@ -30,10 +31,33 @@ ${withMarkers && html`<td class="marker-cell">${markerList(item)}</td>`}
 </tr>`;
 };
 
+const COMPARING = word('alternatives?|comparisons?|compared?|versus|vs');
+
 export const table: Theme = {
 	name: 'table',
 	description: 'A table with sortable columns, for long lists',
 	uses: ['long'],
+	suits: [
+		{
+			by: 'subject',
+			score: 78,
+			when: hasPapers,
+			reason: 'Most of it are papers, and a table is quick to scan and to sort',
+		},
+		{
+			by: 'subject',
+			score: 74,
+			when: ({ title }) => COMPARING.test(title),
+			reason: 'It is about alternatives, which are easy to compare in rows',
+		},
+		{
+			by: 'shape',
+			score: 60,
+			when: ({ links }) => links > 60,
+			reason: ({ links }) =>
+				`It has ${links} links, and rows with columns to sort are quick to scan`,
+		},
+	],
 	defaults: {
 		color: '#0f766e',
 		font: 'inter',

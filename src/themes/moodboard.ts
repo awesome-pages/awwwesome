@@ -19,6 +19,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Preview, Theme } from './theme';
 
 /** Of the pictures. Visitors can change it, and this is how it starts */
@@ -84,10 +85,23 @@ const width = ({ count, children }: Group) =>
 const arrow = (label: string, name: string, path: string) =>
 	html`<button type="button" class="arrow ${name}" data-${raw(name)} aria-label="${label}"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
+const VISUAL = word(
+	'inspirations?|galler(?:y|ies)|portfolios?|showcases?|landing pages?|web ?sites|web design|design resources|product design|templates?(?! literal)|wallpapers?|web desktops|typography|icons?|logos?|illustrations?',
+);
+
 export const moodboard: Theme<MoodboardSettings> = {
 	name: 'moodboard',
 	description: 'A wall with the picture of each website, to choose by the look',
 	uses: ['visual', 'fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 64,
+			when: ({ title, websites }) => VISUAL.test(title) && websites >= 0.6,
+			reason:
+				'It is about things to look at, and each website shows its picture',
+		},
+	],
 	defaults: {
 		color: '#c2410c',
 		font: 'inter',

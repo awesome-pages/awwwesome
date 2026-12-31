@@ -49,6 +49,15 @@ export const profile: Theme<ProfileSettings> = {
 	description:
 		'A photo and big buttons, for the links of a person or a project',
 	uses: ['few'],
+	suits: [
+		{
+			by: 'shape',
+			score: 95,
+			when: ({ links, top }) => links <= 8 || (links <= 15 && top <= 3),
+			reason: ({ links }) =>
+				`With only ${links === 1 ? '1 link' : `${links} links`}, each one can be a big button`,
+		},
+	],
 	defaults: {
 		color: '#6d28d9',
 		font: 'plus-jakarta-sans',

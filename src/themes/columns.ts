@@ -16,6 +16,7 @@ import {
 	searchField,
 	sheetMenu,
 } from './parts';
+import { hasPapers } from './suits';
 import type { Theme } from './theme';
 
 const row = (item: Item, site: Site) => html`<li ${itemAttributes(item, site)}>
@@ -43,6 +44,23 @@ export const columns: Theme = {
 	name: 'columns',
 	description: 'Three panes: sections, links and details',
 	uses: ['long'],
+	suits: [
+		{
+			by: 'subject',
+			score: 76,
+			when: hasPapers,
+			reason:
+				'Many papers to go through, with the details of each one at the side',
+		},
+		{
+			by: 'shape',
+			score: 70,
+			when: ({ links, described, top, nested }) =>
+				links > 150 && described >= 0.7 && top + nested >= 8,
+			reason: ({ top, nested }) =>
+				`Its ${top + nested} sections, the links and the details show side by side`,
+		},
+	],
 	defaults: {
 		color: '#f97316',
 		font: 'inter',

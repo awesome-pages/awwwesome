@@ -16,6 +16,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { isMostlyNested } from './suits';
 import type { Theme } from './theme';
 
 const row = (item: Item, site: Site) =>
@@ -34,6 +35,18 @@ export const board: Theme = {
 	name: 'board',
 	description: 'A board with one column of cards for each section',
 	uses: ['tools'],
+	suits: [
+		{
+			by: 'shape',
+			score: 80,
+			when: (list) =>
+				list.top >= 3 &&
+				list.top <= 6 &&
+				list.links <= 100 &&
+				!isMostlyNested(list),
+			reason: ({ top }) => `Its ${top} sections fit side by side, as columns`,
+		},
+	],
 	defaults: {
 		color: '#2563eb',
 		font: 'inter',

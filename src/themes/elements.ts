@@ -17,6 +17,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 /** Two letters for a name: "Broken Link Checker" is Bl and "lychee" is Ly. */
@@ -54,10 +55,23 @@ const block = (
 ) =>
 	html`<section id="${group.id}" data-group>${isGrouped(site) && html`<h2>${group.path}</h2>`}<ul>${group.items.map((item) => row(item, numbers.get(item.id) ?? 0, site))}</ul></section>`;
 
+const SCIENCE = word(
+	'chemi\\w+|physics|biolog\\w+|bioinformatics|neuro\\w+|genom\\w+|astro\\w+|geo(?:logy|physics|science)|(?<!(?:data|computer|social)[ -])sciences?|math\\w*|(?<!post-)quantum|materials science|drug discovery',
+);
+
 export const elements: Theme = {
 	name: 'elements',
 	description: 'A periodic table where each link is an element',
 	uses: ['fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 58,
+			when: ({ title, links }) => SCIENCE.test(title) && links <= 300,
+			reason:
+				'It is about science, and each link becomes an element of a table',
+		},
+	],
 	defaults: {
 		color: '#1e293b',
 		font: 'inter',

@@ -16,13 +16,14 @@ import { applyExample, countOf, demoOf, EXAMPLES } from '../app/src/examples';
 import { addressToAdd, siteAddress } from '../app/src/github';
 import { entriesOf, type Shelf, shelvesFor } from '../app/src/library';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
-import { suggestThemes } from '../app/src/suggest';
+import { suggestFor, suggestThemes } from '../app/src/suggest';
 import {
 	OTHER_WORKFLOW_FILE,
 	WORKFLOW_FILE,
 	writeWorkflow,
 } from '../app/src/workflow';
 import { readConfig, renderSite, themes } from '../src';
+import CHECKED from './checked-lists.json';
 
 beforeAll(() => {
 	globalThis.DOMParser = new JSDOM('').window.DOMParser;
@@ -548,6 +549,57 @@ describe('suggestions', () => {
 			found.find(({ theme }) => theme === name)?.reason;
 		expect(reason('table')).toContain('300 links');
 		expect(reason('guide')).toContain('9 sections');
+	});
+
+	it('should have what each theme says about the lists it suits', () => {
+		for (const by of ['need', 'subject', 'shape']) {
+			const scores = themes.flatMap(({ suits }) =>
+				suits.filter((suit) => suit.by === by).map(({ score }) => score),
+			);
+			// With two equal ones, the order of the themes would decide
+			expect(new Set(scores).size).toBe(scores.length);
+			for (const score of scores) {
+				expect(Number.isInteger(score) && score >= 1 && score <= 100).toBe(
+					true,
+				);
+			}
+		}
+	});
+
+	it('should have a theme of each kind for any list', () => {
+		const anything = {
+			title: '',
+			description: '',
+			links: 0,
+			top: 0,
+			nested: 0,
+			described: 0,
+			papers: 0,
+			websites: 0,
+		};
+		expect(suggestFor(anything)).toHaveLength(3);
+		expect(suggestFor({ ...anything, links: 9000, top: 400 })).toHaveLength(3);
+	});
+
+	it('should keep the first suggestion of the lists that were judged by hand', () => {
+		const missed = CHECKED.filter(
+			({ list: _, suits, ...facts }) =>
+				!suits.includes(suggestFor(facts)[0]?.theme ?? ''),
+		).map(({ list }) => list);
+
+		// Of 200. A new name here is a list that lost a theme that suits it, to
+		// a higher score of another theme
+		expect(missed).toEqual([
+			'ubikron/Awesome-AI-OSINT',
+			'iDoka/awesome-automotive-can-id',
+			'kiranpalsingh1806/awesome-leetcode',
+			'Kikobeats/awesome-network-js',
+			'JerryX1110/awesome-segment-anything-extensions',
+			'AnirudhG07/awesome-yazi',
+			'benedekrozemberczki/awesome-community-detection',
+			'zemmsoares/awesome-rices',
+			'posquit0/awesome-kong',
+		]);
 	});
 
 	it('should not count the hidden sections', () => {

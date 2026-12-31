@@ -35,6 +35,20 @@ export const minimal: Theme = {
 	name: 'minimal',
 	description: 'Only text and blue links, like the first pages of the web',
 	uses: ['read', 'long'],
+	suits: [
+		{
+			by: 'shape',
+			score: 85,
+			when: ({ links }) => links <= 15,
+			reason: 'Only text and links, for a list this short',
+		},
+		{
+			by: 'shape',
+			score: 10,
+			when: () => true,
+			reason: 'Only text and links, for the fastest page',
+		},
+	],
 	defaults: {
 		color: '#0000ee',
 		font: 'serif',

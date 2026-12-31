@@ -18,6 +18,7 @@ import {
 	searchField,
 } from './parts';
 import css from './poster.css?raw';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 /** Tomato, marigold, mint and lilac; the first band is the chosen color */
@@ -43,10 +44,22 @@ const widthOf = (text: string) =>
 		0,
 	);
 
+const CULTURE = word(
+	'music|arts?(?! of)|films?|movies?|cinema|photograph(?:y|ers?)|creative|museums?|festivals?|foods?|recipes?|coffee|beer|travel|fashion|dance|theat(?:er|re)|poetry|sports?|cities',
+);
+
 export const poster: Theme<{ bands?: string[] }> = {
 	name: 'poster',
 	description: 'A huge title and a band of solid color for each section',
 	uses: ['read'],
+	suits: [
+		{
+			by: 'subject',
+			score: 60,
+			when: ({ title, links }) => CULTURE.test(title) && links <= 300,
+			reason: 'Its subject deserves big titles and solid color',
+		},
+	],
 	defaults: {
 		color: '#1d4ed8',
 		font: 'archivo',

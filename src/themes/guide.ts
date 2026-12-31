@@ -46,6 +46,21 @@ export const guide: Theme = {
 	name: 'guide',
 	description: 'A side menu of sections and one line for each link',
 	uses: ['learn', 'long'],
+	suits: [
+		{
+			by: 'shape',
+			score: 65,
+			when: ({ top, nested }) => top + nested >= 7,
+			reason: ({ top, nested }) =>
+				`A side menu keeps its ${top + nested} sections always within reach`,
+		},
+		{
+			by: 'shape',
+			score: 20,
+			when: () => true,
+			reason: 'One line for each link is easy to read',
+		},
+	],
 	defaults: {
 		color: '#0f6b4f',
 		font: 'plus-jakarta-sans',

@@ -14,6 +14,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import css from './swiss.css?raw';
 import type { Theme } from './theme';
 
@@ -31,10 +32,22 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 			html`<section id="${child.id}" data-group><h3>${child.title}</h3>${list(child, site)}</section>`,
 	)}`;
 
+const DESIGN = word(
+	'(?<!(?:system|software|sliced|driven|level|game|hardware|chip|asic|api|database|material)[ -])design(?! patterns?)|designers?|typography|fonts?|icons?|logos?|illustrations?|ux|ui|svg|css',
+);
+
 export const swiss: Theme = {
 	name: 'swiss',
 	description: 'A strict grid with heavy type and numbered sections',
 	uses: ['read'],
+	suits: [
+		{
+			by: 'subject',
+			score: 62,
+			when: ({ title }) => DESIGN.test(title),
+			reason: 'It is about design, and this one is all grid and type',
+		},
+	],
 	defaults: {
 		color: '#e00000',
 		font: 'archivo',

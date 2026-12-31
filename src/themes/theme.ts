@@ -3,6 +3,7 @@ import type { FontName } from '../fonts';
 import type { Html } from '../html';
 import type { Settings, ThemeDefaults } from '../settings';
 import type { Item, Site } from '../site';
+import type { Suit } from './suits';
 
 /** Image that a page has for when somebody shares it */
 export interface Preview {
@@ -54,6 +55,9 @@ export interface Theme<Extras = unknown> {
 	description: string;
 	/** At least one, from the most important */
 	uses: Use[];
+	/** The lists it is suggested for, and how sure it is of each. Empty for a
+	 * theme that only who wants it chooses */
+	suits: Suit[];
 	/** Values of the common settings when the owner chooses nothing */
 	defaults: ThemeDefaults;
 	/** Settings that only exist in this theme */

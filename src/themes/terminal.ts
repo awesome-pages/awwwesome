@@ -15,6 +15,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import css from './terminal.css?raw';
 import type { Theme } from './theme';
 
@@ -33,10 +34,24 @@ ${markerList(item)}
 const list = (group: Group & { depth: number }, site: Site) =>
 	html`<section id="${group.id}" ${group.children.length === 0 && html`data-group`}>${isGrouped(site) && html`<h2 data-level="${'#'.repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html`<ul>${group.items.map((item) => row(item, site))}</ul>`}</section>`;
 
+const TERMINAL = word(
+	'terminals?|shell|bash|zsh|powershell|cli|command[- ]?line|tmux|n?vim\\d*|neovim|emacs|linux|unix|bsd|dotfiles|ric(?:es|ing)|termux|(?<!growth[ -])hacking|(?<!(?:growth|indie|for)[ -])hackers?(?![ -]news)|pentest\\w*|osint|malware|exploits?|exploitation|ctfs?|reversing|reverse engineering|red team\\w*|forensics?|sysadmin|git',
+);
+const COMMANDS = word('command[- ]line');
+
 export const terminal: Theme = {
 	name: 'terminal',
 	description: 'A keyboard-driven list with a panel for the details',
 	uses: ['long'],
+	suits: [
+		{
+			by: 'subject',
+			score: 72,
+			when: ({ title, description }) =>
+				TERMINAL.test(title) || COMMANDS.test(description),
+			reason: 'Its visitors like the keyboard, and here it does everything',
+		},
+	],
 	defaults: {
 		color: '#f59e0b',
 		font: 'jetbrains-mono',

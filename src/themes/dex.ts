@@ -246,6 +246,8 @@ export const dex: Theme = {
 	name: 'dex',
 	description: 'Creatures to discover, for lists of up to 150 links',
 	uses: ['fun'],
+	// Nothing in a list asks for it: it is for who wants it
+	suits: [],
 	defaults: {
 		color: '#e4572e',
 		font: 'nunito',

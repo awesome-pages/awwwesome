@@ -27,6 +27,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 import css from './toolbox.css?raw';
 
@@ -52,10 +53,26 @@ const card = (item: Item, tile: Html, color: number, site: Site) =>
 <div class="card-text">${link(item, 'cover')}<p class="text">${description(item)}</p>${markerList(item)}</div>
 </li>`;
 
+const TOOLS = word(
+	'tools?|toolbox|toolkits?|apps?|utilit(?:y|ies)|plugins?|extensions?|add-?ons|generators?|skills|mcp(?: servers?)?|services|integrations|workflows',
+);
+/** "A list of free tools", but not "libraries, books, tools and talks" */
+const ABOUT_TOOLS =
+	/\b(?:list|collection|catalog|directory|set) of (?:[\w'/-]+ ){0,4}(?:tools|apps|applications|utilities|plugins|extensions|add-?ons|services|generators|servers)\b/i;
+
 export const toolbox: Theme<ToolboxSettings> = {
 	name: 'toolbox',
 	description: 'A friendly catalog of tools, with an icon for each section',
 	uses: ['tools'],
+	suits: [
+		{
+			by: 'subject',
+			score: 66,
+			when: ({ title, description }) =>
+				TOOLS.test(title) || ABOUT_TOOLS.test(description),
+			reason: 'It is about tools, and each section gets an icon',
+		},
+	],
 	defaults: {
 		color: '#15803d',
 		font: 'nunito',

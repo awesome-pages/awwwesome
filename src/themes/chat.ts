@@ -18,6 +18,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Preview, Theme } from './theme';
 
 /**
@@ -90,10 +91,23 @@ const messages = (
 	items.length > 0 &&
 	html`<ul>${items.map((item) => message(item, site, pictures))}</ul>`;
 
+const UPDATES = word(
+	'newsletters?|news|podcasts?|jobs?|remote|events?|conferences?|weekly|communit(?:y|ies)(?![ -](?:detection|datasets))|prompts?(?![ -](?:injection|engineering))|chatgpt|chatbots?|discord|slack|telegram',
+);
+
 export const chat: Theme<ChatSettings> = {
 	name: 'chat',
 	description: 'Conversations with messages, which show what is new',
 	uses: ['read', 'fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 70,
+			when: ({ title }) => UPDATES.test(title),
+			reason:
+				'It is the kind of list that keeps growing, and visitors see what is new',
+		},
+	],
 	defaults: {
 		color: CHAT_COLORS.plum,
 		font: 'plus-jakarta-sans',

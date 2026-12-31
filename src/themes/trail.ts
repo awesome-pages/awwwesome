@@ -18,6 +18,7 @@ import {
 	searchField,
 	stateFilters,
 } from './parts';
+import { isAboutLearning } from './suits';
 import type { Theme } from './theme';
 import css from './trail.css?raw';
 
@@ -44,6 +45,15 @@ export const trail: Theme = {
 	name: 'trail',
 	description: 'A path to follow in order, for lists of things to learn',
 	uses: ['learn'],
+	suits: [
+		{
+			by: 'subject',
+			score: 90,
+			when: (list) => isAboutLearning(list) && list.links <= 100,
+			reason:
+				'It is about learning, and visitors can mark what they already did',
+		},
+	],
 	defaults: {
 		color: '#c2410c',
 		font: 'nunito',

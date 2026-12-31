@@ -58,6 +58,8 @@ export const wada: Theme = {
 	name: 'wada',
 	description: 'Vertical strips in a color combination by Sanzo Wada',
 	uses: ['few'],
+	// Nothing in a list asks for it: it is for who wants it
+	suits: [],
 	defaults: {
 		color: '#f15a30',
 		font: 'plus-jakarta-sans',

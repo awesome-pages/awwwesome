@@ -37,6 +37,14 @@ export const bento: Theme = {
 	name: 'bento',
 	description: 'Pastel tiles of different sizes, one for each section',
 	uses: ['few'],
+	suits: [
+		{
+			by: 'shape',
+			score: 90,
+			when: ({ links, top }) => links <= 60 && top >= 3 && top <= 9,
+			reason: 'It is short enough to fit in tiles, one for each section',
+		},
+	],
 	defaults: {
 		color: '#2f221a',
 		font: 'plus-jakarta-sans',

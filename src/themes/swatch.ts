@@ -21,6 +21,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import css from './swatch.css?raw';
 import type { Theme } from './theme';
 
@@ -82,10 +83,20 @@ function paint(site: Site, palette: SwatchSettings['palette'], color: string) {
 const card = (item: Item, swatch: Swatch | undefined, site: Site) =>
 	html`<li ${itemAttributes(item, site)} style="--sample:${swatch?.color}"><div class="label"><span class="code" aria-hidden="true" data-code="${swatch?.code}" ${swatch?.name && html`data-color="${swatch.name}"`}></span>${link(item, 'cover')}<p class="text">${description(item)}</p>${markerList(item)}</div></li>`;
 
+const COLORS = word('colou?rs?|palettes?');
+
 export const swatch: Theme<SwatchSettings> = {
 	name: 'swatch',
 	description: 'Paint samples, with a scale of tones for each section',
 	uses: ['tools'],
+	suits: [
+		{
+			by: 'subject',
+			score: 96,
+			when: ({ title, links }) => COLORS.test(title) && links <= 300,
+			reason: 'It is about colors, and each section becomes a scale of tones',
+		},
+	],
 	defaults: {
 		color: '#e11d48',
 		font: 'inter',

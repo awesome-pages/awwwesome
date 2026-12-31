@@ -18,6 +18,7 @@ import {
 	stateFilters,
 } from './parts';
 import css from './roadmap.css?raw';
+import { isAboutLearning, isMostlyNested, type ListFacts } from './suits';
 import type { Theme } from './theme';
 
 /** Links of a box before the button that shows the others */
@@ -73,10 +74,34 @@ export function toSides(branches: Branch[]): [Branch[], Branch[]] {
 	return best;
 }
 
+const branches = ({ nested }: ListFacts) =>
+	`It has ${nested} subsections, which become branches of a diagram`;
+
 export const roadmap: Theme = {
 	name: 'roadmap',
 	description: 'A whole subject as a diagram, for lists with subsections',
 	uses: ['learn'],
+	suits: [
+		{
+			by: 'subject',
+			score: 87,
+			when: (list) => isAboutLearning(list) && list.nested >= 3,
+			reason: ({ nested }) =>
+				`It is about learning, and its ${nested} subsections become a diagram`,
+		},
+		{
+			by: 'shape',
+			score: 75,
+			when: isMostlyNested,
+			reason: branches,
+		},
+		{
+			by: 'shape',
+			score: 55,
+			when: ({ links, nested }) => nested >= 6 && links <= 300,
+			reason: branches,
+		},
+	],
 	defaults: {
 		color: '#1d4480',
 		font: 'inter',

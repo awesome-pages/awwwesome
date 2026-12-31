@@ -16,6 +16,7 @@ import {
 	searchField,
 	sheetMenu,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 const folder = html`<svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><path d="M1 4h11l3 3h16v18H1z" fill="#ffcf33" stroke="#000"/><path d="M2 9h28" stroke="#fff3c0"/></svg>`;
@@ -32,10 +33,22 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 			html`<section id="${child.id}" data-group><h3>${child.title}</h3>${list(child, site)}</section>`,
 	)}`;
 
+const COMPUTERS = word(
+	'windows|mac ?os|mac|retro\\w*|vintage|nostalgi\\w*|ms-?dos|amiga|commodore|desktops?|operating systems?|electron',
+);
+
 export const desktop: Theme = {
 	name: 'desktop',
 	description: 'A computer of the nineties: folders, windows and a taskbar',
 	uses: ['fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 56,
+			when: ({ title }) => COMPUTERS.test(title),
+			reason: 'It is about computers, and each section opens in a window',
+		},
+	],
 	defaults: {
 		color: '#000080',
 		font: 'tahoma',

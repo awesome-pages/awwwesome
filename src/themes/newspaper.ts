@@ -15,6 +15,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 const row = (item: Item, site: Site) =>
@@ -33,10 +34,22 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 const widthOf = (group: Group, site: Site) =>
 	!isGrouped(site) || group.count > 14 ? 3 : group.count > 6 ? 2 : 1;
 
+const READING = word(
+	'articles?|blogs?|books?|papers|essays?|reading|reads|magazines?|stories|writing|talks|presentations',
+);
+
 export const newspaper: Theme = {
 	name: 'newspaper',
 	description: 'A front page with headlines, columns and short news',
 	uses: ['read'],
+	suits: [
+		{
+			by: 'subject',
+			score: 68,
+			when: ({ title }) => READING.test(title),
+			reason: 'It is about things to read, as in a front page',
+		},
+	],
 	defaults: {
 		color: '#b91c1c',
 		font: 'serif',

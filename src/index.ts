@@ -17,6 +17,7 @@ export { CHAT_COLORS, type ChatColors, PATTERNS } from './themes/chat';
 export { PICTURE_SIZES } from './themes/moodboard';
 export { BANDS } from './themes/poster';
 export { BACKGROUNDS, BUTTONS } from './themes/profile';
+export type { ListFacts, Suit } from './themes/suits';
 export { PALETTES } from './themes/swatch';
 export { type Theme, USES, type Use } from './themes/theme';
 export { TILES } from './themes/toolbox';

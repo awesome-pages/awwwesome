@@ -15,6 +15,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 const INKS = 5;
@@ -45,10 +46,22 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 			html`<section id="${child.id}" data-group><h3>${child.title}</h3>${list(child, site)}</section>`,
 	)}`;
 
+const FUNNY = word(
+	'comics?|manga|anime|cartoons?|memes?|funny|funniest|hilarious|jokes?|humou?r|superhero(?:es)?|weird|useless',
+);
+
 export const comic: Theme = {
 	name: 'comic',
 	description: 'A comic book page with panels and speech bubbles',
 	uses: ['fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 93,
+			when: ({ title, links }) => FUNNY.test(title) && links <= 300,
+			reason: 'It is a fun subject, and each link gets a panel of a comic book',
+		},
+	],
 	defaults: {
 		color: '#ffd60a',
 		font: 'plus-jakarta-sans',

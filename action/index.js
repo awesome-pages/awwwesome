@@ -11459,9 +11459,9 @@ var init_liquid_node = __esm({
           yield this.match(outputDelimiterLeft) ? this.readOutputToken(options) : this.readHTMLToken(htmlStopStrings);
         }
       }
-      match(word) {
-        for (let i = 0; i < word.length; i++) {
-          if (word[i] !== this.input[this.p + i])
+      match(word2) {
+        for (let i = 0; i < word2.length; i++) {
+          if (word2[i] !== this.input[this.p + i])
             return false;
         }
         return true;
@@ -37944,15 +37944,37 @@ var arcade_default = ':root{--radius: 0;--back: light-dark(#e9e8f6, #0a0a12);--p
 
 // src/themes/arcade.ts
 init_parts();
+
+// src/themes/suits.ts
+var word = (words) => new RegExp(`\\b(?:${words})\\b`, "i");
+var LEARNING = word(
+  "learn|(?<!(?:deep|machine|reinforcement|active)[ -])learning(?: (?:paths?|resources|materials)|$)|competitive programming|courses?|tutorials?|study|studying|roadmaps?|beginners?|curriculum|lessons?|bootcamps?|interviews?|leetcode|exercises|katas?|from scratch"
+);
+var isAboutLearning = ({ title }) => LEARNING.test(title);
+var hasPapers = ({ papers }) => papers >= 0.3;
+var isMostlyNested = ({ links: links3, top, nested }) => nested >= 6 && nested >= top * 2 && links3 <= 300;
+
+// src/themes/arcade.ts
 var level = (index2) => `LVL ${index2 + 1}`;
 var row = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p><p class="host">${item.host}</p></div>${markerList(item)}</li>`;
 var list4 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list4(child, site)}</section>`
 )}`;
+var GAMES = word(
+  "games?|gaming|gamedev|gameboy|gba|minecraft|roblox|pok[e\xE9]mon|nintendo|playstation|xbox|steam|emulators?|emulation|roguelikes?|level design|godot|unity3?d?|privateservers?|chess"
+);
 var arcade = {
   name: "arcade",
   description: "An 8-bit game where each section is a level",
   uses: ["fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 84,
+      when: ({ title }) => GAMES.test(title),
+      reason: "It is about games, and each section becomes a level of one"
+    }
+  ],
   defaults: {
     color: "#ffd60a",
     font: "jetbrains-mono",
@@ -38004,6 +38026,14 @@ var bento = {
   name: "bento",
   description: "Pastel tiles of different sizes, one for each section",
   uses: ["few"],
+  suits: [
+    {
+      by: "shape",
+      score: 90,
+      when: ({ links: links3, top }) => links3 <= 60 && top >= 3 && top <= 9,
+      reason: "It is short enough to fit in tiles, one for each section"
+    }
+  ],
   defaults: {
     color: "#2f221a",
     font: "plus-jakarta-sans",
@@ -38042,6 +38072,14 @@ var board = {
   name: "board",
   description: "A board with one column of cards for each section",
   uses: ["tools"],
+  suits: [
+    {
+      by: "shape",
+      score: 80,
+      when: (list16) => list16.top >= 3 && list16.top <= 6 && list16.links <= 100 && !isMostlyNested(list16),
+      reason: ({ top }) => `Its ${top} sections fit side by side, as columns`
+    }
+  ],
   defaults: {
     color: "#2563eb",
     font: "inter",
@@ -38104,10 +38142,21 @@ var message = (item, site, pictures) => {
   return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${picture2}${link3(item, "cover")}<span class="host">${mark2}${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
 };
 var messages = (items, site, pictures) => items.length > 0 && html8`<ul>${items.map((item) => message(item, site, pictures))}</ul>`;
+var UPDATES = word(
+  "newsletters?|news|podcasts?|jobs?|remote|events?|conferences?|weekly|communit(?:y|ies)(?![ -](?:detection|datasets))|prompts?(?![ -](?:injection|engineering))|chatgpt|chatbots?|discord|slack|telegram"
+);
 var chat = {
   name: "chat",
   description: "Conversations with messages, which show what is new",
   uses: ["read", "fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 70,
+      when: ({ title }) => UPDATES.test(title),
+      reason: "It is the kind of list that keeps growing, and visitors see what is new"
+    }
+  ],
   defaults: {
     color: CHAT_COLORS.plum,
     font: "plus-jakarta-sans",
@@ -38190,6 +38239,14 @@ var classic = {
   name: "classic",
   description: "A grid of cards under a header with search and filters",
   uses: ["tools"],
+  suits: [
+    {
+      by: "shape",
+      score: 30,
+      when: () => true,
+      reason: "Cards with search and filters suit any list"
+    }
+  ],
   defaults: {
     color: "#3b82f6",
     font: "inter",
@@ -38253,6 +38310,20 @@ var columns = {
   name: "columns",
   description: "Three panes: sections, links and details",
   uses: ["long"],
+  suits: [
+    {
+      by: "subject",
+      score: 76,
+      when: hasPapers,
+      reason: "Many papers to go through, with the details of each one at the side"
+    },
+    {
+      by: "shape",
+      score: 70,
+      when: ({ links: links3, described, top, nested }) => links3 > 150 && described >= 0.7 && top + nested >= 8,
+      reason: ({ top, nested }) => `Its ${top + nested} sections, the links and the details show side by side`
+    }
+  ],
   defaults: {
     color: "#f97316",
     font: "inter",
@@ -38306,10 +38377,21 @@ var row5 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="t
 var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="strip">${group.items.map((item) => row5(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list8(child, site)}</section>`
 )}`;
+var FUNNY = word(
+  "comics?|manga|anime|cartoons?|memes?|funny|funniest|hilarious|jokes?|humou?r|superhero(?:es)?|weird|useless"
+);
 var comic = {
   name: "comic",
   description: "A comic book page with panels and speech bubbles",
   uses: ["fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 93,
+      when: ({ title, links: links3 }) => FUNNY.test(title) && links3 <= 300,
+      reason: "It is a fun subject, and each link gets a panel of a comic book"
+    }
+  ],
   defaults: {
     color: "#ffd60a",
     font: "plus-jakarta-sans",
@@ -38347,10 +38429,21 @@ var row6 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(
 var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row6(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list9(child, site)}</section>`
 )}`;
+var COMPUTERS = word(
+  "windows|mac ?os|mac|retro\\w*|vintage|nostalgi\\w*|ms-?dos|amiga|commodore|desktops?|operating systems?|electron"
+);
 var desktop = {
   name: "desktop",
   description: "A computer of the nineties: folders, windows and a taskbar",
   uses: ["fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 56,
+      when: ({ title }) => COMPUTERS.test(title),
+      reason: "It is about computers, and each section opens in a window"
+    }
+  ],
   defaults: {
     color: "#000080",
     font: "tahoma",
@@ -40903,8 +40996,8 @@ function toSubjects(items, common) {
   const subjects = [];
   for (const item of items) {
     const last2 = subjects.at(-1);
-    const word = firstWord(item.title);
-    const isSame = word.length > 2 && !common.has(word) && last2?.[0] && firstWord(last2[0].title) === word;
+    const word2 = firstWord(item.title);
+    const isSame = word2.length > 2 && !common.has(word2) && last2?.[0] && firstWord(last2[0].title) === word2;
     if (isSame) last2.push(item);
     else subjects.push([item]);
   }
@@ -41031,6 +41124,8 @@ var dex = {
   name: "dex",
   description: "Creatures to discover, for lists of up to 150 links",
   uses: ["fun"],
+  // Nothing in a list asks for it: it is for who wants it
+  suits: [],
   defaults: {
     color: "#e4572e",
     font: "nunito",
@@ -41171,10 +41266,21 @@ ${markerList(item)}
 </div>
 </li>`;
 var block = (group, numbers, site) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul>${group.items.map((item) => row7(item, numbers.get(item.id) ?? 0, site))}</ul></section>`;
+var SCIENCE = word(
+  "chemi\\w+|physics|biolog\\w+|bioinformatics|neuro\\w+|genom\\w+|astro\\w+|geo(?:logy|physics|science)|(?<!(?:data|computer|social)[ -])sciences?|math\\w*|(?<!post-)quantum|materials science|drug discovery"
+);
 var elements = {
   name: "elements",
   description: "A periodic table where each link is an element",
   uses: ["fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 58,
+      when: ({ title, links: links3 }) => SCIENCE.test(title) && links3 <= 300,
+      reason: "It is about science, and each link becomes an element of a table"
+    }
+  ],
   defaults: {
     color: "#1e293b",
     font: "inter",
@@ -41227,6 +41333,20 @@ var guide = {
   name: "guide",
   description: "A side menu of sections and one line for each link",
   uses: ["learn", "long"],
+  suits: [
+    {
+      by: "shape",
+      score: 65,
+      when: ({ top, nested }) => top + nested >= 7,
+      reason: ({ top, nested }) => `A side menu keeps its ${top + nested} sections always within reach`
+    },
+    {
+      by: "shape",
+      score: 20,
+      when: () => true,
+      reason: "One line for each link is easy to read"
+    }
+  ],
   defaults: {
     color: "#0f6b4f",
     font: "plus-jakarta-sans",
@@ -41274,6 +41394,20 @@ var minimal = {
   name: "minimal",
   description: "Only text and blue links, like the first pages of the web",
   uses: ["read", "long"],
+  suits: [
+    {
+      by: "shape",
+      score: 85,
+      when: ({ links: links3 }) => links3 <= 15,
+      reason: "Only text and links, for a list this short"
+    },
+    {
+      by: "shape",
+      score: 10,
+      when: () => true,
+      reason: "Only text and links, for the fastest page"
+    }
+  ],
   defaults: {
     color: "#0000ee",
     font: "serif",
@@ -41317,7 +41451,7 @@ var inParts = (list16, size2) => Array.from(
   (_, index2) => list16.slice(index2 * size2, (index2 + 1) * size2)
 );
 function letterSize(title) {
-  const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
+  const longest = Math.max(...title.split(/\s+/).map((word2) => word2.length));
   const byLength = title.length <= 12 ? 15 : title.length <= 28 ? 11 : 7.5;
   return Math.max(4, Math.min(byLength, Math.floor(86 / 0.62 / longest)));
 }
@@ -41341,10 +41475,21 @@ ${markerList(item)}
 var cards2 = (items, site, pictures) => items.length > 0 && html8`<ul class="cards">${items.map((item) => card2(item, site, pictures))}</ul>`;
 var width = ({ count: count2, children }) => children.length > 0 || count2 > 2 ? "full" : String(count2);
 var arrow = (label, name, path4) => html8`<button type="button" class="arrow ${name}" data-${raw2(name)} aria-label="${label}"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="${path4}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+var VISUAL = word(
+  "inspirations?|galler(?:y|ies)|portfolios?|showcases?|landing pages?|web ?sites|web design|design resources|product design|templates?(?! literal)|wallpapers?|web desktops|typography|icons?|logos?|illustrations?"
+);
 var moodboard = {
   name: "moodboard",
   description: "A wall with the picture of each website, to choose by the look",
   uses: ["visual", "fun"],
+  suits: [
+    {
+      by: "subject",
+      score: 64,
+      when: ({ title, websites }) => VISUAL.test(title) && websites >= 0.6,
+      reason: "It is about things to look at, and each website shows its picture"
+    }
+  ],
   defaults: {
     color: "#c2410c",
     font: "inter",
@@ -41424,10 +41569,21 @@ var list11 = (group, site) => html8`${group.items.length > 0 && html8`<ul class=
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list11(child, site)}</section>`
 )}`;
 var widthOf = (group, site) => !isGrouped(site) || group.count > 14 ? 3 : group.count > 6 ? 2 : 1;
+var READING = word(
+  "articles?|blogs?|books?|papers|essays?|reading|reads|magazines?|stories|writing|talks|presentations"
+);
 var newspaper = {
   name: "newspaper",
   description: "A front page with headlines, columns and short news",
   uses: ["read"],
+  suits: [
+    {
+      by: "subject",
+      score: 68,
+      when: ({ title }) => READING.test(title),
+      reason: "It is about things to read, as in a front page"
+    }
+  ],
   defaults: {
     color: "#b91c1c",
     font: "serif",
@@ -41545,10 +41701,21 @@ var widthOf2 = (text8) => [...text8.toUpperCase()].reduce(
   (width2, letter) => width2 + (/[MW]/.test(letter) ? 1.25 : /[I\s]/.test(letter) ? 0.5 : 0.9),
   0
 );
+var CULTURE = word(
+  "music|arts?(?! of)|films?|movies?|cinema|photograph(?:y|ers?)|creative|museums?|festivals?|foods?|recipes?|coffee|beer|travel|fashion|dance|theat(?:er|re)|poetry|sports?|cities"
+);
 var poster = {
   name: "poster",
   description: "A huge title and a band of solid color for each section",
   uses: ["read"],
+  suits: [
+    {
+      by: "subject",
+      score: 60,
+      when: ({ title, links: links3 }) => CULTURE.test(title) && links3 <= 300,
+      reason: "Its subject deserves big titles and solid color"
+    }
+  ],
   defaults: {
     color: "#1d4ed8",
     font: "archivo",
@@ -41816,6 +41983,14 @@ var profile = {
   name: "profile",
   description: "A photo and big buttons, for the links of a person or a project",
   uses: ["few"],
+  suits: [
+    {
+      by: "shape",
+      score: 95,
+      when: ({ links: links3, top }) => links3 <= 8 || links3 <= 15 && top <= 3,
+      reason: ({ links: links3 }) => `With only ${links3 === 1 ? "1 link" : `${links3} links`}, each one can be a big button`
+    }
+  ],
   defaults: {
     color: "#6d28d9",
     font: "plus-jakarta-sans",
@@ -41875,27 +42050,48 @@ function toBranches(section2) {
   const half = Math.ceil(items.length / 2);
   return [{ items: items.slice(0, half) }, { items: items.slice(half) }];
 }
-function toSides(branches) {
+function toSides(branches2) {
   const heightOf = (side) => side.reduce(
     (sum2, branch) => sum2 + (isLong(branch) ? MAX_ROWS + 1 : branch.items.length) + (branch.title ? 2.5 : 1.5),
     0
   );
-  let best = [branches, []];
+  let best = [branches2, []];
   let least = Number.POSITIVE_INFINITY;
-  for (let size2 = 1; size2 <= branches.length; size2++) {
+  for (let size2 = 1; size2 <= branches2.length; size2++) {
     const sides = [
-      branches.slice(0, size2),
-      branches.slice(size2)
+      branches2.slice(0, size2),
+      branches2.slice(size2)
     ];
     const difference = Math.abs(heightOf(sides[0]) - heightOf(sides[1]));
     if (difference < least) [best, least] = [sides, difference];
   }
   return best;
 }
+var branches = ({ nested }) => `It has ${nested} subsections, which become branches of a diagram`;
 var roadmap = {
   name: "roadmap",
   description: "A whole subject as a diagram, for lists with subsections",
   uses: ["learn"],
+  suits: [
+    {
+      by: "subject",
+      score: 87,
+      when: (list16) => isAboutLearning(list16) && list16.nested >= 3,
+      reason: ({ nested }) => `It is about learning, and its ${nested} subsections become a diagram`
+    },
+    {
+      by: "shape",
+      score: 75,
+      when: isMostlyNested,
+      reason: branches
+    },
+    {
+      by: "shape",
+      score: 55,
+      when: ({ links: links3, nested }) => nested >= 6 && links3 <= 300,
+      reason: branches
+    }
+  ],
   defaults: {
     color: "#1d4480",
     font: "inter",
@@ -42021,6 +42217,14 @@ var search2 = {
   name: "search",
   description: "A search page with ranked results, for very long lists",
   uses: ["long", "tools"],
+  suits: [
+    {
+      by: "need",
+      score: 100,
+      when: ({ links: links3 }) => links3 > 500,
+      reason: ({ links: links3 }) => `With ${links3} links, it is faster to search than to scroll`
+    }
+  ],
   defaults: {
     color: "#0f766e",
     font: "inter",
@@ -42381,10 +42585,19 @@ function paint(site, palette, color2) {
   return { swatches, sections };
 }
 var card3 = (item, swatch2, site) => html8`<li ${itemAttributes(item, site)} style="--sample:${swatch2?.color}"><div class="label"><span class="code" aria-hidden="true" data-code="${swatch2?.code}" ${swatch2?.name && html8`data-color="${swatch2.name}"`}></span>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div></li>`;
+var COLORS = word("colou?rs?|palettes?");
 var swatch = {
   name: "swatch",
   description: "Paint samples, with a scale of tones for each section",
   uses: ["tools"],
+  suits: [
+    {
+      by: "subject",
+      score: 96,
+      when: ({ title, links: links3 }) => COLORS.test(title) && links3 <= 300,
+      reason: "It is about colors, and each section becomes a scale of tones"
+    }
+  ],
   defaults: {
     color: "#e11d48",
     font: "inter",
@@ -42430,10 +42643,21 @@ var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item
 var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
 )}`;
+var DESIGN = word(
+  "(?<!(?:system|software|sliced|driven|level|game|hardware|chip|asic|api|database|material)[ -])design(?! patterns?)|designers?|typography|fonts?|icons?|logos?|illustrations?|ux|ui|svg|css"
+);
 var swiss = {
   name: "swiss",
   description: "A strict grid with heavy type and numbered sections",
   uses: ["read"],
+  suits: [
+    {
+      by: "subject",
+      score: 62,
+      when: ({ title }) => DESIGN.test(title),
+      reason: "It is about design, and this one is all grid and type"
+    }
+  ],
   defaults: {
     color: "#e00000",
     font: "archivo",
@@ -42480,10 +42704,31 @@ ${withMarkers && html8`<td class="marker-cell">${markerList(item)}</td>`}
 <td class="address">${item.host}</td>
 </tr>`;
 };
+var COMPARING = word("alternatives?|comparisons?|compared?|versus|vs");
 var table2 = {
   name: "table",
   description: "A table with sortable columns, for long lists",
   uses: ["long"],
+  suits: [
+    {
+      by: "subject",
+      score: 78,
+      when: hasPapers,
+      reason: "Most of it are papers, and a table is quick to scan and to sort"
+    },
+    {
+      by: "subject",
+      score: 74,
+      when: ({ title }) => COMPARING.test(title),
+      reason: "It is about alternatives, which are easy to compare in rows"
+    },
+    {
+      by: "shape",
+      score: 60,
+      when: ({ links: links3 }) => links3 > 60,
+      reason: ({ links: links3 }) => `It has ${links3} links, and rows with columns to sort are quick to scan`
+    }
+  ],
   defaults: {
     color: "#0f766e",
     font: "inter",
@@ -42541,10 +42786,22 @@ ${markerList(item)}
 </div>
 </li>`;
 var list13 = (group, site) => html8`<section id="${group.id}" ${group.children.length === 0 && html8`data-group`}>${isGrouped(site) && html8`<h2 data-level="${"#".repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html8`<ul>${group.items.map((item) => row12(item, site))}</ul>`}</section>`;
+var TERMINAL = word(
+  "terminals?|shell|bash|zsh|powershell|cli|command[- ]?line|tmux|n?vim\\d*|neovim|emacs|linux|unix|bsd|dotfiles|ric(?:es|ing)|termux|(?<!growth[ -])hacking|(?<!(?:growth|indie|for)[ -])hackers?(?![ -]news)|pentest\\w*|osint|malware|exploits?|exploitation|ctfs?|reversing|reverse engineering|red team\\w*|forensics?|sysadmin|git"
+);
+var COMMANDS = word("command[- ]line");
 var terminal = {
   name: "terminal",
   description: "A keyboard-driven list with a panel for the details",
   uses: ["long"],
+  suits: [
+    {
+      by: "subject",
+      score: 72,
+      when: ({ title, description: description2 }) => TERMINAL.test(title) || COMMANDS.test(description2),
+      reason: "Its visitors like the keyboard, and here it does everything"
+    }
+  ],
   defaults: {
     color: "#f59e0b",
     font: "jetbrains-mono",
@@ -42671,14 +42928,14 @@ var WORDS = {
   ...list14("ellipsis", "other miscellaneous misc more uncategorized")
 };
 function list14(icon2, words) {
-  return Object.fromEntries(words.split(" ").map((word) => [word, icon2]));
+  return Object.fromEntries(words.split(" ").map((word2) => [word2, icon2]));
 }
 var COMMON_ICONS = [...new Set(Object.values(WORDS))];
-var singular = (word) => word.replace(/ies$/, "y").replace(/([^s])s$/, "$1");
+var singular = (word2) => word2.replace(/ies$/, "y").replace(/([^s])s$/, "$1");
 function suggestIcon(title) {
   const words = title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  for (const word of words) {
-    for (const known of [word, singular(word)]) {
+  for (const word2 of words) {
+    for (const known of [word2, singular(word2)]) {
       if (Object.hasOwn(WORDS, known)) return WORDS[known];
     }
   }
@@ -42706,10 +42963,22 @@ var card4 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site
 <div class="card-top">${tile2}<button type="button" class="star" data-favorite data-js aria-pressed="false" aria-label="Favorite ${item.title}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg></button></div>
 <div class="card-text">${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div>
 </li>`;
+var TOOLS = word(
+  "tools?|toolbox|toolkits?|apps?|utilit(?:y|ies)|plugins?|extensions?|add-?ons|generators?|skills|mcp(?: servers?)?|services|integrations|workflows"
+);
+var ABOUT_TOOLS = /\b(?:list|collection|catalog|directory|set) of (?:[\w'/-]+ ){0,4}(?:tools|apps|applications|utilities|plugins|extensions|add-?ons|services|generators|servers)\b/i;
 var toolbox = {
   name: "toolbox",
   description: "A friendly catalog of tools, with an icon for each section",
   uses: ["tools"],
+  suits: [
+    {
+      by: "subject",
+      score: 66,
+      when: ({ title, description: description2 }) => TOOLS.test(title) || ABOUT_TOOLS.test(description2),
+      reason: "It is about tools, and each section gets an icon"
+    }
+  ],
   defaults: {
     color: "#15803d",
     font: "nunito",
@@ -42804,6 +43073,14 @@ var trail2 = {
   name: "trail",
   description: "A path to follow in order, for lists of things to learn",
   uses: ["learn"],
+  suits: [
+    {
+      by: "subject",
+      score: 90,
+      when: (list16) => isAboutLearning(list16) && list16.links <= 100,
+      reason: "It is about learning, and visitors can mark what they already did"
+    }
+  ],
   defaults: {
     color: "#c2410c",
     font: "nunito",
@@ -42901,6 +43178,8 @@ var wada = {
   name: "wada",
   description: "Vertical strips in a color combination by Sanzo Wada",
   uses: ["few"],
+  // Nothing in a list asks for it: it is for who wants it
+  suits: [],
   defaults: {
     color: "#f15a30",
     font: "plus-jakarta-sans",
@@ -43350,8 +43629,8 @@ init_html();
 var season_default2 = `.season,.season [data-of]{display:none}@media screen{:root[data-season]{position:relative;min-height:100%}[data-season] .season,[data-season=halloween] [data-of=halloween],[data-season=christmas] [data-of=christmas]{display:block}}.season{position:absolute;inset:0;z-index:2;color:var(--ink);overflow:clip;pointer-events:none}.season svg{display:block}.season-web{position:absolute;top:0;left:0;width:4.5rem;opacity:.35}.season-spider{position:absolute;top:0;left:4.25rem;width:.875rem;transform-origin:top;animation:season-swing 5s ease-in-out infinite alternate}.season-bats{position:absolute;top:.25rem;left:50%;width:8rem;transform:translate(-50%)}.season-end{position:absolute;right:clamp(.5rem,2vw,2rem);bottom:.25rem;display:flex;align-items:end}.season-pumpkin{width:4.5rem}.season-pumpkin+.season-pumpkin{width:3rem;margin-left:-.5rem}.season-tree{width:5rem}.season-ground{position:absolute;inset:auto 0 0;width:100%;height:1.25rem}.season-lights{height:1.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 2Q60 24 120 2Q180 24 240 2' fill='none' stroke='%2364748b' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='11' r='4' fill='%23ef4444'/%3E%3Ccircle cx='60' cy='14' r='4' fill='%2322c55e'/%3E%3Ccircle cx='92' cy='11' r='4' fill='%23facc15'/%3E%3Ccircle cx='148' cy='11' r='4' fill='%233b82f6'/%3E%3Ccircle cx='180' cy='14' r='4' fill='%23ef4444'/%3E%3Ccircle cx='212' cy='11' r='4' fill='%2322c55e'/%3E%3C/svg%3E") repeat-x}.season-snow{position:fixed;inset:0;overflow:clip}.season-snow i{--flake: light-dark(#8aa4c8, #ffffff);position:absolute;inset:-26rem 0 0;background:radial-gradient(circle at 12% 20%,var(--flake) 0 2px,transparent 3px),radial-gradient(circle at 48% 8%,var(--flake) 0 1.5px,transparent 2.5px),radial-gradient(circle at 78% 42%,var(--flake) 0 2.5px,transparent 3.5px),radial-gradient(circle at 30% 66%,var(--flake) 0 1.5px,transparent 2.5px),radial-gradient(circle at 92% 84%,var(--flake) 0 2px,transparent 3px);background-size:26rem 26rem;opacity:.7;animation:season-fall 22s linear infinite}@keyframes season-fall{to{transform:translateY(26rem)}}@keyframes season-swing{0%{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@media(max-width:40rem){.season-spider{display:none}.season-end{zoom:.75}}@media(prefers-reduced-motion:reduce){.season *{animation:none}}`;
 
 // src/season.ts
-var COLORS = { halloween: "#ea580c", christmas: "#15803d" };
-var SEASONS = Object.keys(COLORS);
+var COLORS2 = { halloween: "#ea580c", christmas: "#15803d" };
+var SEASONS = Object.keys(COLORS2);
 var colorVariables = (color2, { surfaces }) => [
   `--accent:${color2}`,
   `--on-accent:${textOn(color2)}`,
@@ -43395,7 +43674,7 @@ var christmas = html8`<div data-of="christmas">
 </div>`;
 var seasonScript = season_default;
 var seasonCss = (theme) => season_default2 + SEASONS.map(
-  (season) => `:root[data-season=${season}]{${colorVariables(COLORS[season], theme).join(";")}}`
+  (season) => `:root[data-season=${season}]{${colorVariables(COLORS2[season], theme).join(";")}}`
 ).join("");
 var seasonLayer = html8`<div class="season" aria-hidden="true">${halloween}${christmas}</div>`;
 

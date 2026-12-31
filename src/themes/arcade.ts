@@ -15,6 +15,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
+import { word } from './suits';
 import type { Theme } from './theme';
 
 const level = (index: number) => `LVL ${index + 1}`;
@@ -31,10 +32,22 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 			html`<section id="${child.id}" data-group><h3>${child.title}</h3>${list(child, site)}</section>`,
 	)}`;
 
+const GAMES = word(
+	'games?|gaming|gamedev|gameboy|gba|minecraft|roblox|pok[eé]mon|nintendo|playstation|xbox|steam|emulators?|emulation|roguelikes?|level design|godot|unity3?d?|privateservers?|chess',
+);
+
 export const arcade: Theme = {
 	name: 'arcade',
 	description: 'An 8-bit game where each section is a level',
 	uses: ['fun'],
+	suits: [
+		{
+			by: 'subject',
+			score: 84,
+			when: ({ title }) => GAMES.test(title),
+			reason: 'It is about games, and each section becomes a level of one',
+		},
+	],
 	defaults: {
 		color: '#ffd60a',
 		font: 'jetbrains-mono',

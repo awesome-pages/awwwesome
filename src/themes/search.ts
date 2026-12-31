@@ -108,6 +108,15 @@ export const search: Theme<SearchSettings> = {
 	name: 'search',
 	description: 'A search page with ranked results, for very long lists',
 	uses: ['long', 'tools'],
+	suits: [
+		{
+			by: 'need',
+			score: 100,
+			when: ({ links }) => links > 500,
+			reason: ({ links }) =>
+				`With ${links} links, it is faster to search than to scroll`,
+		},
+	],
 	defaults: {
 		color: '#0f766e',
 		font: 'inter',
