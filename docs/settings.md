@@ -186,6 +186,7 @@ theme:
 | Setting | What it does |
 | --- | --- |
 | `colors` | The colors of the whole page: `plum`, `green`, `blue` or `mono`. `plum` by default. With `color`, the buttons and the news have a color of your own |
+| `pattern` | What is behind the messages: `doodles`, small drawings of things of a list, or `none`. `doodles` by default |
 
 - Conversations with news come first, and their new links are at the end, after a line. Opening a conversation marks its links as read.
 - What each visitor has seen is kept in their browser, and nowhere else. The first visit has nothing to compare with, so it shows no news.

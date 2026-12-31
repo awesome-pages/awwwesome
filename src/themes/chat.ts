@@ -32,8 +32,12 @@ export const CHAT_COLORS = {
 } as const;
 export type ChatColors = keyof typeof CHAT_COLORS;
 
+/** What is behind the messages. The first one is the default */
+export const PATTERNS = ['doodles', 'none'] as const;
+
 export interface ChatSettings {
 	colors: ChatColors;
+	pattern: (typeof PATTERNS)[number];
 }
 
 /** Two letters for a section: "Getting started" is GS, and "Audio" is AU */
@@ -78,13 +82,14 @@ export const chat: Theme<ChatSettings> = {
 		colors: z
 			.enum(Object.keys(CHAT_COLORS) as [ChatColors, ...ChatColors[]])
 			.default('plum'),
+		pattern: z.enum(PATTERNS).default(PATTERNS[0]),
 	},
 	surfaces: { light: '#ffffff', dark: '#2a1e31' },
 	css,
-	render: (site, { colors, color }) => {
+	render: (site, { colors, color, pattern }) => {
 		// A color that the owner chose wins over the one of the set
 		const isOwn = color.toLowerCase() !== CHAT_COLORS.plum;
-		return html`<div class="chat" data-chat data-colors="${colors}"${isOwn && raw(' data-own-color')}>
+		return html`<div class="chat" data-chat data-colors="${colors}" data-pattern="${pattern}"${isOwn && raw(' data-own-color')}>
 <div class="list">
 <header>
 <h1>${site.title}</h1>

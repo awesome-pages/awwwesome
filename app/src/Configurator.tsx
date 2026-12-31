@@ -7,6 +7,7 @@ import {
 	type ChatColors,
 	FONT_NAMES,
 	PALETTES,
+	PATTERNS,
 	type Settings,
 	TILES,
 	themes,
@@ -172,6 +173,14 @@ export function Configurator({
 									},
 								})
 							}
+						/>
+					)}
+					{'pattern' in theme.extras && (
+						<Choice
+							label="Behind the messages"
+							names={PATTERNS}
+							value={draft.settings.pattern}
+							onChange={(name) => set('pattern', name)}
 						/>
 					)}
 					<Field label="Font">

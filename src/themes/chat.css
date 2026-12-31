@@ -343,11 +343,16 @@ h3 span {
 .line {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
 	margin: 1.5rem 0 1rem;
 	color: var(--accent-ink);
 	font-size: 0.875rem;
 	font-weight: 700;
+}
+.line span {
+	padding: 0.25rem 0.875rem;
+	background: var(--paper);
+	border: 1px solid currentColor;
+	border-radius: 1rem;
 }
 .line::before,
 .line::after {
@@ -394,6 +399,25 @@ h3 span {
 	gap: 0.75rem;
 	padding: 2rem 1rem;
 	text-align: center;
+}
+/* Things of a list: bookmarks, links, stars, books. It repeats without a seam,
+   and stays still while the messages move */
+main {
+	position: relative;
+}
+main > * {
+	position: relative;
+}
+[data-pattern="doodles"] main::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--ink);
+	opacity: 0.1;
+	mask:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='translate(34 38) rotate(-12)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(104 24) rotate(10)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(172 46)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(246 30) rotate(8)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(300 76)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(72 92) rotate(-8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(128 78)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(214 96) rotate(6)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(268 118)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(20 140) rotate(10)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(118 136) rotate(-6)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(174 148) rotate(12)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(-6 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(314 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(236 168)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(62 194) rotate(-14)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(94 168)' d='M0 0h.1'/%3E%3Cpath transform='translate(136 206) rotate(-10)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(194 204) rotate(20)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(274 222) rotate(14)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(20 236)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(90 250) rotate(40)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(212 256) rotate(8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(156 266) rotate(15)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(44 290) rotate(-10)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(276 284) rotate(-8)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(116 -14) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(116 306) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(180 -2) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(180 318) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(240 300)' d='M0 0h.1'/%3E%3Cpath transform='translate(-2 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(-2 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(204 18)' d='M0 0h.1'/%3E%3Cpath transform='translate(160 104)' d='M0 0h.1'/%3E%3C/svg%3E")
+		0 0 / 20rem;
+	pointer-events: none;
 }
 /* An app as tall as the screen. Without script, the page is one long talk */
 .js .chat {

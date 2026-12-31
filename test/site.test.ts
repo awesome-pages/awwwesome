@@ -786,7 +786,8 @@ describe('the chat theme', () => {
 		const chat = async (extras?: string) =>
 			(await open(undefined, extras)).querySelector<HTMLElement>('.chat')
 				?.dataset;
-		expect(await chat()).toMatchObject({ colors: 'plum' });
+		expect(await chat()).toMatchObject({ colors: 'plum', pattern: 'doodles' });
+		expect(await chat(', pattern: none')).toMatchObject({ pattern: 'none' });
 		expect(await chat(', colors: green')).not.toHaveProperty('ownColor');
 		expect(await chat(', colors: green, color: "#123456"')).toMatchObject({
 			colors: 'green',
