@@ -119,7 +119,7 @@ theme:
 
 - `color` is the hue of the first section. The others are equally apart from it.
 - After eight links, the tones of a section start again.
-- With `wada`, each link receives the closest color of the dictionary, and none is used twice in the first 159 links.
+- With `wada`, each link receives the closest color of the dictionary, and none is used twice in a list of up to 159 links.
 
 ## A page for your own links
 

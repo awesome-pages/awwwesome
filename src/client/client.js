@@ -113,8 +113,26 @@
 
 	const select = one('select[data-section-filter]');
 	const tabs = all('button[data-section-filter]');
+	// Only the markers that the section has. One that goes away is not chosen
+	// anymore, or else it would leave the page empty
+	const offerMarkers = () => {
+		const found = new Set(
+			items
+				.filter(({ sections }) => !section || sections.includes(section))
+				.flatMap((item) => item.markers),
+		);
+		for (const button of markers) {
+			const { marker } = button.dataset;
+			button.hidden = !found.has(marker);
+			if (button.hidden) chosen.delete(marker);
+		}
+		press(markers, (b) => chosen.has(b.dataset.marker));
+		const group = markers[0]?.parentElement;
+		if (group) group.hidden = found.size === 0;
+	};
 	const showSection = (id) => {
 		section = id;
+		offerMarkers();
 		if (select) select.value = id;
 		press(tabs, (tab) => tab.value === id);
 		update();

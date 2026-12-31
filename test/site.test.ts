@@ -33,6 +33,16 @@ A list of <b>things</b>
 const SOURCE = 'github:owner/list@HEAD:README.md';
 const MARKERS = 'read:\n  markers: { "🔓": Open source, "💰": Paid }\n';
 
+const OFFER = `# L
+## One
+- [A](https://a.dev) - Text. 🔓
+- [B](https://b.dev) - Text.
+## Two
+- [C](https://c.dev) - Text. 💰
+## Three
+- [D](https://d.dev) - Text.
+`;
+
 const page = async (yaml = '', list = LIST) => {
 	const { html } = await renderSite(list, readConfig(yaml), SOURCE);
 	return new JSDOM(html, {
@@ -572,6 +582,34 @@ describe('the toolbox theme', () => {
 	});
 });
 
+it.each(['swatch', 'toolbox'])(
+	'should only offer the markers of the chosen section in %s',
+	async (name) => {
+		const document = await page(`${MARKERS}theme: { name: ${name} }`, OFFER);
+		const press = (selector: string) =>
+			document.querySelector<HTMLElement>(selector)?.click();
+		const offered = () =>
+			[...document.querySelectorAll<HTMLElement>('[data-marker]')]
+				.filter((button) => !button.closest('[hidden]'))
+				.map(({ textContent }) => textContent);
+		expect(offered()).toEqual(['🔓 Open source', '💰 Paid']);
+
+		press('[data-marker="1"]');
+		press('[data-section-filter][value=one]');
+		expect(offered()).toEqual(['🔓 Open source']);
+		// "Paid" was chosen, and there is none here
+		expect(names(document)).toEqual(['A', 'B']);
+
+		press('[data-section-filter][value=three]');
+		expect(offered()).toEqual([]);
+		expect(names(document)).toEqual(['D']);
+
+		press('[data-section-filter][value=""]');
+		expect(offered()).toEqual(['🔓 Open source', '💰 Paid']);
+		expect(names(document)).toEqual(['A', 'B', 'C', 'D']);
+	},
+);
+
 it('should convert colors from and to OKLCH', () => {
 	const [l, a, b] = toOklab('#15803d');
 	expect(l).toBeCloseTo(0.5273, 3);
@@ -632,11 +670,15 @@ describe('the swatch theme', () => {
 		expect(items.map(nameOf)).not.toContain(undefined);
 	});
 
-	it('should start again after the last color of Sanzo Wada', async () => {
-		const document = await page(swatch(', palette: wada'), list(170));
+	it('should repeat colors only far from each other in a long list', async () => {
+		const colors = samples(
+			await page(swatch(', palette: wada'), list(...Array(10).fill(24))),
+		);
 
-		expect(samples(document)).toHaveLength(170);
-		expect(samples(document)).not.toContain('undefined');
+		expect(colors).toHaveLength(240);
+		for (let start = 0; start < colors.length; start += 8) {
+			expect(new Set(colors.slice(start, start + 8)).size).toBe(8);
+		}
 	});
 
 	it('should not find a link by the name of its color', async () => {

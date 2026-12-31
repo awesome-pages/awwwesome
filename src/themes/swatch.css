@@ -49,6 +49,7 @@ h1 {
 .count,
 .number,
 .code {
+	flex: none;
 	color: var(--soft);
 	font-family: var(--mono);
 	font-size: 0.75rem;
@@ -140,6 +141,9 @@ h1 {
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.25em;
+}
+.number {
+	white-space: nowrap;
 }
 .filters {
 	display: flex;

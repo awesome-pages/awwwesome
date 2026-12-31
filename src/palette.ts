@@ -69,12 +69,13 @@ export const calculatedPalette = (sizes: number[], color: string): Sample[][] =>
 
 /**
  * The closest color of the dictionary to each calculated one. None is used
- * twice before all of them are used once.
+ * twice, unless the list is longer than the dictionary: then only the tones
+ * that are together are different, so that each scale keeps its hue.
  */
 export function wadaPalette(sizes: number[], color: string): Sample[][] {
-	let free = [...WADA];
-	const take = (target: Oklch) => {
-		if (free.length === 0) free = [...WADA];
+	const isLong = sizes.reduce((sum, size) => sum + size, 0) > WADA.length;
+	const shared = [...WADA];
+	const take = (target: Oklch, free: typeof WADA) => {
 		const [l, a, b] = toOklab(fromOklch(target));
 		// A wrong hue is more noticeable in a scale than a wrong lightness
 		const distance = ({ lab }: (typeof WADA)[number]) =>
@@ -87,12 +88,16 @@ export function wadaPalette(sizes: number[], color: string): Sample[][] {
 	};
 
 	const scales = targets(sizes, color);
-	const chosen = scales.map((): (typeof WADA)[number][] => []);
+	const chosen = scales.map((): typeof WADA => []);
+	const own = scales.map((): typeof WADA => []);
 	// One for each scale at a time, so that the last ones also have good colors
 	for (let index = 0; index < Math.max(0, ...sizes); index++) {
 		scales.forEach((scale, place) => {
 			const target = scale[index];
-			if (target) chosen[place]?.push(take(target));
+			if (!target) return;
+			if (index % TONES === 0) own[place] = [...WADA];
+			const free = isLong ? own[place] : shared;
+			if (free) chosen[place]?.push(take(target, free));
 		});
 	}
 	return chosen.map((scale) => {
@@ -109,5 +114,5 @@ export function wadaPalette(sizes: number[], color: string): Sample[][] {
 /** The one that stands for its scale where there is room for a single color. */
 export const mostVivid = (scale: Sample[]): Sample | undefined => {
 	const chroma = ({ color }: Sample) => Math.hypot(...toOklab(color).slice(1));
-	return [...scale].sort((a, b) => chroma(b) - chroma(a))[0];
+	return scale.slice(0, TONES).sort((a, b) => chroma(b) - chroma(a))[0];
 };
