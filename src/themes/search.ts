@@ -71,6 +71,11 @@ export function splitLinks(item: Item): {
 	};
 }
 
+// The script comes after all the links, and the first page would show until
+// then. These two run while the page arrives, when its address has a search
+const EARLY_PAGE = `if(location.hash.length>1)document.currentScript.parentElement.dataset.page='results'`;
+const EARLY_WORDS = `document.querySelector('[data-search]').value=new URLSearchParams(location.hash.slice(1)).get('q')??''`;
+
 const amount = (value: number) => value.toLocaleString('en');
 
 const initial = (title: string) =>
@@ -136,12 +141,13 @@ export const search: Theme<SearchSettings> = {
 
 		const total = amount(site.items.length);
 		const others = shelves.filter((shelf) => !first.has(shelf));
-		return html`<div class="finder" data-finder data-page="home">
+		return html`<div class="finder" data-finder data-page="home"><script>${raw(EARLY_PAGE)}</script>
 <header>
 <h1><a href="#" data-home>${site.title}</a></h1>
 <form role="search" data-form data-js><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M9 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm4 9.5 4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><input type="search" data-search placeholder="Search ${total} links" aria-label="Search links" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit">Search</button></form>
 <div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
 </header>
+<script>${raw(EARLY_WORDS)}</script>
 <main>
 <section class="home" data-on="home">
 ${site.description && html`<p class="about">${site.description}</p>`}

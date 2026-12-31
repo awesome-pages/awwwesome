@@ -231,6 +231,7 @@
 
 	const draw = () => {
 		finder.dataset.page = isHome ? 'home' : 'results';
+		finder.dataset.ready = '';
 		const words = wordsOf(typed);
 		const counts = shelves
 			.map((each) => ({ ...each, count: countIn(each.id) }))

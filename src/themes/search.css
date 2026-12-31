@@ -299,6 +299,10 @@ summary {
 	font-size: 0.9375rem;
 	overflow-wrap: anywhere;
 }
+/* Before the script, it would say how many links the whole list has */
+.js [data-finder]:not([data-ready]) .column {
+	visibility: hidden;
+}
 /* It receives the focus only to be read aloud */
 .status:focus-visible {
 	outline: none;

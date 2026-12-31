@@ -890,6 +890,26 @@ describe('the search theme', () => {
 		);
 	});
 
+	it('should not show the first page before the results', async () => {
+		const { html } = await renderSite(
+			SOFTWARE,
+			readConfig('theme: { name: search }'),
+			SOURCE,
+		);
+		// As when only the start of the page has arrived
+		const start = html.slice(0, html.indexOf('<main>'));
+		const { document } = new JSDOM(start, {
+			runScripts: 'dangerously',
+			url: 'https://owner.github.io/list/#q=photo',
+		}).window;
+		expect(
+			document.querySelector<HTMLElement>('[data-finder]')?.dataset.page,
+		).toBe('results');
+		expect(
+			document.querySelector<HTMLInputElement>('[data-search]')?.value,
+		).toBe('photo');
+	});
+
 	it('should open a section, and go back to the start', async () => {
 		const { window, shown, click, view } = await open();
 		click('[data-shelf="Photos"]');
