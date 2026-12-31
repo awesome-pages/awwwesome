@@ -14,6 +14,7 @@ import {
 import { draftToYaml, startDraft } from '../app/src/draft';
 import { applyExample, countOf, EXAMPLES } from '../app/src/examples';
 import { addressToAdd, siteAddress } from '../app/src/github';
+import { entriesOf, type Shelf, shelvesFor } from '../app/src/library';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
 import { suggestThemes } from '../app/src/suggest';
 import {
@@ -545,6 +546,37 @@ describe('suggestions', () => {
 			suggest('Things', 90, sections, hidden).map(({ theme }) => theme);
 		expect(names()).toContain('guide');
 		expect(names(['License'])[0]).not.toBe('guide');
+	});
+});
+
+describe('library of themes', () => {
+	const suggestions = [
+		{ theme: 'table', reason: 'It is long' },
+		{ theme: 'arcade', reason: 'It is about games' },
+	];
+	const names = (...[shelf, search]: [Shelf, string?]) =>
+		entriesOf(shelf, suggestions, search).map(({ name }) => name);
+
+	it('should have the suggested themes in order, with the reasons', () => {
+		expect(entriesOf('suggested', suggestions)).toEqual([
+			{ name: 'table', about: 'It is long' },
+			{ name: 'arcade', about: 'It is about games' },
+		]);
+	});
+
+	it('should find themes by use and by words', () => {
+		expect(names('all')).toHaveLength(themes.length);
+		expect(names('learn')).toContain('trail');
+		expect(names('learn')).not.toContain('table');
+		expect(names('all', 'Periodic table')).toEqual(['elements']);
+		expect(names('all', 'nothing like this')).toEqual([]);
+	});
+
+	it('should say how many themes each part has', () => {
+		for (const { shelf, amount } of shelvesFor(suggestions)) {
+			expect(amount).toBe(names(shelf).length);
+			expect(amount).toBeGreaterThan(0);
+		}
 	});
 });
 
