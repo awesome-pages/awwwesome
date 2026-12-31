@@ -65,6 +65,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `trail` | A path to follow in order, for lists of things to learn. See [A path to learn](#a-path-to-learn) |
 | `roadmap` | A whole subject as a diagram, for lists with subsections. See [A subject at a glance](#a-subject-at-a-glance) |
 | `chat` | Conversations with messages, which show what is new. See [What is new, as messages](#what-is-new-as-messages) |
+| `search` | A search page with ranked results, for very long lists. See [A search page](#a-search-page) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -79,7 +80,7 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples), [`chat`](#what-is-new-as-messages) and [`profile`](#a-page-for-your-own-links).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples), [`chat`](#what-is-new-as-messages), [`search`](#a-search-page) and [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
 
@@ -196,6 +197,21 @@ theme:
 - When a link changes of address, it is new again.
 - Icons and images are downloaded when the site is generated, so visitors make no requests to other websites. It takes longer to generate, and the preview of the configurator does not have them. The images are the ones that each page has for when somebody shares it (`og:image`), so check that you can show them.
 - Each image is only loaded when the visitor gets near it. Images that are small, narrow or over 500 KB are left out, and so are the cards that GitHub draws for repositories without an image. Another link of the conversation gets the place.
+
+## A search page
+
+The `search` theme is for lists with hundreds or thousands of links. The first page only asks what the visitor wants, and the results come 20 at a time.
+
+```yaml
+theme:
+  name: search
+  favicons: true
+```
+
+- A word in the name of a link counts more than one in its description. Each result says its section, and links such as "(Demo, Source Code)" at the end of a description have a line of their own.
+- The sections are tabs with the number of results in each. When one section has more than half of the list, the ones inside it are used instead.
+- The search, the section and the page are in the address, so visitors can share what they found and go back.
+- `favicons` gives each result the icon of its website, or the picture of who owns the repository in GitHub. They are downloaded when the site is generated, which takes some minutes in a very long list. Without it, each result has an initial.
 
 ## A page for your own links
 

@@ -497,6 +497,7 @@ describe('suggestions', () => {
 		expect(first('Awesome List Tools', 60)).toBe('toolbox');
 		expect(first('Awesome Colors', 60)).toBe('swatch');
 		expect(first('Awesome Newsletters', 373)).toBe('chat');
+		expect(first('Awesome Tools', 1339)).toBe('search');
 		expect(first('My links', 6)).toBe('profile');
 		expect(first('Books for tool makers', 400)).toBe('newspaper');
 		// Part of a word is not the word

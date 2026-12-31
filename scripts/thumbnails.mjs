@@ -15,7 +15,10 @@ for (const { name } of themes) {
 	// Made for a few links, and not for a list
 	const example = name === 'profile' ? 'profile' : 'awesome-list-tools';
 	build(`examples/${example}`, '-r', REPOSITORY, '-t', name, '-o', out);
-	takePicture(out, `app/public/themes/${name}.jpg`, 640, 400);
+	takePicture(out, `app/public/themes/${name}.jpg`, 640, 400, {
+		// Its first page only has the search
+		place: name === 'search' ? '#q=list' : '',
+	});
 	console.log(name);
 }
 await rm(folder, { recursive: true, force: true });

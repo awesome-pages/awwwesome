@@ -12,6 +12,8 @@ export interface Example {
 	hide?: string[];
 	/** Of the theme, when its defaults are not enough */
 	settings?: Record<string, unknown>;
+	/** End of the address for its picture, when the first page says little */
+	place?: string;
 	/** Only for lists that are really published with awwwesome */
 	site?: string;
 }
@@ -160,6 +162,14 @@ export const EXAMPLES: Example[] = [
 		theme: 'chat',
 		title: 'Awesome Newsletters',
 		description: 'The best newsletters about development',
+	},
+	{
+		repository: 'awesome-selfhosted/awesome-selfhosted',
+		theme: 'search',
+		title: 'Awesome Selfhosted',
+		description: 'Free software to host on your own servers',
+		hide: ['List of Licenses', 'External Links'],
+		place: '#q=photo',
 	},
 	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',

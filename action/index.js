@@ -73,7 +73,7 @@ var require_format = __commonJS({
         return format2.apply(null, [fmt].concat(replacements));
       }
       function format2(fmt) {
-        var argIndex = 1, args = [].slice.call(arguments), i = 0, n = fmt.length, result = "", c, escaped = false, arg, tmp, leadingZero = false, precision, nextArg = function() {
+        var argIndex = 1, args = [].slice.call(arguments), i = 0, n = fmt.length, result2 = "", c, escaped = false, arg, tmp, leadingZero = false, precision, nextArg = function() {
           return args[argIndex++];
         }, slurpNumber = function() {
           var digits = "";
@@ -100,48 +100,48 @@ var require_format = __commonJS({
             precision = slurpNumber();
             switch (c) {
               case "b":
-                result += parseInt(nextArg(), 10).toString(2);
+                result2 += parseInt(nextArg(), 10).toString(2);
                 break;
               case "c":
                 arg = nextArg();
                 if (typeof arg === "string" || arg instanceof String)
-                  result += arg;
+                  result2 += arg;
                 else
-                  result += String.fromCharCode(parseInt(arg, 10));
+                  result2 += String.fromCharCode(parseInt(arg, 10));
                 break;
               case "d":
-                result += parseInt(nextArg(), 10);
+                result2 += parseInt(nextArg(), 10);
                 break;
               case "f":
                 tmp = String(parseFloat(nextArg()).toFixed(precision || 6));
-                result += leadingZero ? tmp : tmp.replace(/^0/, "");
+                result2 += leadingZero ? tmp : tmp.replace(/^0/, "");
                 break;
               case "j":
-                result += JSON.stringify(nextArg());
+                result2 += JSON.stringify(nextArg());
                 break;
               case "o":
-                result += "0" + parseInt(nextArg(), 10).toString(8);
+                result2 += "0" + parseInt(nextArg(), 10).toString(8);
                 break;
               case "s":
-                result += nextArg();
+                result2 += nextArg();
                 break;
               case "x":
-                result += "0x" + parseInt(nextArg(), 10).toString(16);
+                result2 += "0x" + parseInt(nextArg(), 10).toString(16);
                 break;
               case "X":
-                result += "0x" + parseInt(nextArg(), 10).toString(16).toUpperCase();
+                result2 += "0x" + parseInt(nextArg(), 10).toString(16).toUpperCase();
                 break;
               default:
-                result += c;
+                result2 += c;
                 break;
             }
           } else if (c === "%") {
             escaped = true;
           } else {
-            result += c;
+            result2 += c;
           }
         }
-        return result;
+        return result2;
       }
     })();
   }
@@ -4171,12 +4171,12 @@ var require_util_map_includes = __commonJS({
   "node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/compose/util-map-includes.js"(exports) {
     "use strict";
     var identity = require_identity();
-    function mapIncludes(ctx, items, search3) {
+    function mapIncludes(ctx, items, search4) {
       const { uniqueKeys } = ctx.options;
       if (uniqueKeys === false)
         return false;
       const isEqual = typeof uniqueKeys === "function" ? uniqueKeys : (a, b) => a === b || identity.isScalar(a) && identity.isScalar(b) && a.value === b.value;
-      return items.some((pair) => isEqual(pair.key, search3));
+      return items.some((pair) => isEqual(pair.key, search4));
     }
     exports.mapIncludes = mapIncludes;
   }
@@ -8135,8 +8135,8 @@ function isIterator(val) {
 function promisify(fn) {
   return function(...args) {
     return new Promise((resolve2, reject2) => {
-      fn(...args, (err, result) => {
-        err ? reject2(err) : resolve2(result);
+      fn(...args, (err, result2) => {
+        err ? reject2(err) : resolve2(result2);
       });
     });
   };
@@ -8404,8 +8404,8 @@ function __awaiter(thisArg, _arguments, P, generator) {
         reject2(e);
       }
     }
-    function step(result) {
-      result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
+    function step(result2) {
+      result2.done ? resolve2(result2.value) : adopt(result2.value).then(fulfilled, rejected);
     }
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
@@ -9418,13 +9418,13 @@ function* filter(include, arr, property, expected) {
   arr = toArray(arr);
   this.context.memoryLimit.use(arr.length);
   const token = new Tokenizer(stringify3(property)).readScopeValue();
-  const result = [];
+  const result2 = [];
   for (const item of arr) {
     const value2 = yield evalToken(token, this.context.spawn(item));
     if ((yield matches.call(this, value2, expected)) === include)
-      result.push(item);
+      result2.push(item);
   }
-  return result;
+  return result2;
 }
 function* filter_exp(include, arr, itemName, exp) {
   const filtered = [];
@@ -9480,7 +9480,7 @@ function* group_by_exp(arr, itemName, exp) {
   }
   return [...map4.entries()].map(([name, items]) => ({ name, items }));
 }
-function* search2(arr, property, expected) {
+function* search3(arr, property, expected) {
   const token = new Tokenizer(stringify3(property)).readScopeValue();
   const array = toArray(arr);
   for (let index2 = 0; index2 < array.length; index2++) {
@@ -9501,28 +9501,28 @@ function* search_exp(arr, itemName, exp) {
   }
 }
 function* has(arr, property, expected) {
-  const result = yield* search2.call(this, arr, property, expected);
-  return !!result;
+  const result2 = yield* search3.call(this, arr, property, expected);
+  return !!result2;
 }
 function* has_exp(arr, itemName, exp) {
-  const result = yield* search_exp.call(this, arr, itemName, exp);
-  return !!result;
+  const result2 = yield* search_exp.call(this, arr, itemName, exp);
+  return !!result2;
 }
 function* find_index(arr, property, expected) {
-  const result = yield* search2.call(this, arr, property, expected);
-  return result ? result[0] : void 0;
+  const result2 = yield* search3.call(this, arr, property, expected);
+  return result2 ? result2[0] : void 0;
 }
 function* find_index_exp(arr, itemName, exp) {
-  const result = yield* search_exp.call(this, arr, itemName, exp);
-  return result ? result[0] : void 0;
+  const result2 = yield* search_exp.call(this, arr, itemName, exp);
+  return result2 ? result2[0] : void 0;
 }
 function* find2(arr, property, expected) {
-  const result = yield* search2.call(this, arr, property, expected);
-  return result ? result[1] : void 0;
+  const result2 = yield* search3.call(this, arr, property, expected);
+  return result2 ? result2[1] : void 0;
 }
 function* find_exp(arr, itemName, exp) {
-  const result = yield* search_exp.call(this, arr, itemName, exp);
-  return result ? result[1] : void 0;
+  const result2 = yield* search_exp.call(this, arr, itemName, exp);
+  return result2 ? result2[1] : void 0;
 }
 function* uniq(arr, property) {
   var _a;
@@ -10684,9 +10684,9 @@ var init_liquid_node = __esm({
       }
     };
     FilteredValueToken = class extends Token {
-      constructor(initial, filters2, input, begin, end, file) {
+      constructor(initial2, filters2, input, begin, end, file) {
         super(TokenKind.FilteredValue, input, begin, end, file);
-        this.initial = initial;
+        this.initial = initial2;
         this.filters = filters2;
         this.input = input;
         this.begin = begin;
@@ -10778,10 +10778,10 @@ var init_liquid_node = __esm({
           return evalToken(this.postfix[0], ctx, lenient);
         const operands = [];
         for (let i = 0; i < this.postfix.length; i++) {
-          const result = this.step(this.postfix[i], operands, ctx, lenient);
-          if (isPromise(result) || isIterator(result))
-            return this.resume(result, operands, i + 1, ctx, lenient);
-          operands.push(result);
+          const result2 = this.step(this.postfix[i], operands, ctx, lenient);
+          if (isPromise(result2) || isIterator(result2))
+            return this.resume(result2, operands, i + 1, ctx, lenient);
+          operands.push(result2);
         }
         return operands[0];
       }
@@ -11093,10 +11093,10 @@ var init_liquid_node = __esm({
       }
       readFilteredValue() {
         const begin = this.p;
-        const initial = this.readExpression();
-        this.assert(initial.valid(), `invalid value expression: ${this.snapshot()}`);
+        const initial2 = this.readExpression();
+        this.assert(initial2.valid(), `invalid value expression: ${this.snapshot()}`);
         const filters2 = this.readFilters();
-        return new FilteredValueToken(initial, filters2, this.input, begin, this.p, this.file);
+        return new FilteredValueToken(initial2, filters2, this.input, begin, this.p, this.file);
       }
       readFilters() {
         const filters2 = [];
@@ -11419,12 +11419,12 @@ var init_liquid_node = __esm({
           return new RangeToken(this.input, begin, this.p, lhs, rhs, this.file);
         }
         if (this.groupedExpressions) {
-          const initial = new Expression([lhs, ...this.readExpressionTokens()]);
-          this.assert(initial.valid(), () => `invalid value expression: ${this.snapshot()}`);
+          const initial2 = new Expression([lhs, ...this.readExpressionTokens()]);
+          this.assert(initial2.valid(), () => `invalid value expression: ${this.snapshot()}`);
           const filters2 = this.readFilters();
           this.skipBlank();
           this.assert(this.read() === ")", "unbalanced parentheses");
-          return new FilteredValueToken(initial, filters2, this.input, begin, this.p, this.file);
+          return new FilteredValueToken(initial2, filters2, this.input, begin, this.p, this.file);
         }
         throw this.error("invalid range syntax");
       }
@@ -13447,14 +13447,14 @@ function visitParents(tree, test, visitor, reverse2) {
     }
     return visit2;
     function visit2() {
-      let result = empty;
+      let result2 = empty;
       let subresult;
       let offset2;
       let grandparents;
       if (!test || is2(node2, index2, parents[parents.length - 1] || void 0)) {
-        result = toResult(visitor(node2, parents));
-        if (result[0] === EXIT) {
-          return result;
+        result2 = toResult(visitor(node2, parents));
+        if (result2[0] === EXIT) {
+          return result2;
         }
       }
       if ("children" in node2 && node2.children) {
@@ -13462,7 +13462,7 @@ function visitParents(tree, test, visitor, reverse2) {
           /** @type {UnistParent} */
           node2
         );
-        if (nodeAsParent.children && result[0] !== SKIP) {
+        if (nodeAsParent.children && result2[0] !== SKIP) {
           offset2 = (reverse2 ? nodeAsParent.children.length : -1) + step;
           grandparents = parents.concat(nodeAsParent);
           while (offset2 > -1 && offset2 < nodeAsParent.children.length) {
@@ -13475,7 +13475,7 @@ function visitParents(tree, test, visitor, reverse2) {
           }
         }
       }
-      return result;
+      return result2;
     }
   }
 }
@@ -15570,7 +15570,7 @@ function serializeAttribute(state, key2, value2) {
   const x = state.settings.allowParseErrors && state.schema.space === "html" ? 0 : 1;
   const y = state.settings.allowDangerousCharacters ? 0 : 1;
   let quote = state.quote;
-  let result;
+  let result2;
   if (info.overloadedBoolean && (value2 === info.attribute || value2 === "")) {
     value2 = true;
   } else if ((info.boolean || info.overloadedBoolean) && (typeof value2 !== "string" || value2 === info.attribute || value2 === "")) {
@@ -15592,7 +15592,7 @@ function serializeAttribute(state, key2, value2) {
   }) : String(value2);
   if (state.settings.collapseEmptyAttributes && !value2) return name;
   if (state.settings.preferUnquoted) {
-    result = stringifyEntities(
+    result2 = stringifyEntities(
       value2,
       Object.assign({}, state.settings.characterReferences, {
         attribute: true,
@@ -15600,11 +15600,11 @@ function serializeAttribute(state, key2, value2) {
       })
     );
   }
-  if (result !== value2) {
+  if (result2 !== value2) {
     if (state.settings.quoteSmart && ccount(value2, quote) > ccount(value2, state.alternative)) {
       quote = state.alternative;
     }
-    result = quote + stringifyEntities(
+    result2 = quote + stringifyEntities(
       value2,
       Object.assign({}, state.settings.characterReferences, {
         // Always encode without parse errors in non-HTML.
@@ -15613,7 +15613,7 @@ function serializeAttribute(state, key2, value2) {
       })
     ) + quote;
   }
-  return name + (result ? "=" + result : result);
+  return name + (result2 ? "=" + result2 : result2);
 }
 
 // ../parser/node_modules/.pnpm/hast-util-to-html@9.0.5/node_modules/hast-util-to-html/lib/handle/text.js
@@ -15712,21 +15712,21 @@ function all(parent) {
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/blockquote.js
 function blockquote(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "blockquote",
     properties: {},
     children: state.wrap(state.all(node2), true)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/break.js
 function hardBreak(state, node2) {
-  const result = { type: "element", tagName: "br", properties: {}, children: [] };
-  state.patch(node2, result);
-  return [state.applyData(node2, result), { type: "text", value: "\n" }];
+  const result2 = { type: "element", tagName: "br", properties: {}, children: [] };
+  state.patch(node2, result2);
+  return [state.applyData(node2, result2), { type: "text", value: "\n" }];
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/code.js
@@ -15736,44 +15736,44 @@ function code(state, node2) {
   if (node2.lang) {
     properties.className = ["language-" + node2.lang];
   }
-  let result = {
+  let result2 = {
     type: "element",
     tagName: "code",
     properties,
     children: [{ type: "text", value: value2 }]
   };
   if (node2.meta) {
-    result.data = { meta: node2.meta };
+    result2.data = { meta: node2.meta };
   }
-  state.patch(node2, result);
-  result = state.applyData(node2, result);
-  result = { type: "element", tagName: "pre", properties: {}, children: [result] };
-  state.patch(node2, result);
-  return result;
+  state.patch(node2, result2);
+  result2 = state.applyData(node2, result2);
+  result2 = { type: "element", tagName: "pre", properties: {}, children: [result2] };
+  state.patch(node2, result2);
+  return result2;
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/delete.js
 function strikethrough(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "del",
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/emphasis.js
 function emphasis(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "em",
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/micromark-util-character@2.1.1/node_modules/micromark-util-character/index.js
@@ -15810,7 +15810,7 @@ function regexCheck(regex) {
 
 // ../parser/node_modules/.pnpm/micromark-util-sanitize-uri@2.0.1/node_modules/micromark-util-sanitize-uri/index.js
 function normalizeUri(value2) {
-  const result = [];
+  const result2 = [];
   let index2 = -1;
   let start = 0;
   let skip = 0;
@@ -15835,7 +15835,7 @@ function normalizeUri(value2) {
       replace3 = String.fromCharCode(code4);
     }
     if (replace3) {
-      result.push(value2.slice(start, index2), encodeURIComponent(replace3));
+      result2.push(value2.slice(start, index2), encodeURIComponent(replace3));
       start = index2 + skip + 1;
       replace3 = "";
     }
@@ -15844,7 +15844,7 @@ function normalizeUri(value2) {
       skip = 0;
     }
   }
-  return result.join("") + value2.slice(start);
+  return result2.join("") + value2.slice(start);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/footnote-reference.js
@@ -15888,22 +15888,22 @@ function footnoteReference(state, node2) {
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/heading.js
 function heading(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "h" + node2.depth,
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/html.js
 function html5(state, node2) {
   if (state.options.allowDangerousHtml) {
-    const result = { type: "raw", value: node2.value };
-    state.patch(node2, result);
-    return state.applyData(node2, result);
+    const result2 = { type: "raw", value: node2.value };
+    state.patch(node2, result2);
+    return state.applyData(node2, result2);
   }
   return void 0;
 }
@@ -15947,9 +15947,9 @@ function imageReference(state, node2) {
   if (definition3.title !== null && definition3.title !== void 0) {
     properties.title = definition3.title;
   }
-  const result = { type: "element", tagName: "img", properties, children: [] };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  const result2 = { type: "element", tagName: "img", properties, children: [] };
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/image.js
@@ -15961,23 +15961,23 @@ function image(state, node2) {
   if (node2.title !== null && node2.title !== void 0) {
     properties.title = node2.title;
   }
-  const result = { type: "element", tagName: "img", properties, children: [] };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  const result2 = { type: "element", tagName: "img", properties, children: [] };
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/inline-code.js
 function inlineCode(state, node2) {
   const text8 = { type: "text", value: node2.value.replace(/\r?\n|\r/g, " ") };
   state.patch(node2, text8);
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "code",
     properties: {},
     children: [text8]
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/link-reference.js
@@ -15991,14 +15991,14 @@ function linkReference(state, node2) {
   if (definition3.title !== null && definition3.title !== void 0) {
     properties.title = definition3.title;
   }
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "a",
     properties,
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/link.js
@@ -16007,14 +16007,14 @@ function link(state, node2) {
   if (node2.title !== null && node2.title !== void 0) {
     properties.title = node2.title;
   }
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "a",
     properties,
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/list-item.js
@@ -16059,9 +16059,9 @@ function listItem(state, node2, parent) {
   if (tail && (loose || tail.type !== "element" || tail.tagName !== "p")) {
     children.push({ type: "text", value: "\n" });
   }
-  const result = { type: "element", tagName: "li", properties, children };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  const result2 = { type: "element", tagName: "li", properties, children };
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 function listLoose(node2) {
   let loose = false;
@@ -16095,45 +16095,45 @@ function list(state, node2) {
       break;
     }
   }
-  const result = {
+  const result2 = {
     type: "element",
     tagName: node2.ordered ? "ol" : "ul",
     properties,
     children: state.wrap(results, true)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/paragraph.js
 function paragraph(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "p",
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/root.js
 function root2(state, node2) {
-  const result = { type: "root", children: state.wrap(state.all(node2)) };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  const result2 = { type: "root", children: state.wrap(state.all(node2)) };
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/strong.js
 function strong(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "strong",
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/unist-util-position@5.0.0/node_modules/unist-util-position/lib/index.js
@@ -16187,14 +16187,14 @@ function table(state, node2) {
     if (start && end) body3.position = { start, end };
     tableContent.push(body3);
   }
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "table",
     properties: {},
     children: state.wrap(tableContent, true)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/table-row.js
@@ -16213,35 +16213,35 @@ function tableRow(state, node2, parent) {
     if (alignValue) {
       properties.align = alignValue;
     }
-    let result2 = { type: "element", tagName, properties, children: [] };
+    let result3 = { type: "element", tagName, properties, children: [] };
     if (cell) {
-      result2.children = state.all(cell);
-      state.patch(cell, result2);
-      result2 = state.applyData(cell, result2);
+      result3.children = state.all(cell);
+      state.patch(cell, result3);
+      result3 = state.applyData(cell, result3);
     }
-    cells2.push(result2);
+    cells2.push(result3);
   }
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "tr",
     properties: {},
     children: state.wrap(cells2, true)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/table-cell.js
 function tableCell(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "td",
     // Assume body cell.
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/trim-lines@3.0.1/node_modules/trim-lines/index.js
@@ -16249,8 +16249,8 @@ var tab = 9;
 var space = 32;
 function trimLines(value2) {
   const source = String(value2);
-  const search3 = /\r?\n|\r/g;
-  let match = search3.exec(source);
+  const search4 = /\r?\n|\r/g;
+  let match = search4.exec(source);
   let last2 = 0;
   const lines = [];
   while (match) {
@@ -16259,7 +16259,7 @@ function trimLines(value2) {
       match[0]
     );
     last2 = match.index + match[0].length;
-    match = search3.exec(source);
+    match = search4.exec(source);
   }
   lines.push(trimLine(source.slice(last2), last2 > 0, false));
   return lines.join("");
@@ -16286,21 +16286,21 @@ function trimLine(value2, start, end) {
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/text.js
 function text2(state, node2) {
-  const result = { type: "text", value: trimLines(String(node2.value)) };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  const result2 = { type: "text", value: trimLines(String(node2.value)) };
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/thematic-break.js
 function thematicBreak(state, node2) {
-  const result = {
+  const result2 = {
     type: "element",
     tagName: "hr",
     properties: {},
     children: []
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/index.js
@@ -16561,16 +16561,16 @@ var esm_default = typeof structuredClone === "function" ? (
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/footer.js
 function defaultFootnoteBackContent(_, rereferenceIndex) {
-  const result = [{ type: "text", value: "\u21A9" }];
+  const result2 = [{ type: "text", value: "\u21A9" }];
   if (rereferenceIndex > 1) {
-    result.push({
+    result2.push({
       type: "element",
       tagName: "sup",
       properties: {},
       children: [{ type: "text", value: String(rereferenceIndex) }]
     });
   }
-  return result;
+  return result2;
 }
 function defaultFootnoteBackLabel(referenceIndex, rereferenceIndex) {
   return "Back to reference " + (referenceIndex + 1) + (rereferenceIndex > 1 ? "-" + rereferenceIndex : "");
@@ -16710,9 +16710,9 @@ function createState(tree, options) {
     if (state.options.passThrough && state.options.passThrough.includes(type)) {
       if ("children" in node2) {
         const { children, ...shallow } = node2;
-        const result = esm_default(shallow);
-        result.children = state.all(node2);
-        return result;
+        const result2 = esm_default(shallow);
+        result2.children = state.all(node2);
+        return result2;
       }
       return esm_default(node2);
     }
@@ -16725,23 +16725,23 @@ function createState(tree, options) {
       const nodes = parent.children;
       let index2 = -1;
       while (++index2 < nodes.length) {
-        const result = state.one(nodes[index2], parent);
-        if (result) {
+        const result2 = state.one(nodes[index2], parent);
+        if (result2) {
           if (index2 && nodes[index2 - 1].type === "break") {
-            if (!Array.isArray(result) && result.type === "text") {
-              result.value = trimMarkdownSpaceStart(result.value);
+            if (!Array.isArray(result2) && result2.type === "text") {
+              result2.value = trimMarkdownSpaceStart(result2.value);
             }
-            if (!Array.isArray(result) && result.type === "element") {
-              const head2 = result.children[0];
+            if (!Array.isArray(result2) && result2.type === "element") {
+              const head2 = result2.children[0];
               if (head2 && head2.type === "text") {
                 head2.value = trimMarkdownSpaceStart(head2.value);
               }
             }
           }
-          if (Array.isArray(result)) {
-            values.push(...result);
+          if (Array.isArray(result2)) {
+            values.push(...result2);
           } else {
-            values.push(result);
+            values.push(result2);
           }
         }
       }
@@ -16753,53 +16753,53 @@ function patch(from, to) {
   if (from.position) to.position = position(from);
 }
 function applyData(from, to) {
-  let result = to;
+  let result2 = to;
   if (from && from.data) {
     const hName = from.data.hName;
     const hChildren = from.data.hChildren;
     const hProperties = from.data.hProperties;
     if (typeof hName === "string") {
-      if (result.type === "element") {
-        result.tagName = hName;
+      if (result2.type === "element") {
+        result2.tagName = hName;
       } else {
-        const children = "children" in result ? result.children : [result];
-        result = { type: "element", tagName: hName, properties: {}, children };
+        const children = "children" in result2 ? result2.children : [result2];
+        result2 = { type: "element", tagName: hName, properties: {}, children };
       }
     }
-    if (result.type === "element" && hProperties) {
-      Object.assign(result.properties, esm_default(hProperties));
+    if (result2.type === "element" && hProperties) {
+      Object.assign(result2.properties, esm_default(hProperties));
     }
-    if ("children" in result && result.children && hChildren !== null && hChildren !== void 0) {
-      result.children = hChildren;
+    if ("children" in result2 && result2.children && hChildren !== null && hChildren !== void 0) {
+      result2.children = hChildren;
     }
   }
-  return result;
+  return result2;
 }
 function defaultUnknownHandler(state, node2) {
   const data2 = node2.data || {};
-  const result = "value" in node2 && !(own4.call(data2, "hProperties") || own4.call(data2, "hChildren")) ? { type: "text", value: node2.value } : {
+  const result2 = "value" in node2 && !(own4.call(data2, "hProperties") || own4.call(data2, "hChildren")) ? { type: "text", value: node2.value } : {
     type: "element",
     tagName: "div",
     properties: {},
     children: state.all(node2)
   };
-  state.patch(node2, result);
-  return state.applyData(node2, result);
+  state.patch(node2, result2);
+  return state.applyData(node2, result2);
 }
 function wrap(nodes, loose) {
-  const result = [];
+  const result2 = [];
   let index2 = -1;
   if (loose) {
-    result.push({ type: "text", value: "\n" });
+    result2.push({ type: "text", value: "\n" });
   }
   while (++index2 < nodes.length) {
-    if (index2) result.push({ type: "text", value: "\n" });
-    result.push(nodes[index2]);
+    if (index2) result2.push({ type: "text", value: "\n" });
+    result2.push(nodes[index2]);
   }
   if (loose && nodes.length > 0) {
-    result.push({ type: "text", value: "\n" });
+    result2.push({ type: "text", value: "\n" });
   }
-  return result;
+  return result2;
 }
 function trimMarkdownSpaceStart(value2) {
   let index2 = 0;
@@ -16816,12 +16816,12 @@ function toHast(tree, options) {
   const state = createState(tree, options);
   const node2 = state.one(tree, void 0);
   const foot = footer(state);
-  const result = Array.isArray(node2) ? { type: "root", children: node2 } : node2 || { type: "root", children: [] };
+  const result2 = Array.isArray(node2) ? { type: "root", children: node2 } : node2 || { type: "root", children: [] };
   if (foot) {
-    ok2("children" in result);
-    result.children.push({ type: "text", value: "\n" }, foot);
+    ok2("children" in result2);
+    result2.children.push({ type: "text", value: "\n" }, foot);
   }
-  return result;
+  return result2;
 }
 
 // ../parser/node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/external.js
@@ -17437,9 +17437,9 @@ var ParseInputLazyPath = class {
     return this._cachedPath;
   }
 };
-var handleResult = (ctx, result) => {
-  if (isValid(result)) {
-    return { success: true, data: result.value };
+var handleResult = (ctx, result2) => {
+  if (isValid(result2)) {
+    return { success: true, data: result2.value };
   } else {
     if (!ctx.common.issues.length) {
       throw new Error("Validation failed but no issues detected.");
@@ -17510,21 +17510,21 @@ var ZodType = class {
     };
   }
   _parseSync(input) {
-    const result = this._parse(input);
-    if (isAsync(result)) {
+    const result2 = this._parse(input);
+    if (isAsync(result2)) {
       throw new Error("Synchronous parse encountered promise.");
     }
-    return result;
+    return result2;
   }
   _parseAsync(input) {
-    const result = this._parse(input);
-    return Promise.resolve(result);
+    const result2 = this._parse(input);
+    return Promise.resolve(result2);
   }
   parse(data2, params) {
-    const result = this.safeParse(data2, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
+    const result2 = this.safeParse(data2, params);
+    if (result2.success)
+      return result2.data;
+    throw result2.error;
   }
   safeParse(data2, params) {
     const ctx = {
@@ -17539,8 +17539,8 @@ var ZodType = class {
       data: data2,
       parsedType: getParsedType(data2)
     };
-    const result = this._parseSync({ data: data2, path: ctx.path, parent: ctx });
-    return handleResult(ctx, result);
+    const result2 = this._parseSync({ data: data2, path: ctx.path, parent: ctx });
+    return handleResult(ctx, result2);
   }
   "~validate"(data2) {
     const ctx = {
@@ -17556,9 +17556,9 @@ var ZodType = class {
     };
     if (!this["~standard"].async) {
       try {
-        const result = this._parseSync({ data: data2, path: [], parent: ctx });
-        return isValid(result) ? {
-          value: result.value
+        const result2 = this._parseSync({ data: data2, path: [], parent: ctx });
+        return isValid(result2) ? {
+          value: result2.value
         } : {
           issues: ctx.common.issues
         };
@@ -17572,17 +17572,17 @@ var ZodType = class {
         };
       }
     }
-    return this._parseAsync({ data: data2, path: [], parent: ctx }).then((result) => isValid(result) ? {
-      value: result.value
+    return this._parseAsync({ data: data2, path: [], parent: ctx }).then((result2) => isValid(result2) ? {
+      value: result2.value
     } : {
       issues: ctx.common.issues
     });
   }
   async parseAsync(data2, params) {
-    const result = await this.safeParseAsync(data2, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
+    const result2 = await this.safeParseAsync(data2, params);
+    if (result2.success)
+      return result2.data;
+    throw result2.error;
   }
   async safeParseAsync(data2, params) {
     const ctx = {
@@ -17598,8 +17598,8 @@ var ZodType = class {
       parsedType: getParsedType(data2)
     };
     const maybeAsyncResult = this._parse({ data: data2, path: ctx.path, parent: ctx });
-    const result = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
-    return handleResult(ctx, result);
+    const result2 = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
+    return handleResult(ctx, result2);
   }
   refine(check2, message2) {
     const getIssueProperties = (val) => {
@@ -17612,13 +17612,13 @@ var ZodType = class {
       }
     };
     return this._refinement((val, ctx) => {
-      const result = check2(val);
+      const result2 = check2(val);
       const setError = () => ctx.addIssue({
         code: ZodIssueCode.custom,
         ...getIssueProperties(val)
       });
-      if (typeof Promise !== "undefined" && result instanceof Promise) {
-        return result.then((data2) => {
+      if (typeof Promise !== "undefined" && result2 instanceof Promise) {
+        return result2.then((data2) => {
           if (!data2) {
             setError();
             return false;
@@ -17627,7 +17627,7 @@ var ZodType = class {
           }
         });
       }
-      if (!result) {
+      if (!result2) {
         setError();
         return false;
       } else {
@@ -19122,14 +19122,14 @@ var ZodArray = class _ZodArray extends ZodType {
     if (ctx.common.async) {
       return Promise.all([...ctx.data].map((item, i) => {
         return def.type._parseAsync(new ParseInputLazyPath(ctx, item, ctx.path, i));
-      })).then((result2) => {
-        return ParseStatus.mergeArray(status, result2);
+      })).then((result3) => {
+        return ParseStatus.mergeArray(status, result3);
       });
     }
-    const result = [...ctx.data].map((item, i) => {
+    const result2 = [...ctx.data].map((item, i) => {
       return def.type._parseSync(new ParseInputLazyPath(ctx, item, ctx.path, i));
     });
-    return ParseStatus.mergeArray(status, result);
+    return ParseStatus.mergeArray(status, result2);
   }
   get element() {
     return this._def.type;
@@ -19535,18 +19535,18 @@ var ZodUnion = class extends ZodType {
     const { ctx } = this._processInputParams(input);
     const options = this._def.options;
     function handleResults(results) {
-      for (const result of results) {
-        if (result.result.status === "valid") {
-          return result.result;
+      for (const result2 of results) {
+        if (result2.result.status === "valid") {
+          return result2.result;
         }
       }
-      for (const result of results) {
-        if (result.result.status === "dirty") {
-          ctx.common.issues.push(...result.ctx.common.issues);
-          return result.result;
+      for (const result2 of results) {
+        if (result2.result.status === "dirty") {
+          ctx.common.issues.push(...result2.ctx.common.issues);
+          return result2.result;
         }
       }
-      const unionErrors = results.map((result) => new ZodError(result.ctx.common.issues));
+      const unionErrors = results.map((result2) => new ZodError(result2.ctx.common.issues));
       addIssueToContext(ctx, {
         code: ZodIssueCode.invalid_union,
         unionErrors
@@ -19584,15 +19584,15 @@ var ZodUnion = class extends ZodType {
           },
           parent: null
         };
-        const result = option2._parseSync({
+        const result2 = option2._parseSync({
           data: ctx.data,
           path: ctx.path,
           parent: childCtx
         });
-        if (result.status === "valid") {
-          return result;
-        } else if (result.status === "dirty" && !dirty) {
-          dirty = { result, ctx: childCtx };
+        if (result2.status === "valid") {
+          return result2;
+        } else if (result2.status === "dirty" && !dirty) {
+          dirty = { result: result2, ctx: childCtx };
         }
         if (childCtx.common.issues.length) {
           issues.push(childCtx.common.issues);
@@ -20137,9 +20137,9 @@ var ZodFunction = class _ZodFunction extends ZodType {
           error.addIssue(makeArgsIssue(args, e));
           throw error;
         });
-        const result = await Reflect.apply(fn, this, parsedArgs);
-        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-          error.addIssue(makeReturnsIssue(result, e));
+        const result2 = await Reflect.apply(fn, this, parsedArgs);
+        const parsedReturns = await me._def.returns._def.type.parseAsync(result2, params).catch((e) => {
+          error.addIssue(makeReturnsIssue(result2, e));
           throw error;
         });
         return parsedReturns;
@@ -20151,10 +20151,10 @@ var ZodFunction = class _ZodFunction extends ZodType {
         if (!parsedArgs.success) {
           throw new ZodError([makeArgsIssue(args, parsedArgs.error)]);
         }
-        const result = Reflect.apply(fn, this, parsedArgs.data);
-        const parsedReturns = me._def.returns.safeParse(result, params);
+        const result2 = Reflect.apply(fn, this, parsedArgs.data);
+        const parsedReturns = me._def.returns.safeParse(result2, params);
         if (!parsedReturns.success) {
-          throw new ZodError([makeReturnsIssue(result, parsedReturns.error)]);
+          throw new ZodError([makeReturnsIssue(result2, parsedReturns.error)]);
         }
         return parsedReturns.data;
       });
@@ -20406,43 +20406,43 @@ var ZodEffects = class extends ZodType {
         return Promise.resolve(processed).then(async (processed2) => {
           if (status.value === "aborted")
             return INVALID;
-          const result = await this._def.schema._parseAsync({
+          const result2 = await this._def.schema._parseAsync({
             data: processed2,
             path: ctx.path,
             parent: ctx
           });
-          if (result.status === "aborted")
+          if (result2.status === "aborted")
             return INVALID;
-          if (result.status === "dirty")
-            return DIRTY(result.value);
+          if (result2.status === "dirty")
+            return DIRTY(result2.value);
           if (status.value === "dirty")
-            return DIRTY(result.value);
-          return result;
+            return DIRTY(result2.value);
+          return result2;
         });
       } else {
         if (status.value === "aborted")
           return INVALID;
-        const result = this._def.schema._parseSync({
+        const result2 = this._def.schema._parseSync({
           data: processed,
           path: ctx.path,
           parent: ctx
         });
-        if (result.status === "aborted")
+        if (result2.status === "aborted")
           return INVALID;
-        if (result.status === "dirty")
-          return DIRTY(result.value);
+        if (result2.status === "dirty")
+          return DIRTY(result2.value);
         if (status.value === "dirty")
-          return DIRTY(result.value);
-        return result;
+          return DIRTY(result2.value);
+        return result2;
       }
     }
     if (effect.type === "refinement") {
       const executeRefinement = (acc) => {
-        const result = effect.refinement(acc, checkCtx);
+        const result2 = effect.refinement(acc, checkCtx);
         if (ctx.common.async) {
-          return Promise.resolve(result);
+          return Promise.resolve(result2);
         }
-        if (result instanceof Promise) {
+        if (result2 instanceof Promise) {
           throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
         }
         return acc;
@@ -20480,18 +20480,18 @@ var ZodEffects = class extends ZodType {
         });
         if (!isValid(base))
           return INVALID;
-        const result = effect.transform(base.value, checkCtx);
-        if (result instanceof Promise) {
+        const result2 = effect.transform(base.value, checkCtx);
+        if (result2 instanceof Promise) {
           throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
         }
-        return { status: status.value, value: result };
+        return { status: status.value, value: result2 };
       } else {
         return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base) => {
           if (!isValid(base))
             return INVALID;
-          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result) => ({
+          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result2) => ({
             status: status.value,
-            value: result
+            value: result2
           }));
         });
       }
@@ -20588,18 +20588,18 @@ var ZodCatch = class extends ZodType {
         issues: []
       }
     };
-    const result = this._def.innerType._parse({
+    const result2 = this._def.innerType._parse({
       data: newCtx.data,
       path: newCtx.path,
       parent: {
         ...newCtx
       }
     });
-    if (isAsync(result)) {
-      return result.then((result2) => {
+    if (isAsync(result2)) {
+      return result2.then((result3) => {
         return {
           status: "valid",
-          value: result2.status === "valid" ? result2.value : this._def.catchValue({
+          value: result3.status === "valid" ? result3.value : this._def.catchValue({
             get error() {
               return new ZodError(newCtx.common.issues);
             },
@@ -20610,7 +20610,7 @@ var ZodCatch = class extends ZodType {
     } else {
       return {
         status: "valid",
-        value: result.status === "valid" ? result.value : this._def.catchValue({
+        value: result2.status === "valid" ? result2.value : this._def.catchValue({
           get error() {
             return new ZodError(newCtx.common.issues);
           },
@@ -20724,14 +20724,14 @@ var ZodPipeline = class _ZodPipeline extends ZodType {
 };
 var ZodReadonly = class extends ZodType {
   _parse(input) {
-    const result = this._def.innerType._parse(input);
+    const result2 = this._def.innerType._parse(input);
     const freeze = (data2) => {
       if (isValid(data2)) {
         data2.value = Object.freeze(data2.value);
       }
       return data2;
     };
-    return isAsync(result) ? result.then((data2) => freeze(data2)) : freeze(result);
+    return isAsync(result2) ? result2.then((data2) => freeze(data2)) : freeze(result2);
   }
   unwrap() {
     return this._def.innerType;
@@ -20891,34 +20891,34 @@ var markers = {
   toml: "+"
 };
 function toMatters(options) {
-  const result = [];
+  const result2 = [];
   let index2 = -1;
   const presetsOrMatters = Array.isArray(options) ? options : options ? [options] : ["yaml"];
   while (++index2 < presetsOrMatters.length) {
-    result[index2] = matter(presetsOrMatters[index2]);
+    result2[index2] = matter(presetsOrMatters[index2]);
   }
-  return result;
+  return result2;
 }
 function matter(option2) {
-  let result = option2;
-  if (typeof result === "string") {
-    if (!own5.call(markers, result)) {
-      throw fault("Missing matter definition for `%s`", result);
+  let result2 = option2;
+  if (typeof result2 === "string") {
+    if (!own5.call(markers, result2)) {
+      throw fault("Missing matter definition for `%s`", result2);
     }
-    result = {
-      type: result,
-      marker: markers[result]
+    result2 = {
+      type: result2,
+      marker: markers[result2]
     };
-  } else if (typeof result !== "object") {
-    throw fault("Expected matter to be an object, not `%j`", result);
+  } else if (typeof result2 !== "object") {
+    throw fault("Expected matter to be an object, not `%j`", result2);
   }
-  if (!own5.call(result, "type")) {
-    throw fault("Missing `type` in matter `%j`", result);
+  if (!own5.call(result2, "type")) {
+    throw fault("Missing `type` in matter `%j`", result2);
   }
-  if (!own5.call(result, "fence") && !own5.call(result, "marker")) {
-    throw fault("Missing `marker` or `fence` in matter `%j`", result);
+  if (!own5.call(result2, "fence") && !own5.call(result2, "marker")) {
+    throw fault("Missing `marker` or `fence` in matter `%j`", result2);
   }
-  return result;
+  return result2;
 }
 
 // ../parser/node_modules/.pnpm/micromark-extension-frontmatter@2.0.0/node_modules/micromark-extension-frontmatter/lib/syntax.js
@@ -21283,7 +21283,7 @@ function findAndReplace(tree, list16, options) {
   }
 }
 function toPairs(tupleOrList) {
-  const result = [];
+  const result2 = [];
   if (!Array.isArray(tupleOrList)) {
     throw new TypeError("Expected find and replace tuple or list of tuples");
   }
@@ -21291,9 +21291,9 @@ function toPairs(tupleOrList) {
   let index2 = -1;
   while (++index2 < list16.length) {
     const tuple = list16[index2];
-    result.push([toExpression(tuple[0]), toFunction(tuple[1])]);
+    result2.push([toExpression(tuple[0]), toFunction(tuple[1])]);
   }
-  return result;
+  return result2;
 }
 function toExpression(find3) {
   return typeof find3 === "string" ? new RegExp(escapeStringRegexp(find3), "g") : find3;
@@ -21397,16 +21397,16 @@ function findUrl(_, protocol, domain2, path4, match) {
   }
   const parts = splitUrl(domain2 + path4);
   if (!parts[0]) return false;
-  const result = {
+  const result2 = {
     type: "link",
     title: null,
     url: prefix + protocol + parts[0],
     children: [{ type: "text", value: protocol + parts[0] }]
   };
   if (parts[1]) {
-    return [result, { type: "text", value: parts[1] }];
+    return [result2, { type: "text", value: parts[1] }];
   }
-  return result;
+  return result2;
 }
 function findEmail(_, atext, label, match) {
   if (
@@ -22111,12 +22111,12 @@ function one2(value2, includeImageAlt, includeHtml) {
   return "";
 }
 function all2(values, includeImageAlt, includeHtml) {
-  const result = [];
+  const result2 = [];
   let index2 = -1;
   while (++index2 < values.length) {
-    result[index2] = one2(values[index2], includeImageAlt, includeHtml);
+    result2[index2] = one2(values[index2], includeImageAlt, includeHtml);
   }
-  return result.join("");
+  return result2.join("");
 }
 function node(value2) {
   return Boolean(value2 && typeof value2 === "object");
@@ -25021,24 +25021,24 @@ function gfmTableToMarkdown(options) {
   function handleTableAsData(node2, state, info) {
     const children = node2.children;
     let index2 = -1;
-    const result = [];
+    const result2 = [];
     const subexit = state.enter("table");
     while (++index2 < children.length) {
-      result[index2] = handleTableRowAsData(children[index2], state, info);
+      result2[index2] = handleTableRowAsData(children[index2], state, info);
     }
     subexit();
-    return result;
+    return result2;
   }
   function handleTableRowAsData(node2, state, info) {
     const children = node2.children;
     let index2 = -1;
-    const result = [];
+    const result2 = [];
     const subexit = state.enter("tableRow");
     while (++index2 < children.length) {
-      result[index2] = handleTableCell(children[index2], node2, state, info);
+      result2[index2] = handleTableCell(children[index2], node2, state, info);
     }
     subexit();
-    return result;
+    return result2;
   }
   function inlineCodeWithTable(node2, parent, state) {
     let value2 = handle2.inlineCode(node2, parent, state);
@@ -25542,22 +25542,22 @@ function gfmAtext(code4) {
 }
 function previousUnbalanced(events) {
   let index2 = events.length;
-  let result = false;
+  let result2 = false;
   while (index2--) {
     const token = events[index2][1];
     if ((token.type === "labelLink" || token.type === "labelImage") && !token._balanced) {
-      result = true;
+      result2 = true;
       break;
     }
     if (token._gfmAutolinkLiteralWalkedInto) {
-      result = false;
+      result2 = false;
       break;
     }
   }
-  if (events.length > 0 && !result) {
+  if (events.length > 0 && !result2) {
     events[events.length - 1][1]._gfmAutolinkLiteralWalkedInto = true;
   }
-  return result;
+  return result2;
 }
 
 // ../parser/node_modules/.pnpm/micromark-util-resolve-all@2.0.1/node_modules/micromark-util-resolve-all/index.js
@@ -26362,8 +26362,8 @@ var SpliceBuffer = class {
    * @returns
    *   Splice buffer.
    */
-  constructor(initial) {
-    this.left = initial ? [...initial] : [];
+  constructor(initial2) {
+    this.left = initial2 ? [...initial2] : [];
     this.right = [];
   }
   /**
@@ -29711,14 +29711,14 @@ var flow = {
 };
 function initializeFlow(effects) {
   const self2 = this;
-  const initial = effects.attempt(
+  const initial2 = effects.attempt(
     // Try to parse a blank line.
     blankLine,
     atBlankEnding,
     // Try to parse initial flow (essentially, only code).
     effects.attempt(this.parser.constructs.flowInitial, afterConstruct, factorySpace(effects, effects.attempt(this.parser.constructs.flow, afterConstruct, effects.attempt(content, afterConstruct)), "linePrefix"))
   );
-  return initial;
+  return initial2;
   function atBlankEnding(code4) {
     if (code4 === null) {
       effects.consume(code4);
@@ -29728,7 +29728,7 @@ function initializeFlow(effects) {
     effects.consume(code4);
     effects.exit("lineEndingBlank");
     self2.currentConstruct = void 0;
-    return initial;
+    return initial2;
   }
   function afterConstruct(code4) {
     if (code4 === null) {
@@ -29739,7 +29739,7 @@ function initializeFlow(effects) {
     effects.consume(code4);
     effects.exit("lineEnding");
     self2.currentConstruct = void 0;
-    return initial;
+    return initial2;
   }
 }
 
@@ -30241,7 +30241,7 @@ function sliceChunks(chunks, token) {
 }
 function serializeChunks(chunks, expandTabs) {
   let index2 = -1;
-  const result = [];
+  const result2 = [];
   let atTab;
   while (++index2 < chunks.length) {
     const chunk = chunks[index2];
@@ -30275,9 +30275,9 @@ function serializeChunks(chunks, expandTabs) {
       }
     }
     atTab = chunk === -2;
-    result.push(value2);
+    result2.push(value2);
   }
-  return result.join("");
+  return result2.join("");
 }
 
 // ../parser/node_modules/.pnpm/micromark@4.0.2/node_modules/micromark/lib/parse.js
@@ -30298,10 +30298,10 @@ function parse(options) {
     text: create3(text5)
   };
   return parser;
-  function create3(initial) {
+  function create3(initial2) {
     return creator;
     function creator(from) {
-      return createTokenizer(parser, initial, from);
+      return createTokenizer(parser, initial2, from);
     }
   }
 }
@@ -30930,8 +30930,8 @@ function compiler(options) {
       value2 = decodeNumericCharacterReference(data3, type === "characterReferenceMarkerNumeric" ? 10 : 16);
       this.data.characterReferenceType = void 0;
     } else {
-      const result = decodeNamedCharacterReference(data3);
-      value2 = result;
+      const result2 = decodeNamedCharacterReference(data3);
+      value2 = result2;
     }
     const tail = this.stack[this.stack.length - 1];
     tail.value += value2;
@@ -31210,12 +31210,12 @@ function wrap2(middleware, callback) {
   return wrapped;
   function wrapped(...parameters) {
     const fnExpectsCallback = middleware.length > parameters.length;
-    let result;
+    let result2;
     if (fnExpectsCallback) {
       parameters.push(done);
     }
     try {
-      result = middleware.apply(this, parameters);
+      result2 = middleware.apply(this, parameters);
     } catch (error) {
       const exception = (
         /** @type {Error} */
@@ -31227,12 +31227,12 @@ function wrap2(middleware, callback) {
       return done(exception);
     }
     if (!fnExpectsCallback) {
-      if (result && result.then && typeof result.then === "function") {
-        result.then(then, done);
-      } else if (result instanceof Error) {
-        done(result);
+      if (result2 && result2.then && typeof result2.then === "function") {
+        result2.then(then, done);
+      } else if (result2 instanceof Error) {
+        done(result2);
       } else {
-        then(result);
+        then(result2);
       }
     }
   }
@@ -32187,18 +32187,18 @@ var Processor = class _Processor extends CallableInstance {
    */
   processSync(file) {
     let complete = false;
-    let result;
+    let result2;
     this.freeze();
     assertParser("processSync", this.parser || this.Parser);
     assertCompiler("processSync", this.compiler || this.Compiler);
     this.process(file, realDone);
     assertDone("processSync", "process", complete);
-    ok2(result, "we either bailed on an error or have a tree");
-    return result;
+    ok2(result2, "we either bailed on an error or have a tree");
+    return result2;
     function realDone(error, file2) {
       complete = true;
       bail(error);
-      result = file2;
+      result2 = file2;
     }
   }
   /**
@@ -32290,14 +32290,14 @@ var Processor = class _Processor extends CallableInstance {
    */
   runSync(tree, file) {
     let complete = false;
-    let result;
+    let result2;
     this.run(tree, file, realDone);
     assertDone("runSync", "run", complete);
-    ok2(result, "we either bailed on an error or have a tree");
-    return result;
+    ok2(result2, "we either bailed on an error or have a tree");
+    return result2;
     function realDone(error, tree2) {
       bail(error);
-      result = tree2;
+      result2 = tree2;
       complete = true;
     }
   }
@@ -32429,15 +32429,15 @@ var Processor = class _Processor extends CallableInstance {
         throw new TypeError("Expected usable value, not `" + value3 + "`");
       }
     }
-    function addPreset(result) {
-      if (!("plugins" in result) && !("settings" in result)) {
+    function addPreset(result2) {
+      if (!("plugins" in result2) && !("settings" in result2)) {
         throw new Error(
           "Expected usable value but received an empty preset, which is probably a mistake: presets typically come with `plugins` and sometimes with `settings`, but this has neither"
         );
       }
-      addList(result.plugins);
-      if (result.settings) {
-        namespace.settings = (0, import_extend.default)(true, namespace.settings, result.settings);
+      addList(result2.plugins);
+      if (result2.settings) {
+        namespace.settings = (0, import_extend.default)(true, namespace.settings, result2.settings);
       }
     }
     function addList(plugins) {
@@ -33008,18 +33008,18 @@ function takeMarkers(nodes, known) {
   );
 }
 function trimEdges(nodes) {
-  const result = [...nodes];
-  for (let first2 = result[0]; first2?.type === "text"; first2 = result[0]) {
+  const result2 = [...nodes];
+  for (let first2 = result2[0]; first2?.type === "text"; first2 = result2[0]) {
     first2.value = first2.value.replace(SEPARATORS, "").replace(/^[.;]\s+|^[.;]$/, "");
     if (first2.value) break;
-    result.shift();
+    result2.shift();
   }
-  for (let last2 = result.at(-1); last2?.type === "text"; last2 = result.at(-1)) {
+  for (let last2 = result2.at(-1); last2?.type === "text"; last2 = result2.at(-1)) {
     last2.value = last2.value.replace(/[\s\-–—|·]+$/, "");
     if (last2.value) break;
-    result.pop();
+    result2.pop();
   }
-  return result;
+  return result2;
 }
 function toDescription(nodes) {
   const { clean: text8, tags: tags2 } = extractInlineTags_default(
@@ -33662,15 +33662,15 @@ function nameFromSource(sourceId) {
 function parseFrontmatter(yamlContent) {
   try {
     const lines = yamlContent.split("\n");
-    const result = {};
+    const result2 = {};
     for (const line of lines) {
       const match = line.match(/^(\w+):\s*(.+)$/);
       if (match) {
         const [, key2, value2] = match;
-        result[key2] = value2.replace(/^["']|["']$/g, "").trim();
+        result2[key2] = value2.replace(/^["']|["']$/g, "").trim();
       }
     }
-    return Object.keys(result).length > 0 ? result : null;
+    return Object.keys(result2).length > 0 ? result2 : null;
   } catch {
     return null;
   }
@@ -34380,9 +34380,9 @@ var ParseInputLazyPath2 = class {
     return this._cachedPath;
   }
 };
-var handleResult2 = (ctx, result) => {
-  if (isValid2(result)) {
-    return { success: true, data: result.value };
+var handleResult2 = (ctx, result2) => {
+  if (isValid2(result2)) {
+    return { success: true, data: result2.value };
   } else {
     if (!ctx.common.issues.length) {
       throw new Error("Validation failed but no issues detected.");
@@ -34453,21 +34453,21 @@ var ZodType2 = class {
     };
   }
   _parseSync(input) {
-    const result = this._parse(input);
-    if (isAsync2(result)) {
+    const result2 = this._parse(input);
+    if (isAsync2(result2)) {
       throw new Error("Synchronous parse encountered promise.");
     }
-    return result;
+    return result2;
   }
   _parseAsync(input) {
-    const result = this._parse(input);
-    return Promise.resolve(result);
+    const result2 = this._parse(input);
+    return Promise.resolve(result2);
   }
   parse(data2, params) {
-    const result = this.safeParse(data2, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
+    const result2 = this.safeParse(data2, params);
+    if (result2.success)
+      return result2.data;
+    throw result2.error;
   }
   safeParse(data2, params) {
     const ctx = {
@@ -34482,8 +34482,8 @@ var ZodType2 = class {
       data: data2,
       parsedType: getParsedType2(data2)
     };
-    const result = this._parseSync({ data: data2, path: ctx.path, parent: ctx });
-    return handleResult2(ctx, result);
+    const result2 = this._parseSync({ data: data2, path: ctx.path, parent: ctx });
+    return handleResult2(ctx, result2);
   }
   "~validate"(data2) {
     const ctx = {
@@ -34499,9 +34499,9 @@ var ZodType2 = class {
     };
     if (!this["~standard"].async) {
       try {
-        const result = this._parseSync({ data: data2, path: [], parent: ctx });
-        return isValid2(result) ? {
-          value: result.value
+        const result2 = this._parseSync({ data: data2, path: [], parent: ctx });
+        return isValid2(result2) ? {
+          value: result2.value
         } : {
           issues: ctx.common.issues
         };
@@ -34515,17 +34515,17 @@ var ZodType2 = class {
         };
       }
     }
-    return this._parseAsync({ data: data2, path: [], parent: ctx }).then((result) => isValid2(result) ? {
-      value: result.value
+    return this._parseAsync({ data: data2, path: [], parent: ctx }).then((result2) => isValid2(result2) ? {
+      value: result2.value
     } : {
       issues: ctx.common.issues
     });
   }
   async parseAsync(data2, params) {
-    const result = await this.safeParseAsync(data2, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
+    const result2 = await this.safeParseAsync(data2, params);
+    if (result2.success)
+      return result2.data;
+    throw result2.error;
   }
   async safeParseAsync(data2, params) {
     const ctx = {
@@ -34541,8 +34541,8 @@ var ZodType2 = class {
       parsedType: getParsedType2(data2)
     };
     const maybeAsyncResult = this._parse({ data: data2, path: ctx.path, parent: ctx });
-    const result = await (isAsync2(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
-    return handleResult2(ctx, result);
+    const result2 = await (isAsync2(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
+    return handleResult2(ctx, result2);
   }
   refine(check2, message2) {
     const getIssueProperties = (val) => {
@@ -34555,13 +34555,13 @@ var ZodType2 = class {
       }
     };
     return this._refinement((val, ctx) => {
-      const result = check2(val);
+      const result2 = check2(val);
       const setError = () => ctx.addIssue({
         code: ZodIssueCode2.custom,
         ...getIssueProperties(val)
       });
-      if (typeof Promise !== "undefined" && result instanceof Promise) {
-        return result.then((data2) => {
+      if (typeof Promise !== "undefined" && result2 instanceof Promise) {
+        return result2.then((data2) => {
           if (!data2) {
             setError();
             return false;
@@ -34570,7 +34570,7 @@ var ZodType2 = class {
           }
         });
       }
-      if (!result) {
+      if (!result2) {
         setError();
         return false;
       } else {
@@ -36065,14 +36065,14 @@ var ZodArray2 = class _ZodArray extends ZodType2 {
     if (ctx.common.async) {
       return Promise.all([...ctx.data].map((item, i) => {
         return def.type._parseAsync(new ParseInputLazyPath2(ctx, item, ctx.path, i));
-      })).then((result2) => {
-        return ParseStatus2.mergeArray(status, result2);
+      })).then((result3) => {
+        return ParseStatus2.mergeArray(status, result3);
       });
     }
-    const result = [...ctx.data].map((item, i) => {
+    const result2 = [...ctx.data].map((item, i) => {
       return def.type._parseSync(new ParseInputLazyPath2(ctx, item, ctx.path, i));
     });
-    return ParseStatus2.mergeArray(status, result);
+    return ParseStatus2.mergeArray(status, result2);
   }
   get element() {
     return this._def.type;
@@ -36478,18 +36478,18 @@ var ZodUnion2 = class extends ZodType2 {
     const { ctx } = this._processInputParams(input);
     const options = this._def.options;
     function handleResults(results) {
-      for (const result of results) {
-        if (result.result.status === "valid") {
-          return result.result;
+      for (const result2 of results) {
+        if (result2.result.status === "valid") {
+          return result2.result;
         }
       }
-      for (const result of results) {
-        if (result.result.status === "dirty") {
-          ctx.common.issues.push(...result.ctx.common.issues);
-          return result.result;
+      for (const result2 of results) {
+        if (result2.result.status === "dirty") {
+          ctx.common.issues.push(...result2.ctx.common.issues);
+          return result2.result;
         }
       }
-      const unionErrors = results.map((result) => new ZodError2(result.ctx.common.issues));
+      const unionErrors = results.map((result2) => new ZodError2(result2.ctx.common.issues));
       addIssueToContext2(ctx, {
         code: ZodIssueCode2.invalid_union,
         unionErrors
@@ -36527,15 +36527,15 @@ var ZodUnion2 = class extends ZodType2 {
           },
           parent: null
         };
-        const result = option2._parseSync({
+        const result2 = option2._parseSync({
           data: ctx.data,
           path: ctx.path,
           parent: childCtx
         });
-        if (result.status === "valid") {
-          return result;
-        } else if (result.status === "dirty" && !dirty) {
-          dirty = { result, ctx: childCtx };
+        if (result2.status === "valid") {
+          return result2;
+        } else if (result2.status === "dirty" && !dirty) {
+          dirty = { result: result2, ctx: childCtx };
         }
         if (childCtx.common.issues.length) {
           issues.push(childCtx.common.issues);
@@ -37080,9 +37080,9 @@ var ZodFunction2 = class _ZodFunction extends ZodType2 {
           error.addIssue(makeArgsIssue(args, e));
           throw error;
         });
-        const result = await Reflect.apply(fn, this, parsedArgs);
-        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-          error.addIssue(makeReturnsIssue(result, e));
+        const result2 = await Reflect.apply(fn, this, parsedArgs);
+        const parsedReturns = await me._def.returns._def.type.parseAsync(result2, params).catch((e) => {
+          error.addIssue(makeReturnsIssue(result2, e));
           throw error;
         });
         return parsedReturns;
@@ -37094,10 +37094,10 @@ var ZodFunction2 = class _ZodFunction extends ZodType2 {
         if (!parsedArgs.success) {
           throw new ZodError2([makeArgsIssue(args, parsedArgs.error)]);
         }
-        const result = Reflect.apply(fn, this, parsedArgs.data);
-        const parsedReturns = me._def.returns.safeParse(result, params);
+        const result2 = Reflect.apply(fn, this, parsedArgs.data);
+        const parsedReturns = me._def.returns.safeParse(result2, params);
         if (!parsedReturns.success) {
-          throw new ZodError2([makeReturnsIssue(result, parsedReturns.error)]);
+          throw new ZodError2([makeReturnsIssue(result2, parsedReturns.error)]);
         }
         return parsedReturns.data;
       });
@@ -37349,43 +37349,43 @@ var ZodEffects2 = class extends ZodType2 {
         return Promise.resolve(processed).then(async (processed2) => {
           if (status.value === "aborted")
             return INVALID2;
-          const result = await this._def.schema._parseAsync({
+          const result2 = await this._def.schema._parseAsync({
             data: processed2,
             path: ctx.path,
             parent: ctx
           });
-          if (result.status === "aborted")
+          if (result2.status === "aborted")
             return INVALID2;
-          if (result.status === "dirty")
-            return DIRTY2(result.value);
+          if (result2.status === "dirty")
+            return DIRTY2(result2.value);
           if (status.value === "dirty")
-            return DIRTY2(result.value);
-          return result;
+            return DIRTY2(result2.value);
+          return result2;
         });
       } else {
         if (status.value === "aborted")
           return INVALID2;
-        const result = this._def.schema._parseSync({
+        const result2 = this._def.schema._parseSync({
           data: processed,
           path: ctx.path,
           parent: ctx
         });
-        if (result.status === "aborted")
+        if (result2.status === "aborted")
           return INVALID2;
-        if (result.status === "dirty")
-          return DIRTY2(result.value);
+        if (result2.status === "dirty")
+          return DIRTY2(result2.value);
         if (status.value === "dirty")
-          return DIRTY2(result.value);
-        return result;
+          return DIRTY2(result2.value);
+        return result2;
       }
     }
     if (effect.type === "refinement") {
       const executeRefinement = (acc) => {
-        const result = effect.refinement(acc, checkCtx);
+        const result2 = effect.refinement(acc, checkCtx);
         if (ctx.common.async) {
-          return Promise.resolve(result);
+          return Promise.resolve(result2);
         }
-        if (result instanceof Promise) {
+        if (result2 instanceof Promise) {
           throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
         }
         return acc;
@@ -37423,18 +37423,18 @@ var ZodEffects2 = class extends ZodType2 {
         });
         if (!isValid2(base))
           return INVALID2;
-        const result = effect.transform(base.value, checkCtx);
-        if (result instanceof Promise) {
+        const result2 = effect.transform(base.value, checkCtx);
+        if (result2 instanceof Promise) {
           throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
         }
-        return { status: status.value, value: result };
+        return { status: status.value, value: result2 };
       } else {
         return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base) => {
           if (!isValid2(base))
             return INVALID2;
-          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result) => ({
+          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result2) => ({
             status: status.value,
-            value: result
+            value: result2
           }));
         });
       }
@@ -37531,18 +37531,18 @@ var ZodCatch2 = class extends ZodType2 {
         issues: []
       }
     };
-    const result = this._def.innerType._parse({
+    const result2 = this._def.innerType._parse({
       data: newCtx.data,
       path: newCtx.path,
       parent: {
         ...newCtx
       }
     });
-    if (isAsync2(result)) {
-      return result.then((result2) => {
+    if (isAsync2(result2)) {
+      return result2.then((result3) => {
         return {
           status: "valid",
-          value: result2.status === "valid" ? result2.value : this._def.catchValue({
+          value: result3.status === "valid" ? result3.value : this._def.catchValue({
             get error() {
               return new ZodError2(newCtx.common.issues);
             },
@@ -37553,7 +37553,7 @@ var ZodCatch2 = class extends ZodType2 {
     } else {
       return {
         status: "valid",
-        value: result.status === "valid" ? result.value : this._def.catchValue({
+        value: result2.status === "valid" ? result2.value : this._def.catchValue({
           get error() {
             return new ZodError2(newCtx.common.issues);
           },
@@ -37667,14 +37667,14 @@ var ZodPipeline2 = class _ZodPipeline extends ZodType2 {
 };
 var ZodReadonly2 = class extends ZodType2 {
   _parse(input) {
-    const result = this._def.innerType._parse(input);
+    const result2 = this._def.innerType._parse(input);
     const freeze = (data2) => {
       if (isValid2(data2)) {
         data2.value = Object.freeze(data2.value);
       }
       return data2;
     };
-    return isAsync2(result) ? result.then((data2) => freeze(data2)) : freeze(result);
+    return isAsync2(result2) ? result2.then((data2) => freeze(data2)) : freeze(result2);
   }
   unwrap() {
     return this._def.innerType;
@@ -41120,7 +41120,7 @@ ${next ? html8`<a class="turn" href="#${next.id}" aria-label="Next: ${next.title
       ["found", "Found", 0],
       ["missing", "To find", total]
     ].map(
-      ([value2, label, amount]) => html8`<button type="button" data-state="${value2}" aria-pressed="${String(value2 === "all")}">${label} <b>${amount}</b></button>`
+      ([value2, label, amount2]) => html8`<button type="button" data-state="${value2}" aria-pressed="${String(value2 === "all")}">${label} <b>${amount2}</b></button>`
     )}</div></div>
 ${markerFilters(site)}
 ${isGrouped(site) && html8`<nav aria-label="Sections"><ul>${site.groups.map((group, index2) => {
@@ -41846,6 +41846,135 @@ ${empty3}
   }
 };
 
+// raw:src/client/search.js?raw
+var search_default = '(()=>{const h=(t,n=document)=>n.querySelector(t),C=(t,n=document)=>[...n.querySelectorAll(t)],x=t=>t.toLowerCase().normalize("NFD").replace(/\\p{Diacritic}/gu,""),R=h("[data-finder]"),v=h("[data-search]"),M=h("[data-results]"),k=h("[data-tabs]"),P=h("[data-status]"),N=h("[data-pages]"),T=h("[data-related]"),A=(t,n)=>{const s=document.createElement("button");return s.type="button",s.textContent=t,s.addEventListener("click",n),s},w=t=>t.toLocaleString("en"),E=C("[data-shelf]").map(t=>({id:t.dataset.go,title:t.dataset.shelf})),y=C("[data-item]").map((t,n)=>({element:t,index:n,title:x(t.dataset.name),text:x(h(".text",t)?.textContent??""),shelves:t.dataset.shelves.split(" ")}));let b=!0,f="",i=1,L=y,m="";const O=t=>x(t).split(/\\s+/).filter(Boolean),q=({title:t,text:n},s)=>s.reduce((l,d)=>{const o=t.indexOf(d);return t===d?l+100:o===0?l+50:o>0?l+(/[\\p{L}\\p{N}]/u.test(t[o-1])?15:30):l+(n.includes(d)?5:1)},0),D=()=>{const t=decodeURIComponent(location.hash.slice(1)),n=new URLSearchParams(location.hash.slice(1)),s=E.some(({id:d})=>d===t);m=n.get("q")??"",v.value=m;const l=s?t:n.get("in");f=E.some(({id:d})=>d===l)?l:"",i=Math.max(1,Number.parseInt(n.get("page"),10)||1),b=!m&&!f&&t!=="all"&&!n.has("page")},B=t=>{const n=new URLSearchParams;m.trim()&&n.set("q",m.trim()),f&&n.set("in",f),i>1&&n.set("page",i);const s=b?"":`#${n.size>0?n:"all"}`;if(s===location.hash)return;const l=s||location.pathname+location.search;try{t?history.pushState(null,"",l):history.replaceState(null,"",l)}catch{}},G=()=>{for(const t of C(".hit",M)){const n=t.parentNode;t.replaceWith(t.textContent),n.normalize()}},I=(t,n)=>{const s=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),l=[];for(;s.nextNode();)l.push(s.currentNode);for(const d of l){const o=d.data,a=x(o);if(a.length!==o.length)continue;const r=[];for(const u of n)for(let p=a.indexOf(u);p>=0;p=a.indexOf(u,p+u.length))r.push([p,p+u.length]);r.sort((u,p)=>u[0]-p[0]);const e=[];let c=0;for(const[u,p]of r){if(u<c)continue;const $=document.createElement("b");$.className="hit",$.textContent=o.slice(u,p),e.push(o.slice(c,u),$),c=p}e.length>0&&d.replaceWith(...e,o.slice(c))}},W=t=>L.filter(n=>n.shelves.includes(t)).length,z=t=>{const n=(a,r,e)=>{const c=A("",()=>g({shelf:a})),u=document.createElement("span");u.className="tab-name",u.textContent=r,c.title=r;const p=document.createElement("span");return p.textContent=w(e),c.append(u," ",p),c.setAttribute("aria-pressed",String(f===a)),c},s=t.slice(0,4),l=t.find(({id:a})=>a===f);l&&!s.includes(l)&&(s.pop(),s.unshift(l));const d=t.filter(a=>!s.includes(a));if(k.replaceChildren(n("","All",L.length),...s.map(({id:a,title:r,count:e})=>n(a,r,e))),k.hidden=t.length<2,d.length===0)return;const o=document.createElement("select");o.setAttribute("aria-label","More sections with results"),o.append(new Option("More",""));for(const{id:a,title:r,count:e}of d)o.append(new Option(`${r} (${w(e)})`,a));o.addEventListener("change",()=>g({shelf:o.value})),k.append(o)},K=t=>{const n=E.findIndex(({id:a})=>a===f),s=O(E[n]?.title??"").filter(a=>a.length>3),l=E.map((a,r)=>({...a,distance:Math.abs(r-n)-s.filter(e=>x(a.title).includes(e)).length*E.length})).sort((a,r)=>a.distance-r.distance),o=(m.trim()?t:n>=0?l:[]).filter(({id:a})=>a!==f).slice(0,6).map(({id:a,title:r})=>{const e=document.createElement("li"),c=document.createElement("a");return c.href=`#${a}`,c.dataset.go=a,c.textContent=r,e.append(c),e});h("ul",T).replaceChildren(...o),T.hidden=o.length===0},U=t=>{N.hidden=t<2;const n=[1,i-1,i,i+1,t].filter((o,a,r)=>o>=1&&o<=t&&r.indexOf(o)===a),s=n.flatMap((o,a)=>{const r=A(w(o),()=>g({page:o}));if(r.setAttribute("aria-label",`Page ${o}`),o===i&&r.setAttribute("aria-current","page"),a===0||o-n[a-1]===1)return[r];const e=document.createElement("span");return e.textContent="\\u2026",[e,r]}),l=A("Previous",()=>g({page:i-1})),d=A("Next",()=>g({page:i+1}));l.disabled=i===1,d.disabled=i>=t,N.replaceChildren(l,...s,d)},H=()=>{R.dataset.page=b?"home":"results";const t=O(m),n=E.map(e=>({...e,count:W(e.id)})).filter(({count:e})=>e>0).sort((e,c)=>c.count-e.count);f&&!n.some(({id:e})=>e===f)&&(f="");const s=L.filter(e=>!f||e.shelves.includes(f)).map(e=>({item:e,score:q(e,t)})).sort((e,c)=>c.score-e.score||e.item.index-c.item.index).map(({item:e})=>e),l=Math.max(1,Math.ceil(s.length/20));i=Math.min(i,l);const d=s.slice((i-1)*20,i*20);G();const o=new Set(s);for(const e of y)e.element.hidden=!o.has(e),e.element.toggleAttribute("data-shown",!1);M.append(...s.map(({element:e})=>e));for(const{element:e}of d){e.toggleAttribute("data-shown",!0);const c=h(".text",e);t.length>0&&c&&I(c,t)}const a=E.find(({id:e})=>e===f)?.title,r=t.length>0?`${w(s.length)} ${s.length===1?"result":"results"} for \\u201C${m.trim()}\\u201D`:`${w(s.length)} ${s.length===1?"link":"links"}`;P.textContent=[r,a&&`in ${a}`,i>1&&`, page ${i} of ${w(l)}`].filter(Boolean).join(" ").replace(" ,",","),P.hidden=s.length===0,z(n),K(n),U(l)},g=t=>{b=t.isHome??!1,t.typed!==void 0&&(m=t.typed),t.shelf!==void 0&&(f=t.shelf),i=t.page??1,B(!0),_(),scrollTo({top:0,behavior:"instant"}),b||P.focus({preventScroll:!0})};let S=!1;const _=()=>{S=!0,v.value=m,v.dispatchEvent(new Event("input"))};document.addEventListener("list:update",()=>{if(L=y.filter(({element:t})=>!t.hidden),S)H();else{const t=b;v.value!==m&&(b=!1),m=v.value,i=1,H(),B(t&&!b),scrollY>0&&scrollTo({top:0,behavior:"instant"})}S=!1}),h("[data-form]").addEventListener("submit",t=>{t.preventDefault(),g({typed:v.value,shelf:f})}),R.addEventListener("click",t=>{if(t.metaKey||t.ctrlKey||t.shiftKey)return;const n=t.target.closest("[data-go]"),s=t.target.closest("[data-home]");!n&&!s||(t.preventDefault(),g({typed:"",shelf:n?.dataset.go??"",isHome:!!s}),s&&v.focus())}),h("[data-all]").addEventListener("click",()=>{g({typed:"",shelf:""})}),h("[data-surprise]").addEventListener("click",()=>{const{element:t}=y[Math.floor(Math.random()*y.length)];g({typed:t.dataset.name,shelf:""})}),addEventListener("popstate",()=>{D(),_()}),D(),S=!0})();';
+
+// src/themes/search.ts
+init_html();
+init_parts();
+
+// raw:src/themes/search.css?raw
+var search_default2 = ':root{--ink: light-dark(#16201f, #e6eeec);--soft: light-dark(#55625f, #a0b0ac);--line: light-dark(#dfe5e3, #28332f);--page: light-dark(#fff, #0e1414);--card: light-dark(#f3f6f5, #17201f);--radius: .875rem;--side: clamp(1rem, 4vw, 2rem)}body{background:var(--page);color:var(--ink)}.finder button,.finder select,.repository{min-height:2.5rem;padding:.375rem 1rem;background:var(--page);border:1px solid var(--line);border-radius:.625rem;font-size:.9375rem;font-weight:500;text-decoration:none;white-space:nowrap}.finder button:hover,.repository:hover{border-color:var(--soft)}.finder button:disabled{opacity:.45;cursor:default}.repository{display:inline-flex;align-items:center}.finder .mode{display:inline-grid;place-items:center;width:2.5rem;padding:0}h1{font-family:var(--display);letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}h1 a{text-decoration:none}.actions{display:flex;gap:.5rem}form[role=search]{display:flex;align-items:center;gap:.75rem;min-width:0;padding:.3125rem .3125rem .3125rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:2rem}form[role=search]:focus-within{border-color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent-ink)}form svg{flex:none;color:var(--soft)}form input{flex:1;min-width:0;height:2.5rem;padding:0;background:none;border:0;font-size:1.0625rem}form input:focus-visible{outline:none}form input::placeholder{color:var(--soft);opacity:1}.finder form button{background:var(--accent);color:var(--on-accent);border-color:transparent;border-radius:2rem;font-weight:600}.js [data-page=home] [data-on=results],.js [data-page=results] [data-on=home]{display:none}[data-page=home]{padding:1rem var(--side) 3rem}[data-page=home] header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.75rem}[data-page=home] .actions{order:-1;justify-self:end}[data-page=home] h1{margin-top:clamp(1rem,9vh,6rem);font-size:clamp(2.25rem,6vw,3.5rem);font-weight:750;text-align:center}[data-page=home] form{width:min(100%,40rem)}.home{display:grid;justify-items:center;max-width:44rem;margin:1.25rem auto 0;text-align:center}.about{max-width:36rem;color:var(--soft)}.starters{display:flex;flex-wrap:wrap;justify-content:center;gap:.625rem;margin-top:1.25rem}.home nav{margin-top:2.75rem}.home h2,aside h3{color:var(--soft);font-size:.9375rem;font-weight:500}.shelves{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.875rem}.shelves a{display:block;padding:.4375rem .875rem;background:var(--card);border:1px solid var(--line);border-radius:2rem;font-size:.9375rem;text-decoration:none}.shelves a:hover,.related a:hover{border-color:var(--accent-ink)}summary{display:inline-block;margin-top:1rem;padding:.375rem .75rem;color:var(--accent-ink);font-weight:500;cursor:pointer}[data-page=results]{--name: 13rem}[data-page=results] header{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:var(--name) minmax(0,42rem) auto;align-items:center;gap:0 1.5rem;padding:.75rem var(--side);background:var(--page);border-bottom:1px solid var(--line)}[data-page=results] h1{font-size:1.125rem;font-weight:700}[data-page=results] .actions{justify-self:end}.results{display:grid;grid-template-columns:var(--name) minmax(0,42rem) minmax(16rem,21rem);gap:0 1.5rem;padding:0 var(--side) 4rem}.column{grid-column:2;min-width:0}.tabs{grid-column:2 / -1;display:flex;gap:.25rem;margin-left:-.75rem;overflow-x:auto;scrollbar-width:none}.finder .tabs button,.finder .tabs select{flex:none;min-height:3rem;padding:0 .75rem;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--soft)}.finder .tabs select{max-width:8rem}.tabs option{background:var(--page);color:var(--ink)}.finder .tabs button:hover{color:var(--ink)}.finder .tabs button[aria-pressed=true]{border-color:var(--accent-ink);color:var(--accent-ink);font-weight:600}.tabs :focus-visible{outline-offset:-3px}.tabs span{font-size:.8125rem;font-variant-numeric:tabular-nums}.tabs .tab-name{display:inline-block;max-width:11.5rem;overflow:hidden;font-size:.9375rem;text-overflow:ellipsis;vertical-align:bottom}.filters{display:flex;gap:.375rem;padding:.75rem 0 .25rem;overflow-x:auto;scrollbar-width:none}.finder .filter{flex:none;min-height:2rem;padding:.125rem .75rem;border-radius:2rem;color:var(--soft);font-size:.8125rem}.finder .filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.filters :focus-visible{outline-offset:-2px}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.status{padding:.75rem 0 1.25rem;color:var(--soft);font-size:.9375rem;overflow-wrap:anywhere}.status:focus-visible{outline:none}ol{margin:0;padding:0;list-style:none}.js [data-results]>:not([data-shown]){display:none}[data-item]{margin-bottom:2rem;scroll-margin-top:6rem}.place{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.35}.place div{min-width:0}.host,.section{display:block}.section{color:var(--soft);font-size:.8125rem}.icon{flex:none;display:grid;place-items:center;width:2rem;height:2rem;background:light-dark(oklch(.94 .035 var(--hue, 180)),oklch(.32 .045 var(--hue, 180)));border-radius:50%;font-size:.875rem;font-weight:600}.icon:before{content:attr(data-initial)}.icon:has(img){background:#fff;border:1px solid var(--line)}.icon:has(img):before{content:none}.icon img{object-fit:contain}[data-item] h3{margin-top:.375rem;font-size:1.3125rem;font-weight:500;line-height:1.3}.title{color:var(--accent-ink);text-decoration:none}.title:hover,aside li a:hover{text-decoration:underline;text-underline-offset:3px}.title:visited{color:color-mix(in oklab,var(--accent-ink),var(--soft) 65%)}.text{margin-top:.25rem;color:color-mix(in oklab,var(--ink),var(--soft) 45%)}.hit{color:var(--ink);font-weight:700}.more{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.375rem;font-size:.9375rem}.more a{color:var(--accent-ink);text-underline-offset:3px}.markers{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.5rem}.marker{padding:.0625rem .5rem;background:var(--card);border-radius:.375rem;color:var(--soft);font-size:.8125rem}.empty{padding:2rem 0}.empty button{margin-top:1rem}.related{padding:1.5rem 0;border-top:1px solid var(--line)}.related h2{font-size:1.125rem}.related ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.5rem;margin-top:.875rem}.related a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.375rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:2rem;text-decoration:none}.related a:after{content:"\\203a" / "";color:var(--soft)}.pages{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;padding-top:1.25rem;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.finder .pages button{min-width:2.5rem;padding-inline:.75rem}.finder .pages [aria-current]{background:var(--accent);border-color:transparent;color:var(--on-accent)}aside{align-self:start;margin-top:1.25rem;padding:1.25rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.9375rem}aside h2{font-size:1.1875rem;line-height:1.3}aside h2+p{margin-top:.375rem;color:var(--soft)}.facts{display:flex;gap:1.5rem;margin:1rem 0;padding:.75rem 0;border-block:1px solid var(--line)}aside ul{margin:.5rem 0 1rem}aside li{display:flex;justify-content:space-between;gap:1rem;padding:.1875rem 0}aside li a{color:var(--accent-ink);text-decoration:none}aside li span{color:var(--soft);font-variant-numeric:tabular-nums}@media(max-width:75rem){[data-page=results]{--name: 9rem}.results{grid-template-columns:var(--name) minmax(0,42rem)}aside{grid-column:2;margin-top:2.5rem}}@media(max-width:55rem){[data-page=results] header{grid-template-columns:minmax(0,1fr) auto;gap:.625rem 1rem}[data-page=results] form{grid-column:1 / -1;grid-row:2}[data-page=results] .actions>:not(.mode){display:none}.results{grid-template-columns:minmax(0,1fr)}.finder .actions>:not(.mode){padding-inline:.75rem}.tabs,.column,aside{grid-column:1}.tabs,.filters{margin-inline:calc(var(--side) * -1);padding-inline:calc(var(--side) - .75rem)}.filters{padding-inline:var(--side)}.finder form button{padding-inline:.875rem}}';
+
+// src/themes/search.ts
+var FIRST = 12;
+var LARGEST = 5;
+function shelvesOf(site) {
+  if (!isGrouped(site)) return [];
+  let shelves = site.groups;
+  for (; ; ) {
+    const main2 = shelves.find(
+      ({ count: count2, children }) => count2 > site.items.length / 2 && children.length > 1
+    );
+    if (!main2) return shelves;
+    shelves = shelves.flatMap(
+      (shelf) => shelf === main2 ? main2.children : [shelf]
+    );
+  }
+}
+var itemsOf2 = ({ items, children }) => [
+  ...items,
+  ...children.flatMap(itemsOf2)
+];
+var LINKS_AT_THE_END = /\s*\((?:<a [^>]*>[^<]*<\/a>(?:,\s*)?)+\)\.?(?=(?:<\/p>)?$)/;
+function splitLinks(item) {
+  const { descriptionHtml, links: links3 } = item;
+  const more = descriptionHtml?.match(LINKS_AT_THE_END)?.[0];
+  if (!descriptionHtml || !more) {
+    return { text: description(item) || null, more: [] };
+  }
+  const amount2 = more.match(/<a /g)?.length ?? 0;
+  const rest = descriptionHtml.replace(LINKS_AT_THE_END, "");
+  return {
+    text: description({ ...item, descriptionHtml: rest }) || null,
+    more: links3.slice(-amount2)
+  };
+}
+var amount = (value2) => value2.toLocaleString("en");
+var initial = (title) => (title.match(/[\p{L}\p{N}]/u)?.[0] ?? "#").toUpperCase();
+var result = (item, site, shelves, id, favicon) => {
+  const { text: text8, more } = splitLinks(item);
+  const section2 = item.sections.at(-1);
+  return html8`<li ${itemAttributes(item, site)} data-shelves="${shelves.join(" ")}"${id && html8` id="${id}"`}>
+<div class="place">${favicon ? html8`<span class="icon"><img src="${favicon}" alt="" width="18" height="18" loading="lazy" decoding="async"></span>` : html8`<span class="icon" style="${hue(section2?.index ?? 0)}" aria-hidden="true" data-initial="${initial(item.title)}"></span>`}<div><span class="host">${item.host}</span>${section2 && html8`<span class="section">${section2.title}</span>`}</div></div>
+<h3>${link3(item, "title")}</h3>
+${text8 && html8`<p class="text">${text8}</p>`}
+${more.length > 0 && html8`<p class="more">${more.map(({ title, url }) => html8`<a href="${url}" target="_blank" rel="noopener">${title}</a>`)}</p>`}
+${markerList(item)}
+</li>`;
+};
+var search2 = {
+  name: "search",
+  description: "A search page with ranked results, for very long lists",
+  uses: ["long", "tools"],
+  defaults: {
+    color: "#0f766e",
+    font: "inter",
+    mode: "auto",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: { favicons: external_exports2.boolean().default(false) },
+  surfaces: { light: "#ffffff", dark: "#0e1414" },
+  css: search_default2,
+  render: async (site, { favicons }, { findFavicons }) => {
+    const icons = favicons ? await findFavicons?.(site.items) : void 0;
+    const shelves = shelvesOf(site);
+    const largest = [...shelves].sort((a, b) => b.count - a.count);
+    const first2 = new Set(largest.slice(0, FIRST));
+    const shelfLink = ({ id, title, count: links3 }, isListed = true) => html8`<li><a href="#${id}" data-go="${id}"${isListed && html8` data-shelf="${title}"`}>${title}</a>${!isListed && html8` <span>${amount(links3)}</span>`}</li>`;
+    const places = /* @__PURE__ */ new Map();
+    const ids = /* @__PURE__ */ new Map();
+    for (const shelf of shelves) {
+      const items = itemsOf2(shelf);
+      for (const { id } of items) {
+        places.set(id, [...places.get(id) ?? [], shelf.id]);
+      }
+      const start = items.find(({ id }) => !ids.has(id));
+      if (start) ids.set(start.id, shelf.id);
+    }
+    const total = amount(site.items.length);
+    const others = shelves.filter((shelf) => !first2.has(shelf));
+    return html8`<div class="finder" data-finder data-page="home">
+<header>
+<h1><a href="#" data-home>${site.title}</a></h1>
+<form role="search" data-form data-js><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M9 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm4 9.5 4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><input type="search" data-search placeholder="Search ${total} links" aria-label="Search links" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit">Search</button></form>
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</header>
+<main>
+<section class="home" data-on="home">
+${site.description && html8`<p class="about">${site.description}</p>`}
+<p class="starters" data-js><button type="button" data-surprise>Surprise me</button><button type="button" data-all>See all ${total} links</button></p>
+${shelves.length > 1 && html8`<nav aria-labelledby="browse"><h2 id="browse">Browse by section</h2>
+<ul class="shelves">${shelves.filter((shelf) => first2.has(shelf)).map((shelf) => shelfLink(shelf))}</ul>
+${others.length > 0 && html8`<details><summary>${others.length} more sections</summary><ul class="shelves">${others.map((shelf) => shelfLink(shelf))}</ul></details>`}
+</nav>`}
+</section>
+<div class="results" data-on="results">
+<div class="tabs" role="group" aria-label="Sections with results" data-tabs data-js></div>
+<div class="column">
+<h2 class="heard">Links</h2>
+${markerFilters(site)}
+<p class="status" data-status aria-live="polite" tabindex="-1">${total} links</p>
+<ol data-results>${site.items.map((item) => result(item, site, places.get(item.id) ?? [], ids.get(item.id), icons?.get(item.url)))}</ol>
+<div class="empty" data-empty hidden><p>Nothing found. Try fewer or shorter words.</p><button type="button" data-clear>See all the links</button></div>
+<nav class="related" aria-labelledby="related" data-related data-js hidden><h2 id="related">Related sections</h2><ul></ul></nav>
+<nav class="pages" aria-label="Pages of results" data-pages data-js hidden></nav>
+</div>
+<aside>
+<h2>${site.title}</h2>
+${site.description && html8`<p>${site.description}</p>`}
+<p class="facts">${count(site)}${shelves.length > 1 && html8`<span><b>${shelves.length}</b> sections</span>`}</p>
+${shelves.length > LARGEST && html8`<h3>Largest sections</h3><ul>${largest.slice(0, LARGEST).map((shelf) => shelfLink(shelf, false))}</ul>`}
+${repositoryLink(site)}
+</aside>
+</div>
+</main>
+</div>
+<script>${raw2(search_default)}</script>`;
+  }
+};
+
 // src/themes/swatch.ts
 init_html();
 
@@ -42104,16 +42233,16 @@ var swatch_default = ':root{--radius: 2px;--page: light-dark(#fafafa, #111111);-
 // src/themes/swatch.ts
 var PALETTES = ["oklch", "wada"];
 var columnsFor = (size2) => [5, 6, 9].includes(size2) ? 3 : Math.min(size2, 4);
-var itemsOf2 = ({ items, children }) => [
+var itemsOf3 = ({ items, children }) => [
   ...items,
-  ...children.flatMap(itemsOf2)
+  ...children.flatMap(itemsOf3)
 ];
 var sectionOf = ({ sections }) => sections[0]?.id ?? "";
 function paint(site, palette, color2) {
   const scales = new Map(
     site.sections.map(({ id }) => [id, /* @__PURE__ */ new Set()])
   );
-  for (const item of site.groups.flatMap(itemsOf2)) {
+  for (const item of site.groups.flatMap(itemsOf3)) {
     const id = sectionOf(item);
     scales.set(id, (scales.get(id) ?? /* @__PURE__ */ new Set()).add(item.id));
   }
@@ -42711,7 +42840,8 @@ var themes = [
   dex,
   trail2,
   roadmap,
-  chat
+  chat,
+  search2
 ];
 function findTheme(name) {
   const theme = themes.find((candidate) => candidate.name === name);
@@ -42736,9 +42866,9 @@ var settingsSchema = ({ defaults, extras }) => external_exports2.object({
 // src/config.ts
 var hasTemplate = (config) => "file" in config.theme;
 function check(schema, input, prefix = []) {
-  const result = schema.safeParse(input);
-  if (result.success) return result.data;
-  const problems = result.error.issues.map(({ path: path4, message: message2 }) => {
+  const result2 = schema.safeParse(input);
+  if (result2.success) return result2.data;
+  const problems = result2.error.issues.map(({ path: path4, message: message2 }) => {
     const place = [...prefix, ...path4].join(".");
     return place ? `${place}: ${message2}` : message2;
   });
@@ -42953,12 +43083,12 @@ async function findPreview(url, seen) {
     return void 0;
   }
 }
-function spread(list16, amount) {
-  if (amount >= list16.length) return list16;
+function spread(list16, amount2) {
+  if (amount2 >= list16.length) return list16;
   const chosen = new Set(
     Array.from(
-      { length: amount },
-      (_, index2) => Math.floor(index2 * list16.length / amount)
+      { length: amount2 },
+      (_, index2) => Math.floor(index2 * list16.length / amount2)
     )
   );
   return [
@@ -42966,7 +43096,7 @@ function spread(list16, amount) {
     ...list16.filter((_, index2) => !chosen.has(index2))
   ];
 }
-async function downloadPreviews(groups, amount) {
+async function downloadPreviews(groups, amount2) {
   const previews = /* @__PURE__ */ new Map();
   const seen = /* @__PURE__ */ new Set();
   const waiting = [...groups];
@@ -42974,9 +43104,9 @@ async function downloadPreviews(groups, amount) {
     for (let group = waiting.shift(); group; group = waiting.shift()) {
       const urls = spread(
         [...new Set(group)].filter((url) => /^https?:/i.test(url)),
-        amount
+        amount2
       );
-      let missing = amount;
+      let missing = amount2;
       while (missing > 0 && urls.length > 0) {
         const batch = urls.splice(0, Math.min(missing, AT_ONCE2));
         await Promise.all(
@@ -43342,8 +43472,8 @@ async function build({
         favicons = await downloadFavicons(items);
         return new Map([...favicons].map(([url2, { path: path4 }]) => [url2, path4]));
       },
-      async findPreviews(groups, amount) {
-        previews = await downloadPreviews(groups, amount);
+      async findPreviews(groups, amount2) {
+        previews = await downloadPreviews(groups, amount2);
         return previews;
       },
       async previousPage() {

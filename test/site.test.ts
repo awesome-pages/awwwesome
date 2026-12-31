@@ -101,7 +101,9 @@ describe.each(themes.map(({ name }) => name))('theme %s', (theme) => {
 		async (groupBy) => {
 			const document = await page(`${yaml}  groupBy: ${groupBy}\n`);
 			const titles = [
-				...document.querySelectorAll('main h2, main section h3'),
+				...document.querySelectorAll(
+					'main h2, main section h3, main [data-shelf]',
+				),
 			].map((title) => title.textContent);
 
 			const has = (text: string) =>
@@ -793,6 +795,122 @@ describe('the chat theme', () => {
 			colors: 'green',
 			ownColor: '',
 		});
+	});
+});
+
+describe('the search theme', () => {
+	const MANY = Array.from(
+		{ length: 30 },
+		(_, i) => `- [Game ${i + 1}](https://games.dev/${i + 1}) - Fun.`,
+	).join('\n');
+	const SOFTWARE = `# My list\n## Software\n### Photos\n- [Gallery](https://a.dev) - Shows any photo. ([Demo](https://a.dev/demo), [Source Code](https://a.dev/code))\n- [Photo Prism](https://b.dev) - Sorts pictures.\n### Games\n${MANY}\n## Others\n- [Notes](https://c.dev) - Text and a photo.`;
+	const open = async (hash = '') => {
+		const { html } = await renderSite(
+			SOFTWARE,
+			readConfig('theme: { name: search }'),
+			SOURCE,
+		);
+		const { window } = new JSDOM(html, {
+			runScripts: 'dangerously',
+			url: `https://owner.github.io/list/${hash}`,
+			pretendToBeVisual: true,
+			beforeParse(window) {
+				Object.assign(window, {
+					scrollTo() {},
+					matchMedia: () => ({ matches: true, addEventListener() {} }),
+				});
+			},
+		});
+		const { document } = window;
+		return {
+			window,
+			document,
+			shown: () =>
+				[...document.querySelectorAll('[data-shown] .title')].map(
+					({ textContent }) => textContent,
+				),
+			tabs: () =>
+				[...document.querySelectorAll('[data-tabs] button')].map(
+					({ textContent }) => textContent,
+				),
+			view: () =>
+				document.querySelector<HTMLElement>('[data-finder]')?.dataset.page,
+			click: (selector: string) =>
+				document.querySelector<HTMLElement>(selector)?.click(),
+			type: (text: string) => {
+				const field = document.querySelector<HTMLInputElement>('[data-search]');
+				if (!field) throw new Error('There is no search');
+				field.value = text;
+				field.dispatchEvent(new window.Event('input'));
+			},
+		};
+	};
+
+	it('should start by asking, with the sections that divide the list', async () => {
+		const { document, view } = await open();
+		expect(view()).toBe('home');
+		const shelves = [...document.querySelectorAll('.home [data-shelf]')];
+		expect(shelves.map(({ textContent }) => textContent)).toEqual([
+			'Photos',
+			'Games',
+			'Others',
+		]);
+	});
+
+	it('should put first what has the word in its name', async () => {
+		const { document, window, shown, tabs, type, view } = await open();
+		type('photo');
+		expect(view()).toBe('results');
+		expect(shown()).toEqual(['Photo Prism', 'Gallery', 'Notes']);
+		expect(tabs()).toEqual(['All 3', 'Photos 2', 'Others 1']);
+		expect(document.querySelector('.hit')?.textContent).toBe('photo');
+		expect(window.location.hash).toBe('#q=photo');
+
+		type('');
+		expect(document.querySelector('.hit')).toBeNull();
+	});
+
+	it('should keep the counts of the other sections in one of them', async () => {
+		const { shown, tabs, type, click } = await open();
+		type('photo');
+		click('[data-tabs] button:last-of-type');
+		expect(shown()).toEqual(['Notes']);
+		expect(tabs()).toEqual(['All 3', 'Photos 2', 'Others 1']);
+		// The section that was open has none of these
+		type('prism');
+		expect(shown()).toEqual(['Photo Prism']);
+	});
+
+	it('should show the page that the address says', async () => {
+		const { document, shown } = await open('#in=games&page=2');
+		expect(shown()).toHaveLength(10);
+		expect(shown()[0]).toBe('Game 21');
+		expect(document.querySelector('[data-status]')?.textContent).toBe(
+			'30 links in Games, page 2 of 2',
+		);
+	});
+
+	it('should open a section, and go back to the start', async () => {
+		const { window, shown, click, view } = await open();
+		click('[data-shelf="Photos"]');
+		expect(shown()).toEqual(['Gallery', 'Photo Prism']);
+		expect(window.location.hash).toBe('#in=photos');
+		click('[data-home]');
+		expect(view()).toBe('home');
+		expect(window.location.hash).toBe('');
+	});
+
+	it('should give a line to the links at the end of a description', async () => {
+		const { document } = await open();
+		const gallery = document.querySelector('[data-name="Gallery"]');
+		expect(gallery?.querySelector('.text')?.textContent).toBe(
+			'Shows any photo.',
+		);
+		const more = [...(gallery?.querySelectorAll('.more a') ?? [])];
+		expect(more.map(({ textContent }) => textContent)).toEqual([
+			'Demo',
+			'Source Code',
+		]);
 	});
 });
 

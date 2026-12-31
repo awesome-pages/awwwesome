@@ -197,16 +197,18 @@ export function Configurator({
 								/>
 								Site icons
 							</label>
-							<label className="check">
-								<input
-									type="checkbox"
-									checked={Boolean(draft.settings.images)}
-									onChange={(event) =>
-										set('images', event.target.checked ? IMAGES : undefined)
-									}
-								/>
-								Preview images in some links
-							</label>
+							{'images' in theme.extras && (
+								<label className="check">
+									<input
+										type="checkbox"
+										checked={Boolean(draft.settings.images)}
+										onChange={(event) =>
+											set('images', event.target.checked ? IMAGES : undefined)
+										}
+									/>
+									Preview images in some links
+								</label>
+							)}
 							<p className="soft">
 								They are downloaded when your site is published, so the preview
 								does not show them.

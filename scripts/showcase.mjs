@@ -29,7 +29,9 @@ async function takeAll(folder) {
 			img { width: 100%; aspect-ratio: 8 / 5; border-radius: 12px; display: block }
 		</style>${images.join('')}`,
 	);
-	takePicture(folder, 'docs/images/themes.jpg', 1800, 1162, '1800,1162');
+	takePicture(folder, 'docs/images/themes.jpg', 1800, 1162, {
+		screen: '1800,1162',
+	});
 }
 
 const wanted = process.argv.slice(2);
@@ -51,7 +53,7 @@ try {
 	const links = {};
 	await mkdir('app/public/showcase', { recursive: true });
 	for (const example of EXAMPLES) {
-		const { repository, theme } = example;
+		const { repository, theme, place } = example;
 		links[repository] = countOf(example);
 		if (wanted.length > 0 && !wanted.includes(theme)) continue;
 		const list = await loadList(readAddress(repository));
@@ -65,7 +67,9 @@ try {
 		const out = path.join(folder, `${theme}-site`);
 		const name = repository.split('/').slice(0, 2).join('/');
 		build(source, '-r', name, '-o', out);
-		takePicture(out, `app/public/showcase/${theme}.jpg`, 1200, 750);
+		takePicture(out, `app/public/showcase/${theme}.jpg`, 1200, 750, {
+			place,
+		});
 		const html = await readFile(path.join(out, 'index.html'), 'utf8');
 		links[repository] = html.match(/<\w+ [^>]*data-item\b/g)?.length ?? 0;
 		console.log(theme, repository, links[repository]);

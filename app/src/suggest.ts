@@ -57,6 +57,11 @@ export function suggestThemes(
 			`It has ${nested} subsections, which become branches of a diagram`,
 		],
 		[
+			'search',
+			links > 500,
+			`With ${links} links, it is faster to search than to scroll`,
+		],
+		[
 			'chat',
 			UPDATES.test(title),
 			'It is the kind of list that keeps growing, and visitors see what is new',
