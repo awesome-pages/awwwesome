@@ -27,7 +27,7 @@
 You keep writing your list in Markdown, as always. awwwesome reads it and publishes a site with
 search, filters and the look you chose. When the list changes, the site changes too.
 
-- **20 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
+- **21 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
 - **A page for your own links:** the `profile` theme turns a short README into a page with your photo, big buttons and the icons of your networks.
 - **Yours in a few clicks:** color, font, light or dark, grouping and order, with a live preview.
 - **No format to learn.** It understands sections, descriptions and markers such as 🔓 and 💰, and turns them into filters.
@@ -126,7 +126,7 @@ pnpm install
 | Document | What's in it |
 | --- | --- |
 | [Publish your list](docs/publishing.md) | The steps, the workflow and the inputs of the Action |
-| [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 20 themes |
+| [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 21 themes |
 | [Your own theme](docs/own-theme.md) | A page that you write in HTML, and the data it reads |
 | [Command line](docs/command-line.md) | Building the site without the Action, and search engines |
 | [Development](docs/development.md) | How the code is organized, and how to make a theme |

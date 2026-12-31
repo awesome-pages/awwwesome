@@ -624,6 +624,67 @@ it('should convert colors from and to OKLCH', () => {
 	expect(Math.abs(hueOf(vivid) - 150)).toBeLessThan(2);
 });
 
+describe('the trail theme', () => {
+	const TRAIL = 'theme: { name: trail }';
+	const STAGES =
+		'# My list\n## One\n- [A](https://a.dev) - Text of A.\n- [B](https://b.dev)\n## Two\n- [C](https://c.dev)\n- [A again](https://a.dev)';
+	const textOf = (document: Document, selector: string) =>
+		document.querySelector(selector)?.textContent;
+	const click = (document: Document, selector: string) =>
+		document.querySelector<HTMLElement>(selector)?.click();
+
+	it('should start at the first stop', async () => {
+		const document = await page(TRAIL, STAGES);
+
+		expect(textOf(document, '[data-next-label]')).toBe('First stop');
+		expect(textOf(document, '[data-next-title]')).toBe('A');
+		expect(textOf(document, '[data-next-description]')).toBe('Text of A.');
+		expect(
+			document.querySelector('[data-next-link]')?.getAttribute('href'),
+		).toBe('https://a.dev');
+	});
+
+	it('should mark a stop as done only when the visitor says so', async () => {
+		const document = await page(TRAIL, STAGES);
+		click(document, '[data-link]');
+		expect(textOf(document, '[data-done-total]')).toBe('0');
+
+		click(document, '[data-done-toggle]');
+		// The same address is in two stops
+		expect(textOf(document, '[data-done-total]')).toBe('2');
+		expect(textOf(document, '[data-next-title]')).toBe('B');
+		expect(
+			document.defaultView?.localStorage.getItem('awwwesome:done:/list/'),
+		).toBe('["https://a.dev"]');
+
+		click(document, '[data-done-toggle]');
+		expect(textOf(document, '[data-done-total]')).toBe('0');
+	});
+
+	it('should reach the summit, and ask before starting over', async () => {
+		const document = await page(TRAIL, STAGES);
+		for (let stop = 0; stop < 3; stop++) click(document, '[data-next-done]');
+
+		const next = document.querySelector<HTMLElement>('[data-next]');
+		expect(next?.hidden).toBe(true);
+		expect(textOf(document, '[data-summit-title]')).toBe(
+			'You reached the summit',
+		);
+		click(document, '[data-restart]');
+		expect(textOf(document, '[data-done-total]')).toBe('4');
+		click(document, '[data-restart]');
+		expect(textOf(document, '[data-done-total]')).toBe('0');
+		expect(next?.hidden).toBe(false);
+	});
+
+	it('should have no signs when there is a single stage', async () => {
+		const document = await page(TRAIL, '# My list\n- [A](https://a.dev)');
+
+		expect(document.querySelector('.sign')).toBeNull();
+		expect(textOf(document, '[data-next-title]')).toBe('A');
+	});
+});
+
 describe('the dex theme', () => {
 	const DEX = 'theme: { name: dex }';
 	const list = (names: string[]) =>

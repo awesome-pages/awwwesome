@@ -62,6 +62,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `toolbox` | A friendly catalog of tools, with an icon for each section. See [A catalog of tools](#a-catalog-of-tools) |
 | `swatch` | Paint samples, with a scale of tones for each section. See [Paint samples](#paint-samples) |
 | `dex` | A game of creatures to discover, one for each link. See [Creatures to discover](#creatures-to-discover) |
+| `trail` | A path to follow in order, for lists of things to learn. See [A path to learn](#a-path-to-learn) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -138,6 +139,21 @@ theme:
 - A link keeps its creature when the list changes: the build reads it from the site that is online, when it knows the address. The action always knows it, and the command needs `--url`.
 - There are 277 creatures. Longer lists repeat them.
 - The drawings are from [Tuxemon](https://www.tuxemon.org), an open source game, and their licenses ask for credit. The site comes with a page, `credits.html`, that names who drew each one. Keep the link to it.
+
+## A path to learn
+
+The `trail` theme turns a list of courses, tutorials or books into a trail on a map, to follow from the first link to the last one. It suits lists that are already in the order of study.
+
+```yaml
+theme:
+  name: trail
+```
+
+- Each section is a stage, and each link is a stop. The first stop that is not done is always at the top, with a button to go on.
+- Visitors mark each stop as done themselves, because opening a course is not finishing it.
+- The progress is kept in the browser of each visitor, and nowhere else.
+- When a link changes of address, its stop is no longer marked as done.
+- A list without an order, such as a catalog of tools, looks better in another theme.
 
 ## A page for your own links
 

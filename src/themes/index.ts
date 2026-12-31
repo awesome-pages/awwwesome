@@ -20,6 +20,7 @@ import { table } from './table';
 import { terminal } from './terminal';
 import type { Theme } from './theme';
 import { toolbox } from './toolbox';
+import { trail } from './trail';
 import { wada } from './wada';
 
 /** In the order they are offered. The first one is the default. */
@@ -44,6 +45,7 @@ export const themes = [
 	swatch,
 	profile,
 	dex,
+	trail,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

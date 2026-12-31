@@ -143,6 +143,12 @@ export const EXAMPLES: Example[] = [
 		hide: ['Introduction'],
 	},
 	{
+		repository: 'siboehm/awesome-learn-datascience',
+		theme: 'trail',
+		title: 'Data Science for Beginners',
+		description: 'Resources to learn data science, in order',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',
