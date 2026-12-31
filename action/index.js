@@ -38470,11 +38470,12 @@ var toRgb = (hex) => {
   return [value2 >> 16 & 255, value2 >> 8 & 255, value2 & 255];
 };
 var toHex = (rgb) => `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
+var toLinear = (channel) => {
+  const c = channel / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
 function luminance(hex) {
-  const [r, g, b] = toRgb(hex).map((channel) => {
-    const c = channel / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
+  const [r, g, b] = toRgb(hex).map(toLinear);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 function contrast(a, b) {
@@ -38491,6 +38492,47 @@ function readable(color2, background, ratio = 4.5) {
   }
   return textOn(background);
 }
+var fromLinear = (c) => 255 * (c <= 31308e-7 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+function toOklab(hex) {
+  const [r, g, b] = toRgb(hex).map(toLinear);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  ];
+}
+function hueOf(hex) {
+  const [, a, b] = toOklab(hex);
+  return (Math.atan2(b, a) * 180 / Math.PI + 360) % 360;
+}
+var oklchToLinear = ([lightness, chroma, hue2]) => {
+  const angle = hue2 * Math.PI / 180;
+  const [a, b] = [chroma * Math.cos(angle), chroma * Math.sin(angle)];
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s
+  ];
+};
+function fitToSrgb([lightness, chroma, hue2]) {
+  let c = chroma;
+  const isOutside = (channel) => channel < -5e-4 || channel > 1.0005;
+  while (c > 0 && oklchToLinear([lightness, c, hue2]).some(isOutside)) {
+    c = Math.max(0, c - 4e-3);
+  }
+  return [lightness, c, hue2];
+}
+var fromOklch = (color2) => toHex(
+  oklchToLinear(fitToSrgb(color2)).map(
+    (channel) => fromLinear(Math.min(1, Math.max(0, channel)))
+  )
+);
 
 // src/themes/poster.ts
 init_html();
@@ -38809,6 +38851,328 @@ ${site.groups.map(
 </div>`
 };
 
+// src/themes/swatch.ts
+init_html();
+
+// src/wada-colors.json
+var wada_colors_default = {
+  "Hermosa Pink": "#f9c1ce",
+  "Corinthian Pink": "#f8b6ba",
+  "Cameo Pink": "#e0b3b6",
+  Fawn: "#d1b0a7",
+  "Light Brown Drab": "#b59392",
+  "Coral Red": "#f58e84",
+  "Fresh Color": "#f6917e",
+  "Grenadine Pink": "#f48067",
+  "Eosine Pink": "#f37f94",
+  "Spinel Red": "#f27291",
+  "Old Rose": "#d46d7a",
+  "Eugenia Red A": "#e2625e",
+  "Eugenia Red B": "#da525d",
+  "Raw Sienna": "#bb7125",
+  "Vinaceous Tawny": "#c56127",
+  "Jasper Red": "#eb5324",
+  "Spectrum Red": "#e31f26",
+  "Red Orange": "#dd4027",
+  "Etruscan Red": "#c55347",
+  "Burnt Sienna": "#ae5224",
+  "Ochre Red": "#ab544d",
+  Scarlet: "#cb2f43",
+  Carmine: "#cc1236",
+  "Indian Lake": "#c53c69",
+  "Rosolanc Purple": "#b73f74",
+  "Pomegranite Purple": "#b71f57",
+  "Hydrangea Red": "#a94151",
+  "Brick Red": "#a84222",
+  "Carmine Red": "#a62c37",
+  "Pompeian Red": "#ab2439",
+  Red: "#a72144",
+  Brown: "#7c4226",
+  "Hay's Russet": "#793327",
+  "Vandyke Red": "#82241f",
+  "Pansy Purple": "#7d133a",
+  "Pale Burnt Lake": "#802626",
+  "Violet Red": "#642d5e",
+  "Vistoris Lake": "#6d4145",
+  "Sulpher Yellow": "#f5ecc2",
+  "Pale Lemon Yellow": "#ffefae",
+  "Naples Yellow": "#fbe6a0",
+  "Ivory Buff": "#ebd3a2",
+  "Seashell Pink": "#fdd4bd",
+  "Light Pinkish Cinnamon": "#fcc79b",
+  "Pinkish Cinnamon": "#eeb480",
+  "Cinnamon Buff": "#fdc57e",
+  "Cream Yellow": "#fdbf68",
+  "Golden Yellow": "#f3a257",
+  "Vinaceous Cinnamon": "#eea78c",
+  "Ochraceous Salmon": "#d8a37b",
+  "Isabella Color": "#c5a56e",
+  Maple: "#c59f6b",
+  "Olive Buff": "#c1c494",
+  Ecru: "#c2ae93",
+  Yellow: "#fff200",
+  "Lemon Yellow": "#f8ed43",
+  "Apricot Yellow": "#ffdd00",
+  "Pyrite Yellow": "#cab356",
+  "Olive Ocher": "#d6b43e",
+  "Yellow Ocher": "#e2b540",
+  "Orange Yellow": "#fcb315",
+  "Yellow Orange": "#f99d1b",
+  "Apricot Orange": "#f68c50",
+  Orange: "#f37420",
+  "Peach Red": "#f15a30",
+  "English Red": "#d96629",
+  "Cinnamon Rufous": "#c27544",
+  "Orange Rufous": "#c16b27",
+  "Sulphine Yellow": "#c19f2c",
+  Khaki: "#bc892b",
+  "Citron Yellow": "#b2b73e",
+  Citrine: "#b09f36",
+  "Buffy Citrine": "#96874d",
+  "Dark Citrine": "#8b835b",
+  "Light Grayish Olive": "#848061",
+  "Krongbergs Green": "#84875e",
+  Olive: "#837e31",
+  "Orange Citrine": "#986f2d",
+  "Sudan Brown": "#a36752",
+  "Olive Green": "#6b7140",
+  "Light Brownish Olive": "#806e4b",
+  "Deep Grayish Olive": "#635a3a",
+  "Pale Raw Umber": "#71502f",
+  Sepia: "#644b1e",
+  "Madder Brown": "#762c19",
+  "Mars Brown Tobacco": "#653514",
+  "Vandyke Brown": "#4b3317",
+  "Turquoise Green": "#b5decc",
+  "Glaucous Green": "#b4cdc2",
+  "Dark Greenish Glaucous": "#b7c2a9",
+  "Yellow Green": "#afd472",
+  "Light Green Yellow": "#c7d14f",
+  "Night Green": "#87c540",
+  "Olive Yellow": "#a6a159",
+  "Artemesia Green": "#709390",
+  "Andover Green": "#6d7e77",
+  "Rainette Green": "#8fa071",
+  "Chromium Green": "#719470",
+  "Pistachio Green": "#648f7b",
+  "Sea Green": "#00b49b",
+  "Benzol Green": "#00978d",
+  "Light Porcelain Green": "#00908a",
+  Green: "#489b6e",
+  "Dull Viridian Green": "#009465",
+  "Oil Green": "#819238",
+  "Diamine Green": "#1a7444",
+  "Cossack Green": "#437742",
+  "Lincoln Green": "#555832",
+  "Blackish Olive": "#42533e",
+  "Deep Slate Olive": "#253122",
+  "Nile Blue": "#bce4e5",
+  "Pale King's Blue": "#a7d4e4",
+  "Light Glaucous Blue": "#a5c8d1",
+  "Salvia Blue": "#97acc8",
+  "Cobalt Green": "#96d1aa",
+  "Calamine Blue": "#78cdd0",
+  "Venice Green": "#62c6bf",
+  "Cerulian Blue": "#0093a5",
+  "Peacock Blue": "#00939b",
+  "Green Blue": "#099197",
+  "Olympic Blue": "#5a82b3",
+  Blue: "#006eb8",
+  "Antwarp Blue": "#007190",
+  "Helvetia Blue": "#005b8d",
+  "Dark Medici Blue": "#547076",
+  "Dusky Green": "#004f46",
+  "Deep Lyons Blue": "#1c4286",
+  "Violet Blue": "#40456a",
+  "Vandar Poel's Blue": "#064f6e",
+  "Dark Tyrian Blue": "#12354e",
+  "Dull Violet Black": "#1e0e3f",
+  "Deep Indigo": "#051230",
+  "Deep Slate Green": "#112f2c",
+  "Grayish Lavender A": "#b5b1d8",
+  "Grayish Lavender B": "#c0a9b3",
+  "Laelia Pink": "#ca92a8",
+  Lilac: "#b984af",
+  "Eupatorium Purple": "#bf5892",
+  "Light Mauve": "#9a72aa",
+  "Aconite Violet": "#a36aa5",
+  "Dull Blue Violet": "#80719e",
+  "Dark Soft Violet": "#66629c",
+  "Blue Violet": "#6450a1",
+  "Purple Drab": "#84565b",
+  "Deep Violet / Plumbeous": "#70727c",
+  "Veronia Purple": "#8c4c62",
+  "Dark Slate Purple": "#704357",
+  "Taupe Brown": "#7a4456",
+  "Violet Carmine": "#713b4c",
+  Violet: "#4f4086",
+  "Red Violet": "#59256a",
+  "Cotinga Purple": "#501345",
+  "Dusky Madder Violet": "#4e1d4c",
+  White: "#ffffff",
+  "Neutral Gray": "#b6bfc1",
+  "Mineral Gray": "#a2b0ad",
+  "Warm Gray": "#a1a39a",
+  "Slate Color": "#34454c",
+  Black: "#111314"
+};
+
+// src/palette.ts
+var TONES2 = 8;
+var LIGHTEST = 0.9;
+var DARKEST = 0.36;
+var CHROMA = 0.17;
+var WADA = Object.entries(wada_colors_default).map(([name, color2]) => ({
+  name,
+  color: color2,
+  lab: toOklab(color2)
+}));
+function middleOf(hue2) {
+  let vivid = [0, 0, hue2];
+  for (let lightness = 0.45; lightness < 0.9; lightness += 0.05) {
+    const color2 = fitToSrgb([lightness, 0.4, hue2]);
+    if (color2[1] > vivid[1]) vivid = color2;
+  }
+  return (vivid[0] + 0.62) / 2;
+}
+function lightnesses(tones, middle) {
+  const range2 = Math.min(LIGHTEST - DARKEST, 0.14 * (tones - 1));
+  const top = Math.min(LIGHTEST, Math.max(DARKEST + range2, middle + range2 / 2));
+  return Array.from(
+    { length: tones },
+    (_, index2) => top - range2 * index2 / Math.max(1, tones - 1)
+  );
+}
+function targets(sizes, color2) {
+  const first2 = hueOf(color2);
+  return sizes.map((size2, scale) => {
+    const hue2 = (first2 + scale * 360 / sizes.length) % 360;
+    const middle = middleOf(hue2);
+    const tonesOf = [];
+    for (let start = 0; start < size2; start += TONES2) {
+      const tones = Math.min(TONES2, size2 - start);
+      for (const lightness of lightnesses(tones, middle)) {
+        tonesOf.push([lightness, CHROMA, hue2]);
+      }
+    }
+    return tonesOf;
+  });
+}
+var calculatedPalette = (sizes, color2) => targets(sizes, color2).map(
+  (scale) => scale.map((target) => ({ color: fromOklch(target) }))
+);
+function wadaPalette(sizes, color2) {
+  let free = [...WADA];
+  const take = (target) => {
+    if (free.length === 0) free = [...WADA];
+    const [l, a, b] = toOklab(fromOklch(target));
+    const distance = ({ lab }) => (lab[0] - l) ** 2 + 3 * ((lab[1] - a) ** 2 + (lab[2] - b) ** 2);
+    const closest = free.reduce(
+      (best, one3) => distance(one3) < distance(best) ? one3 : best
+    );
+    free.splice(free.indexOf(closest), 1);
+    return closest;
+  };
+  const scales = targets(sizes, color2);
+  const chosen = scales.map(() => []);
+  for (let index2 = 0; index2 < Math.max(0, ...sizes); index2++) {
+    scales.forEach((scale, place) => {
+      const target = scale[index2];
+      if (target) chosen[place]?.push(take(target));
+    });
+  }
+  return chosen.map((scale) => {
+    const samples = [];
+    for (let start = 0; start < scale.length; start += TONES2) {
+      const tones = scale.slice(start, start + TONES2);
+      tones.sort((a, b) => b.lab[0] - a.lab[0]);
+      samples.push(...tones.map(({ name, color: color3 }) => ({ name, color: color3 })));
+    }
+    return samples;
+  });
+}
+var mostVivid = (scale) => {
+  const chroma = ({ color: color2 }) => Math.hypot(...toOklab(color2).slice(1));
+  return [...scale].sort((a, b) => chroma(b) - chroma(a))[0];
+};
+
+// src/themes/swatch.ts
+init_parts();
+
+// raw:src/themes/swatch.css?raw
+var swatch_default = ':root{--radius: 2px;--page: light-dark(#fafafa, #111111);--card: light-dark(#ffffff, #1b1b1b);--line: light-dark(#e0e0e0, #333333);--edge: light-dark(#8a8a8a, #858585);--ink: light-dark(#161616, #f3f3f3);--soft: light-dark(#595959, #b4b4b4);--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;--side: clamp(1rem, 3vw, 2.5rem)}body{padding-bottom:3rem;background:var(--page);color:var(--ink)}.bar,.strip,.filters,main{max-width:90rem;margin:0 auto;padding-inline:var(--side)}.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.875rem 2rem;padding-block:1.25rem}.intro{display:flex;flex-wrap:wrap;align-items:baseline;flex:1 1 26rem;gap:0 .75rem;min-width:0}h1{min-width:0;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);font-weight:700;line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}.count,.number,.code{color:var(--soft);font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:0}.intro p{flex-basis:100%;max-width:44rem;margin-top:.25rem;color:var(--soft);font-size:.9375rem;text-wrap:pretty}.tools{display:flex;flex-wrap:wrap;gap:.5rem}.search,.repository,.export,.mode,.filter{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:0 .875rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:.875rem;font-weight:500;text-decoration:none;white-space:nowrap}.search{width:16rem;border-color:var(--edge);font-weight:400}.search::placeholder{color:var(--soft);opacity:1}.repository:hover,.mode:hover,.filter:hover{border-color:var(--edge)}.export,.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.mode{width:2.5rem;padding:0}.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));padding-bottom:1rem;border-bottom:1px solid var(--line)}.strip button{--sample: var(--ink);display:flex;align-items:flex-start;padding:.625rem .75rem .375rem 0;background:none;border:0;border-top:.5rem solid var(--sample);color:var(--soft);font-size:.8125rem;line-height:1.3;text-align:left;overflow-wrap:anywhere}.strip button:hover,.strip button[aria-pressed=true]{color:var(--ink)}.strip button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}.filters{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:1rem}.filter{gap:.375rem;min-height:2.25rem}.scale{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:1rem 2rem;padding-block:2rem;scroll-margin-top:1rem}.scale+.scale{border-top:1px solid var(--line)}.scale>.rack:only-child{grid-column:1 / -1}h2{position:sticky;top:1.25rem;align-self:start;display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:1.0625rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}h3{margin:1.75rem 0 .75rem;font-size:.9375rem;font-weight:600}.rack>section:first-child>h3{margin-top:0}.samples{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.75rem}[data-item]{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:transform .15s,border-color .15s}[data-item]:before{content:"";flex:none;height:9.5rem;margin:-1px -1px 0;background:var(--sample);border-radius:var(--radius) var(--radius) 0 0;print-color-adjust:exact}[data-item]:hover,[data-item]:has(.cover:focus-visible){border-color:var(--edge);transform:translateY(-.375rem)}[data-item]:has(.cover:focus-visible){outline:3px solid var(--ink);outline-offset:2px}.cover:focus-visible{outline:none}.label{flex:1;padding:.75rem .875rem 1.125rem}.code{display:flex;gap:.75rem;margin-bottom:.375rem;line-height:1.4}.code:before{content:attr(data-code)}.code[data-color]:after{content:attr(data-color)}.label:after{content:"\\2197" / "";position:absolute;right:.875rem;bottom:.5rem;font-size:.875rem;opacity:0;pointer-events:none}[data-item]:hover .label:after,[data-item]:has(.cover:focus-visible) .label:after{opacity:1}.cover{font-size:1rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;text-decoration:none}.text{max-width:44rem;margin-top:.25rem;color:var(--soft);font-size:.875rem;line-height:1.45}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;margin-top:.5rem;color:var(--soft);font-size:.8125rem}.empty{padding:4rem 0;text-align:center}.empty button{min-height:2.5rem;margin-top:.75rem;padding:0 1.25rem;background:var(--ink);color:var(--page);border:0;border-radius:var(--radius);font-weight:600}@media(max-width:64rem){.scale{grid-template-columns:minmax(0,1fr);padding-block:1.5rem}h2{position:static;justify-content:flex-start}[data-item]:before{height:7.5rem}}@media(max-width:48rem){.bar{padding-block:1rem}.tools{width:100%}.search{order:1;width:100%}.repository,.export{flex:1}.strip{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:.625rem}.strip button{flex:1 0 7rem}.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}[data-item]:last-child:nth-child(odd){grid-column:1 / -1}.label{padding:.625rem .75rem .875rem}.code{flex-wrap:wrap;gap:0 .5rem}}';
+
+// src/themes/swatch.ts
+var PALETTES = ["oklch", "wada"];
+var columnsFor = (size2) => [5, 6, 9].includes(size2) ? 3 : Math.min(size2, 4);
+var itemsOf = ({ items, children }) => [
+  ...items,
+  ...children.flatMap(itemsOf)
+];
+var sectionOf = ({ sections }) => sections[0]?.id ?? "";
+function paint(site, palette, color2) {
+  const scales = new Map(
+    site.sections.map(({ id }) => [id, /* @__PURE__ */ new Set()])
+  );
+  for (const item of site.groups.flatMap(itemsOf)) {
+    const id = sectionOf(item);
+    scales.set(id, (scales.get(id) ?? /* @__PURE__ */ new Set()).add(item.id));
+  }
+  const draw = palette === "wada" ? wadaPalette : calculatedPalette;
+  const samples = draw(
+    [...scales.values()].map(({ size: size2 }) => size2),
+    color2
+  );
+  const swatches = /* @__PURE__ */ new Map();
+  const sections = /* @__PURE__ */ new Map();
+  [...scales].forEach(([id, items], place) => {
+    const scale = samples[place] ?? [];
+    [...items].forEach((item, index2) => {
+      const sample2 = scale[index2];
+      const code4 = `${place + 1}.${String(index2 + 1).padStart(2, "0")}`;
+      if (sample2) swatches.set(item, { ...sample2, code: code4 });
+    });
+    const vivid = mostVivid(scale);
+    if (vivid) sections.set(id, vivid.color);
+  });
+  return { swatches, sections };
+}
+var card2 = (item, swatch2, site) => html8`<li ${itemAttributes(item, site)} style="--sample:${swatch2?.color}"><div class="label"><span class="code" aria-hidden="true" data-code="${swatch2?.code}" ${swatch2?.name && html8`data-color="${swatch2.name}"`}></span>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div></li>`;
+var swatch = {
+  name: "swatch",
+  description: "Paint samples, with a scale of tones for each section",
+  defaults: {
+    color: "#e11d48",
+    font: "inter",
+    mode: "auto",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: { palette: external_exports2.enum(PALETTES).default(PALETTES[0]) },
+  surfaces: { light: "#fafafa", dark: "#111111" },
+  css: swatch_default,
+  render: (site, { palette, color: color2 }) => {
+    const { swatches, sections } = paint(site, palette, color2);
+    const samples = (items) => items.length > 0 && html8`<ul class="samples" style="--columns:${columnsFor(items.length)}">${items.map((item) => card2(item, swatches.get(item.id), site))}</ul>`;
+    const list16 = (group) => html8`${samples(group.items)}${group.children.map(
+      (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list16(child)}</section>`
+    )}`;
+    return html8`<header>
+<div class="bar"><div class="intro"><h1>${site.title}</h1>${count(site)}${site.description && html8`<p>${site.description}</p>`}</div><div class="tools">${searchField()}${repositoryLink(site)}${exportButton}${modeToggle}</div></div>
+${site.sections.length > 1 && html8`<div class="strip" role="group" aria-label="Section" data-js><button type="button" data-section-filter value="" aria-pressed="true">All</button>${site.sections.map(
+      ({ id, title }) => html8`<button type="button" data-section-filter value="${id}" aria-pressed="false" style="--sample:${sections.get(id)}">${title}</button>`
+    )}</div>`}
+${markerFilters(site)}
+</header>
+<main>
+${site.groups.map(
+      (group) => html8`<section class="scale" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}<div class="rack">${list16(group)}</div></section>`
+    )}
+${empty3}
+</main>`;
+  }
+};
+
 // src/themes/swiss.ts
 init_html();
 init_parts();
@@ -39091,7 +39455,7 @@ function iconOf({ sections }, icons) {
   const icon2 = section2 && icons.get(section2.id);
   return icon2 === NO_ICON ? void 0 : icon2;
 }
-var card2 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site)} style="${hue(color2)}">
+var card3 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site)} style="${hue(color2)}">
 <div class="card-top">${tile2}<button type="button" class="star" data-favorite data-js aria-pressed="false" aria-label="Favorite ${item.title}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg></button></div>
 <div class="card-text">${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div>
 </li>`;
@@ -39158,7 +39522,7 @@ ${markerFilters(site)}
 <nav class="favorites" data-favorites aria-label="Your favorites" hidden><span class="favorites-title">Your favorites</span><ul class="favorites-list"></ul></nav>
 </header>
 <main>${flattenPaths(site.groups).map(
-      (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul class="cards">${group.items.map((item) => card2(item, tileOf(item), colorOf(item), site))}</ul></section>`
+      (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul class="cards">${group.items.map((item) => card3(item, tileOf(item), colorOf(item), site))}</ul></section>`
     )}${empty3}</main>`;
     return html8`${used.size > 0 && iconSheet(known, used)}${page}`;
   }
@@ -39181,7 +39545,7 @@ var strips = (color2) => [
   [NEUTRAL_GRAY, NAPLES_YELLOW, SLATE_OLIVE],
   [NAPLES_YELLOW, NEUTRAL_GRAY, SLATE_OLIVE]
 ];
-var paint = (colors) => ["strip", "odd", "even"].map((name, index2) => {
+var paint2 = (colors) => ["strip", "odd", "even"].map((name, index2) => {
   const color2 = colors[index2] ?? SLATE_OLIVE;
   return `--${name}:${color2};--${name}-ink:${textOn(color2) === "#ffffff" ? NAPLES_YELLOW : "#111111"}`;
 }).join(";");
@@ -39214,7 +39578,7 @@ ${count(site)}
 </header>
 <main>
 ${site.groups.map(
-      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list15(group, site)}</div></section>`
+      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint2(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list15(group, site)}</div></section>`
     )}
 ${empty3}
 </main>
@@ -39241,6 +39605,7 @@ var themes = [
   elements,
   comic,
   toolbox,
+  swatch,
   profile
 ];
 function findTheme(name) {

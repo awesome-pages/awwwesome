@@ -13,6 +13,7 @@ import { minimal } from './minimal';
 import { newspaper } from './newspaper';
 import { poster } from './poster';
 import { profile } from './profile';
+import { swatch } from './swatch';
 import { swiss } from './swiss';
 import { table } from './table';
 import { terminal } from './terminal';
@@ -39,6 +40,7 @@ export const themes = [
 	elements,
 	comic,
 	toolbox,
+	swatch,
 	profile,
 ] as Theme[];
 

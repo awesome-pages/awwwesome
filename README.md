@@ -27,7 +27,7 @@
 You keep writing your list in Markdown, as always. awwwesome reads it and publishes a site with
 search, filters and the look you chose. When the list changes, the site changes too.
 
-- **18 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
+- **19 themes for any list:** a newspaper, a periodic table, a comic book, a desktop of the nineties, an 8-bit game and more.
 - **A page for your own links:** the `profile` theme turns a short README into a page with your photo, big buttons and the icons of your networks.
 - **Yours in a few clicks:** color, font, light or dark, grouping and order, with a live preview.
 - **No format to learn.** It understands sections, descriptions and markers such as 🔓 and 💰, and turns them into filters.
@@ -126,7 +126,7 @@ pnpm install
 | Document | What's in it |
 | --- | --- |
 | [Publish your list](docs/publishing.md) | The steps, the workflow and the inputs of the Action |
-| [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 18 themes |
+| [Settings](docs/settings.md) | Everything that goes in `awwwesome.yml`, and the 19 themes |
 | [Your own theme](docs/own-theme.md) | A page that you write in HTML, and the data it reads |
 | [Command line](docs/command-line.md) | Building the site without the Action, and search engines |
 | [Development](docs/development.md) | How the code is organized, and how to make a theme |
@@ -139,7 +139,7 @@ pnpm install
 ## Thanks
 
 - The authors of the lists in the showcase. They are previews made from public READMEs, and their authors have no connection with awwwesome.
-- Sanzo Wada, for the color combinations of the `wada` theme.
+- Sanzo Wada, for the color combinations of the `wada` theme and the colors of the `swatch` theme, digitized by [Dain M. Blodorn Kim](https://github.com/dblodorn/sanzo-wada) and [Matt DesLauriers](https://github.com/mattdesl/dictionary-of-colour-combinations).
 - Fonts: Inter, Plus Jakarta Sans, JetBrains Mono, Archivo, Press Start 2P, Playfair Display and Bangers, under the SIL Open Font License, packaged by [Fontsource](https://fontsource.org).
 
 ## Contributing

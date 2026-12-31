@@ -60,6 +60,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `elements` | A periodic table where each link is an element |
 | `comic` | A comic book page with panels and speech bubbles |
 | `toolbox` | A friendly catalog of tools, with an icon for each section. See [A catalog of tools](#a-catalog-of-tools) |
+| `swatch` | Paint samples, with a scale of tones for each section. See [Paint samples](#paint-samples) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -74,7 +75,7 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools) and [`profile`](#a-page-for-your-own-links).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples) and [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
 
@@ -101,6 +102,24 @@ theme:
 - A section that is not in `icons` receives an icon that goes with its title, when there is one. The cards of a section without an icon show initials.
 - A subsection without an icon of its own uses the one of the section around it.
 - With `favicon`, the icons are downloaded when the site is generated, so visitors make no requests to other websites. A website without an icon in PNG, ICO, JPEG, GIF or WebP shows initials, and so does the preview of the configurator.
+
+## Paint samples
+
+The `swatch` theme turns each link into a paint sample. Each section has a hue, and its links go from the lightest tone to the darkest. It looks better with up to 12 sections and about 100 links, as the color takes most of each card.
+
+```yaml
+theme:
+  name: swatch
+  palette: wada
+```
+
+| Setting | Values |
+| --- | --- |
+| `palette` | `oklch` calculates the colors. `wada` uses the ones of _A Dictionary of Color Combinations_, by Sanzo Wada, and writes the name of each color in its sample |
+
+- `color` is the hue of the first section. The others are equally apart from it.
+- After eight links, the tones of a section start again.
+- With `wada`, each link receives the closest color of the dictionary, and none is used twice in the first 159 links.
 
 ## A page for your own links
 

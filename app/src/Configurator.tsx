@@ -4,6 +4,7 @@ import {
 	BANDS,
 	BUTTONS,
 	FONT_NAMES,
+	PALETTES,
 	type Settings,
 	TILES,
 	themes,
@@ -225,6 +226,22 @@ export function Configurator({
 							names={BACKGROUNDS}
 							value={draft.settings.background}
 							onChange={(name) => set('background', name)}
+						/>
+					)}
+					{'palette' in theme.extras && (
+						<Segmented
+							label="Colors of the samples"
+							options={[
+								['oklch', 'Calculated'],
+								['wada', 'Sanzo Wada'],
+							]}
+							value={
+								(draft.settings.palette ??
+									PALETTES[0]) as (typeof PALETTES)[number]
+							}
+							onChange={(palette) =>
+								set('palette', palette === PALETTES[0] ? undefined : palette)
+							}
 						/>
 					)}
 					{'note' in theme.extras && (
