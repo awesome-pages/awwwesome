@@ -8534,16 +8534,16 @@ function strftime(d, formatStr, memoryLimit) {
   return output + remaining;
 }
 function format(d, match, memoryLimit) {
-  const [input, flagStr = "", width, modifier, conversion] = match;
+  const [input, flagStr = "", width2, modifier, conversion] = match;
   const convert2 = formatCodes[conversion];
   if (!convert2)
     return input;
   const flags = {};
   for (const flag of flagStr)
     flags[flag] = true;
-  let ret = String(convert2(d, { flags, width, modifier, memoryLimit }));
+  let ret = String(convert2(d, { flags, width: width2, modifier, memoryLimit }));
   let padChar = padSpaceChars.has(conversion) ? " " : "0";
-  let padWidth = Number(width) || padWidths[conversion] || 0;
+  let padWidth = Number(width2) || padWidths[conversion] || 0;
   if (flags["^"])
     ret = ret.toUpperCase();
   else if (flags["#"])
@@ -10262,10 +10262,10 @@ var init_liquid_node = __esm({
       M: (d) => d.getMinutes(),
       N: (d, opts) => {
         var _a;
-        const width = Number(opts.width) || 9;
-        const str = padStart(String(d.getMilliseconds()), 3, "0").slice(0, width);
-        (_a = opts.memoryLimit) === null || _a === void 0 ? void 0 : _a.use(width - str.length);
-        return padEnd(str, width, "0");
+        const width2 = Number(opts.width) || 9;
+        const str = padStart(String(d.getMilliseconds()), 3, "0").slice(0, width2);
+        (_a = opts.memoryLimit) === null || _a === void 0 ? void 0 : _a.use(width2 - str.length);
+        return padEnd(str, width2, "0");
       },
       p: (d) => d.getHours() < 12 ? "AM" : "PM",
       P: (d) => d.getHours() < 12 ? "am" : "pm",
@@ -38099,9 +38099,9 @@ var message = (item, site, pictures) => {
   const text8 = description(item);
   const icon2 = pictures.favicons?.get(item.url);
   const image3 = pictures.previews?.get(item.url);
-  const picture = image3 && html8`<img class="preview" src="${image3.path}" alt="" width="${image3.width}" height="${image3.height}" loading="lazy" decoding="async">`;
+  const picture2 = image3 && html8`<img class="preview" src="${image3.path}" alt="" width="${image3.width}" height="${image3.height}" loading="lazy" decoding="async">`;
   const mark2 = icon2 && html8`<img src="${icon2}" alt="" width="16" height="16" loading="lazy" decoding="async">`;
-  return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${picture}${link3(item, "cover")}<span class="host">${mark2}${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
+  return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${picture2}${link3(item, "cover")}<span class="host">${mark2}${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
 };
 var messages = (items, site, pictures) => items.length > 0 && html8`<ul>${items.map((item) => message(item, site, pictures))}</ul>`;
 var chat = {
@@ -40989,14 +40989,14 @@ function settle(groups, title, previous3) {
 }
 var number2 = (value2) => String(value2).padStart(3, "0");
 var platform = (() => {
-  const [width, height] = [88, 18];
+  const [width2, height] = [88, 18];
   const rows = (inset, top, tall) => Array.from({ length: tall }, (_, y) => {
     const t = (y + 0.5) / (tall / 2) - 1;
-    const half = Math.round((width / 2 - inset) * Math.sqrt(1 - t * t));
-    return `<rect x="${width / 2 - half}" y="${y + top}" width="${half * 2}" height="1"/>`;
+    const half = Math.round((width2 / 2 - inset) * Math.sqrt(1 - t * t));
+    return `<rect x="${width2 / 2 - half}" y="${y + top}" width="${half * 2}" height="1"/>`;
   }).join("");
   return raw2(
-    `<svg class="platform" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges" aria-hidden="true"><g class="edge">${rows(0, 0, height)}</g><g class="top">${rows(2, 1, height - 4)}</g><g class="shine">${rows(12, 3, height - 9)}</g></svg>`
+    `<svg class="platform" viewBox="0 0 ${width2} ${height}" shape-rendering="crispEdges" aria-hidden="true"><g class="edge">${rows(0, 0, height)}</g><g class="top">${rows(2, 1, height - 4)}</g><g class="shine">${rows(12, 3, height - 9)}</g></svg>`
   );
 })();
 function creditsPage(used) {
@@ -41068,7 +41068,7 @@ var dex = {
       )
     );
     const total = numbers.size;
-    const card4 = (item, group) => {
+    const card5 = (item, group) => {
       const creature = homes.get(item.id);
       const id = number2(numbers.get(item.id) ?? 0);
       return html8`<li ${itemAttributes(item, site)} data-creature="${creature.slug}">
@@ -41099,7 +41099,7 @@ ${previous3 ? html8`<a class="turn" href="#${previous3.id}" aria-label="Previous
 ${next ? html8`<a class="turn" href="#${next.id}" aria-label="Next: ${next.title}">▶</a>` : html8`<span class="turn"></span>`}
 </div>`}
 <div class="wall">${flatten([group]).map(
-        (part) => part.items.length > 0 && html8`${part.depth > 0 && html8`<h3>${part.title}</h3>`}<ul class="creatures">${part.items.map((item) => card4(item, group))}</ul>`
+        (part) => part.items.length > 0 && html8`${part.depth > 0 && html8`<h3>${part.title}</h3>`}<ul class="creatures">${part.items.map((item) => card5(item, group))}</ul>`
       )}</div>
 </section>`;
     };
@@ -41299,6 +41299,118 @@ ${empty3}
 </main>`
 };
 
+// raw:src/client/moodboard.js?raw
+var moodboard_default = '(()=>{const n=(t,e=document)=>e.querySelector(t),r=(t,e=document)=>[...e.querySelectorAll(t)],d=n("[data-wall]"),m="awwwesome:picture-size",p=r("[data-size-of]"),x=t=>{d.dataset.size=t;for(const e of p){const a=e.dataset.sizeOf===t;e.setAttribute("aria-pressed",String(a))}};try{const t=localStorage.getItem(m);p.some(({dataset:e})=>e.sizeOf===t)&&x(t)}catch{}for(const t of p)t.addEventListener("click",()=>{x(t.dataset.sizeOf);try{localStorage.setItem(m,t.dataset.sizeOf)}catch{}});const c=n("[data-viewer]"),i=n("[data-strip]"),s=Object.fromEntries(["section","place","name","host","text","link","copy"].map(t=>[t,n(`[data-viewer-${t}]`)])),L=t=>!t.closest("[hidden]"),h=t=>r("[data-item]",t).filter(L),k=t=>{const e=n("[data-view]",t).firstElementChild.cloneNode(!0);return e.removeAttribute("loading"),e};let y,w;function v(t){y=t;const e=t.closest("[data-group]"),a=h(e);e!==w&&(w=e,i.replaceChildren(...a.map(o=>{const u=document.createElement("li"),l=document.createElement("button");return l.type="button",l.setAttribute("aria-label",o.dataset.name),l.append(k(o)),l.addEventListener("click",()=>v(o)),u.append(l),u})),i.hidden=a.length<2);const b=a.indexOf(t);r("button",i).forEach((o,u)=>{u===b?(o.setAttribute("aria-current","true"),i.scrollLeft=o.offsetLeft-(i.clientWidth-o.offsetWidth)/2):o.removeAttribute("aria-current")}),c.style.cssText=t.closest(\'[style*="--hue"]\').style.cssText,n("[data-shown]").replaceChildren(k(t));const g=n("h2, h3",e)?.firstChild.textContent.trim()??"";s.section.textContent=g,s.place.textContent=`${b+1} of ${a.length}`,s.name.textContent=t.dataset.name,s.host.textContent=t.dataset.host,s.text.replaceChildren(...r(":scope > .text, :scope > .markers",t).map(o=>o.cloneNode(!0))),s.link.href=n("[data-link]",t).href,s.copy.textContent="Copy link";const E=h(d),C=E.indexOf(t);n("[data-previous]").disabled=C===0,n("[data-next]").disabled=C===E.length-1}const f=t=>{const e=h(d),a=e[e.indexOf(y)+t];a&&v(a)};for(const t of r("[data-view]",d))t.addEventListener("click",()=>{w=void 0,c.showModal(),v(t.closest("[data-item]")),s.name.focus()});n("[data-previous]").addEventListener("click",()=>f(-1)),n("[data-next]").addEventListener("click",()=>f(1)),n("[data-close]").addEventListener("click",()=>c.close()),c.addEventListener("click",({target:t})=>{(t===c||t.matches(".stage, [data-shown]"))&&c.close()}),c.addEventListener("keydown",t=>{if(!(t.metaKey||t.ctrlKey||t.altKey)){if(t.key==="ArrowRight")f(1);else if(t.key==="ArrowLeft")f(-1);else return;t.preventDefault()}}),c.addEventListener("close",()=>{const t=n("[data-view]",y);t.focus({preventScroll:!0}),t.scrollIntoView({block:"nearest"})}),s.copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(s.link.href),s.copy.textContent="Copied"}catch{}})})();';
+
+// src/themes/moodboard.ts
+init_html();
+
+// raw:src/themes/moodboard.css?raw
+var moodboard_default2 = ':root{--ink: light-dark(#1a1a1a, #edebe6);--soft: light-dark(#625f58, #a6a299);--line: light-dark(#dedbd3, #2e2d2a);--page: light-dark(#f6f5f2, #141413);--card: light-dark(#fff, #1e1d1c);--side: clamp(1rem, 3vw, 2rem)}body{background:var(--page);color:var(--ink)}.wall button,.repository,.visit{min-height:2.5rem;padding:.375rem .875rem;background:var(--card);border:1px solid var(--line);border-radius:.375rem;font-size:.875rem;font-weight:500;text-decoration:none;white-space:nowrap}.wall button:hover,.repository:hover{border-color:var(--soft)}.repository,.visit{display:inline-flex;align-items:center;justify-content:center}.wall .mode{display:inline-grid;place-items:center;width:2.5rem;padding:0}header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;gap:.75rem;padding:.75rem var(--side)}h1{flex:0 1 auto;font-family:var(--display);font-size:1.0625rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere}.search{flex:1 1 12rem;min-width:0;max-width:22rem;height:2.5rem;margin-right:auto;padding:0 .875rem;background:var(--card);border:1px solid var(--line);border-radius:.375rem}.search::placeholder{color:var(--soft);opacity:1}.actions{display:flex;flex:none;gap:.5rem}.sizes{display:flex;flex:none;border:1px solid var(--line);border-radius:.375rem;background:var(--card)}.wall .sizes button{min-height:calc(2.5rem - 2px);background:none;border:0;color:var(--soft)}.sizes button:first-letter{text-transform:uppercase}.wall .sizes [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}.tabs{display:flex;gap:1.25rem;padding-inline:var(--side);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.wall .tabs button{flex:none;padding:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--soft)}.wall .tabs button:hover{color:var(--ink)}.wall .tabs [aria-pressed=true]{border-color:var(--accent-ink);color:var(--accent-ink)}.tabs span,h2 span,h3 span{margin-left:.125rem;color:var(--soft);font-size:.8125rem;font-weight:400}main{padding:1.25rem var(--side) 4rem;container-type:inline-size}.intro{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;margin-bottom:1.75rem;color:var(--soft);font-size:.9375rem}.intro p{flex:0 1 auto;max-width:80ch}.filters{display:flex;flex-wrap:wrap;gap:.375rem}.wall .filter{min-height:2.25rem;color:var(--ink)}.wall .filter[aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on-accent)}[data-size]{--width: 21rem}[data-size=small]{--width: 13rem}[data-size=large]{--width: 33rem}.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--width)),1fr));gap:2.75rem 1.5rem}.groups>section{display:grid;grid-template-columns:subgrid;grid-template-rows:auto;align-content:start;gap:1rem 1.5rem;scroll-margin-top:8rem}.groups>[data-width=full]{grid-column:1 / -1}@container (min-width: 28rem){[data-size=small] [data-width="2"]{grid-column:span 2}}@container (min-width: 44rem){[data-size=medium] [data-width="2"]{grid-column:span 2}}@container (min-width: 68rem){[data-size=large] [data-width="2"]{grid-column:span 2}}section>section,.cards{display:grid;grid-column:1 / -1;grid-template-columns:subgrid;gap:1.75rem 1.5rem}section>section{gap:.75rem 1.5rem;scroll-margin-top:8rem}h2,h3{grid-column:1 / -1;line-height:1.3}.groups h2{font-size:1.125rem;font-weight:650}h3{font-size:.9375rem;font-weight:600}.cards{margin:0;padding:0;list-style:none}.cards li{min-width:0}.wall .picture{display:block;width:100%;padding:0;border-radius:.375rem;overflow:clip;cursor:zoom-in}.picture>img,.strip img:not(.poster img),.poster{display:block;width:100%;height:auto;aspect-ratio:1.91;object-fit:cover}.poster{position:relative;display:flex;align-items:end;padding:6%;container-type:inline-size;background:oklch(.36 .055 var(--hue));color:#fff;font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-align:left;white-space:normal}.poster>span{display:-webkit-box;font-size:var(--letters);overflow:hidden;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:3;padding-bottom:.1em}.poster>img{position:absolute;top:1rem;right:1rem;width:1.75rem;height:1.75rem;padding:.25rem;background:#fff;border-radius:.3125rem;object-fit:contain}.name{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-top:.625rem}.title{min-width:0;font-size:.9375rem;font-weight:600;overflow-wrap:anywhere;text-decoration:none}.title:hover{text-decoration:underline}.host{color:var(--soft);font-size:.8125rem}.name .host{flex:0 1 auto;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-size=small] .name{display:block}[data-size=small] .name .host{display:block;max-width:none}.cards .text{margin-top:.125rem;color:var(--soft);font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-size=small] .cards .text{display:none}.markers{display:flex;flex-wrap:wrap;gap:.25rem .75rem;margin-top:.25rem;color:var(--soft);font-size:.8125rem}.empty{display:grid;justify-items:center;gap:1rem;padding:4rem 1rem;text-align:center}.viewer{width:100vw;max-width:none;height:100dvh;max-height:none;padding:1.5rem;background:none;border:0;color:var(--ink)}.viewer[open]{display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr) 20rem;gap:1.5rem}.viewer::backdrop{background:#0f0f0ef7}.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.25rem;min-height:0}.shown{display:grid;place-items:center;height:100%;min-height:0}.shown>img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:.375rem;object-fit:contain}.shown>.poster{max-width:60rem;border-radius:.375rem}.wall .arrow{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0}.arrow:disabled{visibility:hidden}.panel{align-self:center;display:grid;gap:.75rem;max-height:100%;padding:1.25rem;background:var(--page);border-radius:.5rem;overflow-y:auto}.panel h2{font-family:var(--display);font-size:1.375rem;overflow-wrap:anywhere}.panel h2:focus-visible{outline:none}.panel .host{margin-top:-.625rem;overflow-wrap:anywhere}.panel .text{font-size:.9375rem;overflow-wrap:anywhere}.place{display:flex;justify-content:space-between;gap:1rem;color:var(--soft);font-size:.8125rem}.visit{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:600}.strip{position:relative;grid-column:1 / -1;display:flex;gap:.625rem;margin:0;padding:.25rem;list-style:none;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#666 transparent}.strip li{flex:0 0 7rem}.strip li:first-child{margin-left:auto}.strip li:last-child{margin-right:auto}.wall .strip button{display:block;width:100%;padding:0;border:0;border-radius:.25rem;overflow:clip}.strip [aria-current]{outline:3px solid #fff}.strip .poster>img{display:none}.wall .close{position:absolute;top:1.5rem;right:1.5rem;width:2.75rem;height:2.75rem;padding:0}.viewer button:focus-visible,.viewer a:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:70rem){.top{flex-wrap:wrap}h1{flex:1 1 60%}.search{order:1;max-width:none}.sizes{order:2}}@media(max-width:45rem){header{position:static}.top{gap:.625rem}h1{flex-basis:100%;font-size:1.25rem}.search{flex-basis:100%}.sizes{display:none}.groups>section,section>section{scroll-margin-top:1rem}.viewer{padding:.75rem}.viewer[open]{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);gap:.75rem;align-content:start}.stage{grid-template-columns:1fr 1fr;gap:.75rem;padding-top:3.25rem}.shown{grid-column:1 / -1;grid-row:1;height:auto}.shown>img{max-height:42dvh}.wall .arrow{width:100%}.panel{align-self:start}.wall .close{top:.75rem;right:.75rem}.strip li{flex-basis:5.5rem}}';
+
+// src/themes/moodboard.ts
+init_parts();
+var PICTURE_SIZES = ["medium", "small", "large"];
+var TOGETHER = 4;
+var inParts = (list16, size2) => Array.from(
+  { length: Math.ceil(list16.length / size2) },
+  (_, index2) => list16.slice(index2 * size2, (index2 + 1) * size2)
+);
+function letterSize(title) {
+  const longest = Math.max(...title.split(/\s+/).map((word) => word.length));
+  const byLength = title.length <= 12 ? 15 : title.length <= 28 ? 11 : 7.5;
+  return Math.max(4, Math.min(byLength, Math.floor(86 / 0.62 / longest)));
+}
+var picture = (item, { previews, favicons }) => {
+  const image3 = previews?.get(item.url);
+  if (image3) {
+    return html8`<img src="${image3.path}" alt="" width="${image3.width}" height="${image3.height}" loading="lazy" decoding="async">`;
+  }
+  const icon2 = favicons?.get(item.url);
+  return html8`<span class="poster" style="--letters:${letterSize(item.title)}cqi">${icon2 && html8`<img src="${icon2}" alt="" width="20" height="20" loading="lazy" decoding="async">`}<span>${item.title}</span></span>`;
+};
+var card2 = (item, site, pictures) => {
+  const text8 = description(item);
+  return html8`<li ${itemAttributes(item, site)}>
+<button type="button" class="picture" data-view aria-label="See ${item.title}">${picture(item, pictures)}</button>
+<div class="name">${link3(item, "title")}<span class="host">${item.host}</span></div>
+${text8 && html8`<p class="text">${text8}</p>`}
+${markerList(item)}
+</li>`;
+};
+var cards2 = (items, site, pictures) => items.length > 0 && html8`<ul class="cards">${items.map((item) => card2(item, site, pictures))}</ul>`;
+var width = ({ count: count2, children }) => children.length > 0 || count2 > 2 ? "full" : String(count2);
+var arrow = (label, name, path4) => html8`<button type="button" class="arrow ${name}" data-${raw2(name)} aria-label="${label}"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="${path4}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+var moodboard = {
+  name: "moodboard",
+  description: "A wall with the picture of each website, to choose by the look",
+  uses: ["visual", "fun"],
+  defaults: {
+    color: "#c2410c",
+    font: "inter",
+    mode: "auto",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {
+    images: external_exports2.number().int().min(0).max(2e3).default(300),
+    withoutImage: external_exports2.array(external_exports2.string()).default([]),
+    size: external_exports2.enum(PICTURE_SIZES).default(PICTURE_SIZES[0])
+  },
+  surfaces: { light: "#f6f5f2", dark: "#141413" },
+  css: moodboard_default2,
+  render: async (site, { images, withoutImage, size: size2 }, { findFavicons, findPreviews }) => {
+    const wanted = site.items.slice(0, images).map(({ url }) => url).filter((url) => !withoutImage.includes(url));
+    const previews = wanted.length > 0 ? await findPreviews?.(inParts(wanted, TOGETHER), TOGETHER) : void 0;
+    const posters = site.items.filter(({ url }) => !previews?.has(url));
+    const pictures = {
+      previews,
+      favicons: images > 0 && posters.length > 0 ? await findFavicons?.(posters) : void 0
+    };
+    const { sections } = site;
+    return html8`<div class="wall" data-wall data-size="${size2}">
+<header>
+<div class="top">
+<h1>${site.title}</h1>
+${searchField(`Search ${site.items.length} links`)}
+<div class="sizes" role="group" aria-label="Size of the pictures" data-js>${["small", "medium", "large"].map((name) => html8`<button type="button" data-size-of="${name}" aria-pressed="${String(name === size2)}">${name}</button>`)}</div>
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</div>
+${sections.length > 1 && html8`<div class="tabs" role="group" aria-label="Filter by section" data-js><button type="button" data-section-filter value="" aria-pressed="true">All <span>${site.items.length}</span></button>${sections.map(({ id, title, count: links3 }) => html8`<button type="button" data-section-filter value="${id}" aria-pressed="false">${title} <span>${links3}</span></button>`)}</div>`}
+</header>
+<main>
+<div class="intro">${site.description && html8`<p>${site.description}</p>`}${count(site)}${markerFilters(site)}</div>
+<div class="groups">
+${site.groups.map(
+      (group, index2) => html8`<section id="${group.id}" data-group data-width="${width(group)}" style="${hue(index2)}">
+${isGrouped(site) && html8`<h2>${group.title} <span data-group-count>${group.count}</span></h2>`}
+${cards2(group.items, site, pictures)}
+${flattenPaths(group.children).map(
+        ({ id, path: path4, items, count: links3 }) => html8`<section id="${id}" data-group><h3>${path4} <span data-group-count>${links3}</span></h3>${cards2(items, site, pictures)}</section>`
+      )}
+</section>`
+    )}
+</div>
+${empty3}
+</main>
+<dialog class="viewer" data-viewer aria-labelledby="viewer-name">
+<div class="stage">${arrow("Previous", "previous", "M10 3 5 8l5 5")}<div class="shown" data-shown></div>${arrow("Next", "next", "m6 3 5 5-5 5")}</div>
+<div class="panel">
+<p class="place"><span data-viewer-section></span> <span data-viewer-place></span></p>
+<h2 id="viewer-name" tabindex="-1" data-viewer-name></h2>
+<p class="host" data-viewer-host></p>
+<div data-viewer-text></div>
+<a class="visit" data-viewer-link target="_blank" rel="noopener">Visit website</a>
+<button type="button" data-viewer-copy>Copy link</button>
+</div>
+<ul class="strip" data-strip aria-label="In this section"></ul>
+<button type="button" class="close" data-close aria-label="Close">✕</button>
+</dialog>
+</div>
+<script>${raw2(moodboard_default)}</script>`;
+  }
+};
+
 // src/themes/newspaper.ts
 init_html();
 
@@ -41430,7 +41542,7 @@ var links = (group, site) => html8`${group.items.length > 0 && html8`<ul>${group
   (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${links(child, site)}</section>`
 )}`;
 var widthOf2 = (text8) => [...text8.toUpperCase()].reduce(
-  (width, letter) => width + (/[MW]/.test(letter) ? 1.25 : /[I\s]/.test(letter) ? 0.5 : 0.9),
+  (width2, letter) => width2 + (/[MW]/.test(letter) ? 1.25 : /[I\s]/.test(letter) ? 0.5 : 0.9),
   0
 );
 var poster = {
@@ -42268,7 +42380,7 @@ function paint(site, palette, color2) {
   });
   return { swatches, sections };
 }
-var card2 = (item, swatch2, site) => html8`<li ${itemAttributes(item, site)} style="--sample:${swatch2?.color}"><div class="label"><span class="code" aria-hidden="true" data-code="${swatch2?.code}" ${swatch2?.name && html8`data-color="${swatch2.name}"`}></span>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div></li>`;
+var card3 = (item, swatch2, site) => html8`<li ${itemAttributes(item, site)} style="--sample:${swatch2?.color}"><div class="label"><span class="code" aria-hidden="true" data-code="${swatch2?.code}" ${swatch2?.name && html8`data-color="${swatch2.name}"`}></span>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div></li>`;
 var swatch = {
   name: "swatch",
   description: "Paint samples, with a scale of tones for each section",
@@ -42285,7 +42397,7 @@ var swatch = {
   css: swatch_default,
   render: (site, { palette, color: color2 }) => {
     const { swatches, sections } = paint(site, palette, color2);
-    const samples = (items) => items.length > 0 && html8`<ul class="samples" style="--columns:${columnsFor(items.length)}">${items.map((item) => card2(item, swatches.get(item.id), site))}</ul>`;
+    const samples = (items) => items.length > 0 && html8`<ul class="samples" style="--columns:${columnsFor(items.length)}">${items.map((item) => card3(item, swatches.get(item.id), site))}</ul>`;
     const list16 = (group) => html8`${samples(group.items)}${group.children.map(
       (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list16(child)}</section>`
     )}`;
@@ -42590,7 +42702,7 @@ function iconOf({ sections }, icons) {
   const icon2 = section2 && icons.get(section2.id);
   return icon2 === NO_ICON ? void 0 : icon2;
 }
-var card3 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site)} style="${hue(color2)}">
+var card4 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site)} style="${hue(color2)}">
 <div class="card-top">${tile2}<button type="button" class="star" data-favorite data-js aria-pressed="false" aria-label="Favorite ${item.title}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/></svg></button></div>
 <div class="card-text">${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div>
 </li>`;
@@ -42658,7 +42770,7 @@ ${markerFilters(site)}
 <nav class="favorites" data-favorites aria-label="Your favorites" hidden><span class="favorites-title">Your favorites</span><ul class="favorites-list"></ul></nav>
 </header>
 <main>${flattenPaths(site.groups).map(
-      (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul class="cards">${group.items.map((item) => card3(item, tileOf(item), colorOf(item), site))}</ul></section>`
+      (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul class="cards">${group.items.map((item) => card4(item, tileOf(item), colorOf(item), site))}</ul></section>`
     )}${empty3}</main>`;
     return html8`${used.size > 0 && iconSheet(known, used)}${page}`;
   }
@@ -42844,7 +42956,8 @@ var themes = [
   trail2,
   roadmap,
   chat,
-  search2
+  search2,
+  moodboard
 ];
 function findTheme(name) {
   const theme = themes.find((candidate) => candidate.name === name);
@@ -42937,8 +43050,8 @@ function openPictures(read, now = /* @__PURE__ */ new Date()) {
     if (!entry || !path4 || !SAFE_PATH.test(path4)) return void 0;
     const content3 = await read(path4);
     if (!content3 || !extensionOf(content3)) return void 0;
-    const { date: _, ...picture } = entry;
-    return { ...picture, path: path4, content: content3 };
+    const { date: _, ...picture2 } = entry;
+    return { ...picture2, path: path4, content: content3 };
   };
   return {
     async get(kind, key2, find3) {
@@ -42946,15 +43059,15 @@ function openPictures(read, now = /* @__PURE__ */ new Date()) {
       const entries = (await last2)[kind];
       const known = Object.hasOwn(entries, key2) ? entries[key2] : void 0;
       if (known && isFresh(key2, known, now)) {
-        const picture2 = await readAgain(known);
-        if (picture2 || !known.path) {
+        const picture3 = await readAgain(known);
+        if (picture3 || !known.path) {
           next[kind][key2] = known;
-          return picture2;
+          return picture3;
         }
       }
       const found = await find3() ?? await readAgain(known);
-      const { content: _, ...picture } = found ?? { content: void 0 };
-      next[kind][key2] = { ...picture, date: now.toISOString().slice(0, 10) };
+      const { content: _, ...picture2 } = found ?? { content: void 0 };
+      next[kind][key2] = { ...picture2, date: now.toISOString().slice(0, 10) };
       return found;
     },
     toFile() {
@@ -43135,7 +43248,7 @@ function previewOf(page, address) {
   }
   return void 0;
 }
-var isWide = ({ width, height }) => width >= MIN_WIDTH && width / height >= 1.2 && width / height <= 2.6;
+var isWide = ({ width: width2, height }) => width2 >= MIN_WIDTH && width2 / height >= 1.2 && width2 / height <= 2.6;
 async function findPreview(url, seen) {
   try {
     const page = await request(url);
@@ -43194,10 +43307,10 @@ async function downloadPreviews(groups, amount2, pictures = noPictures()) {
               url,
               () => findPreview(url, seen)
             );
-            const { width, height } = found ?? {};
-            if (!found || !width || !height) return;
+            const { width: width2, height } = found ?? {};
+            if (!found || !width2 || !height) return;
             if (found.origin) seen.add(found.origin);
-            previews.set(url, { ...found, width, height });
+            previews.set(url, { ...found, width: width2, height });
             missing--;
           })
         );
@@ -43600,10 +43713,10 @@ async function build({
     if (content3 === void 0) await copyFile(await locateAsset(name), target);
     else await writeFile(target, content3);
   }
-  for (const picture of /* @__PURE__ */ new Set([...favicons.values(), ...previews.values()])) {
-    const target = path2.join(out, picture.path);
+  for (const picture2 of /* @__PURE__ */ new Set([...favicons.values(), ...previews.values()])) {
+    const target = path2.join(out, picture2.path);
     await mkdir(path2.dirname(target), { recursive: true });
-    await writeFile(target, picture.content);
+    await writeFile(target, picture2.content);
   }
   const found = pictures.toFile();
   if (found) await writeFile(path2.join(out, PICTURES_FILE), found);

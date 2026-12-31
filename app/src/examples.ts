@@ -172,6 +172,12 @@ export const EXAMPLES: Example[] = [
 		place: '#q=photo',
 	},
 	{
+		repository: 'shsfwork/awesome-inspiration',
+		theme: 'moodboard',
+		title: 'Design & Development Inspiration',
+		description: 'Galleries of websites, components and more to get ideas from',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',

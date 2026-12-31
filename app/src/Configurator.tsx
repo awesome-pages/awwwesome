@@ -8,6 +8,7 @@ import {
 	FONT_NAMES,
 	PALETTES,
 	PATTERNS,
+	PICTURE_SIZES,
 	type Settings,
 	TILES,
 	themes,
@@ -179,6 +180,20 @@ export function Configurator({
 							value={draft.settings.pattern}
 							onChange={(name) => set('pattern', name)}
 						/>
+					)}
+					{'size' in theme.extras && (
+						<>
+							<Choice
+								label="Size of the pictures"
+								names={PICTURE_SIZES}
+								value={draft.settings.size}
+								onChange={(name) => set('size', name)}
+							/>
+							<p className="soft">
+								The picture of each website is downloaded when your site is
+								published. Until then, the preview shows posters with the names.
+							</p>
+						</>
 					)}
 					{'favicons' in theme.extras && (
 						<div className="field">

@@ -502,6 +502,16 @@ describe('suggestions', () => {
 		expect(first('My links', 6)).toBe('profile');
 		expect(first('Books for tool makers', 400)).toBe('newspaper');
 		expect(first('Awesome Game Engines', 98)).toBe('arcade');
+		expect(
+			suggestThemes({
+				title: 'Design Inspiration',
+				description: '',
+				links: 169,
+				sections: many(9),
+				websites: 0.9,
+			})[0]?.theme,
+		).toBe('moodboard');
+		expect(first('Design Inspiration', 169)).toBe('swiss');
 		expect(first('Awesome Linux Ricing', 98)).toBe('terminal');
 		expect(first('Awesome Postman Alternatives', 53)).toBe('table');
 		// Part of a word is not the word

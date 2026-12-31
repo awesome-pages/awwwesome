@@ -14,6 +14,7 @@ export { type RenderedSite, renderSite } from './render';
 export type { Settings } from './settings';
 export { themes } from './themes';
 export { CHAT_COLORS, type ChatColors, PATTERNS } from './themes/chat';
+export { PICTURE_SIZES } from './themes/moodboard';
 export { BANDS } from './themes/poster';
 export { BACKGROUNDS, BUTTONS } from './themes/profile';
 export { PALETTES } from './themes/swatch';

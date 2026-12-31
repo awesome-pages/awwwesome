@@ -39,3 +39,6 @@ export function takePicture(
 		...['-s', 'formatOptions', '80', picture, '--out', file],
 	);
 }
+
+/** Makes a smaller copy of a picture, as wide as the ones of the themes. */
+export const resize = (from, to) => run('sips', '-Z', '640', from, '--out', to);

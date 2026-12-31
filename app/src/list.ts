@@ -38,6 +38,8 @@ export interface List {
 	described?: number;
 	/** How many of them are scientific papers, from 0 to 1 */
 	papers?: number;
+	/** How many of them are not in GitHub, from 0 to 1 */
+	websites?: number;
 	/** The ones inside another have a depth, from 1 */
 	sections: { title: string; links: number; depth?: number }[];
 	/** What the site shows when nothing is configured */
@@ -390,6 +392,7 @@ export async function describeList(
 				PAPERS.test(address ?? ''),
 			),
 		),
+		websites: share(({ url }) => !/^https?:\/\/github\.com\//i.test(url ?? '')),
 		sections,
 		title: shown.meta.title ?? '',
 		description: shown.meta.description ?? '',

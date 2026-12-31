@@ -13,6 +13,7 @@ const LABELS: Record<Shelf, string> = {
 	read: 'To read',
 	fun: 'Fun',
 	few: 'Few links',
+	visual: 'Visual',
 };
 
 export interface Entry {

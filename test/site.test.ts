@@ -16,6 +16,7 @@ import { describe as describeSite, seoFiles, toAddress } from '../src/seo';
 import type { Site } from '../src/site';
 import { themes } from '../src/themes';
 import { symbolOf } from '../src/themes/elements';
+import { letterSize } from '../src/themes/moodboard';
 
 /** The ones for lists. The others are for pages with a few links */
 const withTools = themes.filter(({ hasTools }) => hasTools !== false);
@@ -348,7 +349,7 @@ it('should sort by the columns of the table', async () => {
 /** Opens the dialog, chooses and returns what would be downloaded. */
 const exportFrom = async (document: Document, folders = true) => {
 	const window = document.defaultView as unknown as Window & typeof globalThis;
-	const dialog = document.querySelector('dialog') as HTMLDialogElement;
+	const dialog = document.querySelector('[data-exporter]') as HTMLDialogElement;
 	const files: Blob[] = [];
 	window.URL.createObjectURL = (file) => {
 		files.push(file as Blob);
@@ -931,6 +932,119 @@ describe('the search theme', () => {
 			'Demo',
 			'Source Code',
 		]);
+	});
+});
+
+describe('the moodboard theme', () => {
+	const WALL =
+		'# My list\n## Sites\n- [One](https://a.dev) - First.\n- [Two](https://b.dev) - Second.\n## Games\n- [Three](https://c.dev) - Third.\n- [Four](https://d.dev) - Fourth.\n- [Five](https://e.dev) - Fifth.\n';
+	const open = async (extra = '', markdown = WALL) => {
+		const asked: string[] = [];
+		const { html } = await renderSite(
+			markdown,
+			readConfig(`theme: { name: moodboard${extra} }`),
+			SOURCE,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			{
+				async findPreviews(groups) {
+					asked.push(...groups.flat());
+					const image = { path: 'images/b.jpg', width: 1200, height: 630 };
+					return new Map([['https://b.dev', image]]);
+				},
+				async findFavicons(items) {
+					return new Map(items.map(({ url }) => [url, 'icons/x.png']));
+				},
+			},
+		);
+		const { window } = new JSDOM(html, {
+			runScripts: 'dangerously',
+			url: 'https://owner.github.io/list/',
+			beforeParse(window) {
+				Object.assign(window, {
+					matchMedia: () => ({ matches: true, addEventListener() {} }),
+				});
+				const { prototype } = window.HTMLDialogElement;
+				prototype.showModal = function () {
+					this.open = true;
+				};
+				prototype.close = function () {
+					this.open = false;
+				};
+			},
+		});
+		const { document } = window;
+		const text = (selector: string) =>
+			document.querySelector(selector)?.textContent;
+		return {
+			asked,
+			document,
+			viewer: () => [text('[data-viewer-name]'), text('[data-viewer-place]')],
+			click: (selector: string) =>
+				document.querySelector<HTMLElement>(selector)?.click(),
+			press: (key: string) =>
+				document
+					.querySelector('[data-viewer]')
+					?.dispatchEvent(
+						new window.KeyboardEvent('keydown', { key, bubbles: true }),
+					),
+			search: (words: string) => search(document, words),
+		};
+	};
+
+	it('should show the image of a link, or a poster with its name', async () => {
+		const { document } = await open();
+		const pictures = [...document.querySelectorAll('.cards .picture > *')];
+		expect(pictures.map(({ className }) => className || 'image')).toEqual([
+			'poster',
+			'image',
+			'poster',
+			'poster',
+			'poster',
+		]);
+		expect(pictures[0]?.textContent).toBe('One');
+	});
+
+	it('should only ask for the images that the owner wants', async () => {
+		const { asked } = await open(
+			', images: 3, withoutImage: ["https://a.dev"]',
+		);
+		expect(asked).toEqual(['https://b.dev', 'https://c.dev']);
+		expect((await open(', images: 0')).asked).toEqual([]);
+	});
+
+	it('should go from one picture to the next, also to another section', async () => {
+		const { click, press, viewer, document } = await open();
+		click('[data-name="Two"] [data-view]');
+		expect(viewer()).toEqual(['Two', '2 of 2']);
+		expect(document.querySelectorAll('[data-strip] li')).toHaveLength(2);
+		press('ArrowRight');
+		expect(viewer()).toEqual(['Three', '1 of 3']);
+		expect(document.querySelectorAll('[data-strip] li')).toHaveLength(3);
+		press('ArrowLeft');
+		press('ArrowLeft');
+		press('ArrowLeft');
+		expect(viewer()).toEqual(['One', '1 of 2']);
+	});
+
+	it('should only go through what the search found', async () => {
+		const { click, press, viewer, search } = await open();
+		search('f');
+		click('[data-name="One"] [data-view]');
+		expect(viewer()).toEqual(['One', '1 of 1']);
+		press('ArrowRight');
+		expect(viewer()).toEqual(['Four', '1 of 2']);
+	});
+
+	it('should have letters that fit the longest word', () => {
+		expect(letterSize('Short')).toBeGreaterThan(
+			letterSize('Internationalization'),
+		);
+		expect(letterSize('A name with many words, and still going')).toBeLessThan(
+			letterSize('A name'),
+		);
 	});
 });
 

@@ -8,7 +8,13 @@ export interface Suggestion {
 
 type Facts = Pick<
 	List,
-	'title' | 'description' | 'links' | 'sections' | 'described' | 'papers'
+	| 'title'
+	| 'description'
+	| 'links'
+	| 'sections'
+	| 'described'
+	| 'papers'
+	| 'websites'
 >;
 
 /** A theme, if it suits the list, and why. The best ones come first. */
@@ -54,6 +60,9 @@ const SCIENCE = word(
 const DESIGN = word(
 	'(?<!(?:system|software|sliced|driven|level|game|hardware|chip|asic|api|database|material)[ -])design(?! patterns?)|designers?|typography|fonts?|icons?|logos?|illustrations?|ux|ui|svg|css',
 );
+const VISUAL = word(
+	'inspirations?|galler(?:y|ies)|portfolios?|showcases?|landing pages?|web ?sites|web design|design resources|product design|templates?(?! literal)|wallpapers?|web desktops|typography|icons?|logos?|illustrations?',
+);
 const CULTURE = word(
 	'music|arts?(?! of)|films?|movies?|cinema|photograph(?:y|ers?)|creative|museums?|festivals?|foods?|recipes?|coffee|beer|travel|fashion|dance|theat(?:er|re)|poetry|sports?|cities',
 );
@@ -61,7 +70,7 @@ const COMPARING = word('alternatives?|comparisons?|compared?|versus|vs');
 
 /** What the list is about. The title says it better than the description. */
 function bySubject(
-	{ title: name, description, links, papers = 0 }: Facts,
+	{ title: name, description, links, papers = 0, websites = 0 }: Facts,
 	nested: number,
 ): Rule[] {
 	// A phrase of a long title is about something else
@@ -125,6 +134,11 @@ function bySubject(
 			'It is about things to read, as in a front page',
 		],
 		['toolbox', areTools, 'It is about tools, and each section gets an icon'],
+		[
+			'moodboard',
+			VISUAL.test(title) && websites >= 0.6,
+			'It is about things to look at, and each website shows its picture',
+		],
 		[
 			'swiss',
 			DESIGN.test(title),

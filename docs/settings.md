@@ -66,6 +66,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `roadmap` | A whole subject as a diagram, for lists with subsections. See [A subject at a glance](#a-subject-at-a-glance) |
 | `chat` | Conversations with messages, which show what is new. See [What is new, as messages](#what-is-new-as-messages) |
 | `search` | A search page with ranked results, for very long lists. See [A search page](#a-search-page) |
+| `moodboard` | A wall with the picture of each website, for lists to choose by the look. See [A wall of pictures](#a-wall-of-pictures) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -80,7 +81,7 @@ These settings mean the same in every theme, and each theme has its own defaults
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples), [`chat`](#what-is-new-as-messages), [`search`](#a-search-page) and [`profile`](#a-page-for-your-own-links).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools), [`swatch`](#paint-samples), [`chat`](#what-is-new-as-messages), [`search`](#a-search-page), [`moodboard`](#a-wall-of-pictures) and [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
 
@@ -213,6 +214,24 @@ theme:
 - The sections are tabs with the number of results in each. When one section has more than half of the list, the ones inside it are used instead.
 - The search, the section and the page are in the address, so visitors can share what they found and go back.
 - `favicons` gives each result the icon of its website, or the picture of who owns the repository in GitHub. They are downloaded when the site is generated, which takes some minutes the first time in a very long list. After that, only new links are asked. Without it, each result has an initial.
+
+## A wall of pictures
+
+The `moodboard` theme is for lists where visitors choose by the look: design inspiration, websites, portfolios, games. Each link shows the image that its website has for when somebody shares it (`og:image`), and a click opens it larger, with the others of the section one key away.
+
+```yaml
+theme:
+  name: moodboard
+  size: large
+  images: 200
+  withoutImage:
+    - https://example.com
+```
+
+- A link without an image is a poster with its name, in the color of its section. In a list of websites, from a third to a half of the links are usually like that: some websites have no image, and others do not answer to programs. In a list of repositories almost all of them are, so another theme is better.
+- `size` is how large the pictures start: `small`, `medium` (the default) or `large`. Visitors can change it.
+- `images` is how many links, from the start of the list, look for an image. It is 300 by default, and each image takes about 120 KB in the repository of the site. `withoutImage` has the addresses of links that must not show theirs.
+- Images are downloaded when the site is generated and kept for the next times. Check that you can show them. The preview of the configurator does not have them.
 
 ## A page for your own links
 

@@ -38,7 +38,15 @@ export interface ThemeFile {
 }
 
 /** What a theme is good for, to find one among many in the configurator */
-export const USES = ['learn', 'tools', 'long', 'read', 'fun', 'few'] as const;
+export const USES = [
+	'learn',
+	'tools',
+	'long',
+	'read',
+	'fun',
+	'few',
+	'visual',
+] as const;
 export type Use = (typeof USES)[number];
 
 export interface Theme<Extras = unknown> {

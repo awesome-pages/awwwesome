@@ -12,6 +12,7 @@ import { dex } from './dex';
 import { elements } from './elements';
 import { guide } from './guide';
 import { minimal } from './minimal';
+import { moodboard } from './moodboard';
 import { newspaper } from './newspaper';
 import { poster } from './poster';
 import { profile } from './profile';
@@ -52,6 +53,7 @@ export const themes = [
 	roadmap,
 	chat,
 	search,
+	moodboard,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {
