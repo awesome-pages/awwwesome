@@ -295,7 +295,7 @@ ${link(item, 'cover')}
 ${platform}${sprite(creature, 'sprite big')}<span class="sparkles" aria-hidden="true"></span>
 <div class="plate"><p class="plate-name">${item.title}</p><p class="plate-row"><span>No. ${id}</span><span class="state"></span></p></div>
 </div>
-<div class="talk"><p class="appeared">${item.title} appeared!</p><p class="talk-text">${description(item) || item.host}</p>${markerList(item)}<p class="host">${item.host}</p></div>
+<div class="talk"><p class="appeared">${item.title} appeared!</p>${item.descriptionHtml && html`<p class="talk-text">${description(item)}</p>`}${markerList(item)}<p class="host">${item.host}</p></div>
 </div>
 </li>`;
 		};
