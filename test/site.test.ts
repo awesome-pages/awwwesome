@@ -677,6 +677,43 @@ describe('the trail theme', () => {
 		expect(next?.hidden).toBe(false);
 	});
 
+	it('should skip a stop without counting it as done', async () => {
+		const document = await page(TRAIL, STAGES);
+		click(document, '[data-next-skip]');
+
+		expect(textOf(document, '[data-next-title]')).toBe('B');
+		expect(textOf(document, '[data-done-total]')).toBe('0');
+		expect(document.querySelectorAll('[data-item][data-skipped]')).toHaveLength(
+			2,
+		);
+
+		// Marking it later is enough: it is not skipped anymore
+		click(document, '[data-done-toggle]');
+		expect(document.querySelector('[data-item][data-skipped]')).toBeNull();
+		expect(textOf(document, '[data-done-total]')).toBe('2');
+	});
+
+	it('should offer the skipped stops again at the summit', async () => {
+		const document = await page(TRAIL, STAGES);
+		// Not in the browser of the tests
+		Object.assign(document.defaultView?.Element.prototype ?? {}, {
+			scrollIntoView() {},
+		});
+		const back = document.querySelector<HTMLElement>('[data-unskip]');
+		click(document, '[data-next-skip]');
+		expect(back?.hidden).toBe(true);
+		click(document, '[data-next-done]');
+		click(document, '[data-next-done]');
+
+		expect(textOf(document, '[data-summit-text]')).toBe(
+			'2 stops skipped on the way',
+		);
+		expect(back?.hidden).toBe(false);
+		back?.click();
+		expect(textOf(document, '[data-next-title]')).toBe('A');
+		expect(document.activeElement?.textContent).toBe('A');
+	});
+
 	it('should have no signs when there is a single stage', async () => {
 		const document = await page(TRAIL, '# My list\n- [A](https://a.dev)');
 

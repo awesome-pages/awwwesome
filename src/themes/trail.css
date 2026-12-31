@@ -269,6 +269,13 @@ nav {
 .next-actions button {
 	min-height: 3rem;
 }
+.next-actions .skip {
+	background: none;
+	border-color: #0000;
+	color: var(--soft);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
 .go {
 	display: grid;
 	place-items: center;
@@ -508,6 +515,24 @@ li:hover > .stop {
 }
 [data-done] .cover {
 	color: var(--soft);
+}
+/* The route goes on in dashes: nobody walked that part */
+[data-skipped] .point {
+	background: var(--paper);
+	color: var(--soft);
+	border: 2px dashed var(--soft);
+}
+[data-skipped] .stop {
+	background: none;
+	border-style: dashed;
+}
+[data-skipped] .cover {
+	color: var(--soft);
+	font-weight: 600;
+}
+[data-skipped] .host::before {
+	content: "Skipped · ";
+	font-weight: 700;
 }
 [data-current] > .stop {
 	border: 2px solid var(--accent-ink);

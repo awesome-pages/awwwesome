@@ -149,8 +149,9 @@ theme:
   name: trail
 ```
 
-- Each section is a stage, and each link is a stop. The first stop that is not done is always at the top, with a button to go on.
+- Each section is a stage, and each link is a stop. The first stop that is neither done nor skipped is always at the top, with a button to go on.
 - Visitors mark each stop as done themselves, because opening a course is not finishing it.
+- A stop can also be skipped. It does not count as done, and the summit offers to go back to it.
 - The progress is kept in the browser of each visitor, and nowhere else.
 - When a link changes of address, its stop is no longer marked as done.
 - A list without an order, such as a catalog of tools, looks better in another theme.
