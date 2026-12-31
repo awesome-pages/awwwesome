@@ -32889,7 +32889,7 @@ function resolveUrl(url, base) {
   }
 }
 var SEPARATORS = /^(?:[\s\-–—−：|·,，]|:(?![a-z][a-z0-9_+-]*:))+/;
-var EMOJI = "(?:[\\p{Emoji_Presentation}\\p{Extended_Pictographic}][\\u{1F3FB}-\\u{1F3FF}\\uFE0F]*(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*|:[a-z][a-z0-9_+-]*:)";
+var EMOJI = "(?:\\p{Regional_Indicator}{2}|\\u{1F3F4}[\\u{E0020}-\\u{E007F}]+|[\\p{Emoji_Presentation}\\p{Extended_Pictographic}][\\u{1F3FB}-\\u{1F3FF}\\uFE0F]*(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*|:[a-z][a-z0-9_+-]*:)";
 var LEADING_EMOJI = new RegExp(`^\\s*(${EMOJI})`, "u");
 var TRAILING_EMOJI = new RegExp(`(${EMOJI})\\s*$`, "u");
 var GENERIC_TITLE = /^(?:link|url|web ?site|site|home ?page|here|github|source|code|repo(?:sitory)?|demo|docs?|paper|pdf|video|youtube|twitter|→|↗|🔗)$/i;

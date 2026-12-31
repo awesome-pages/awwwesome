@@ -127,11 +127,13 @@ export const EXAMPLES: Example[] = [
 		description: 'Web apps that work without creating an account',
 	},
 	{
-		repository: 'Siddharth11/Colorful',
+		repository: 'teles/awesome-colors',
 		theme: 'swatch',
-		title: 'Colorful',
-		description: 'Resources about color: palettes, tools and articles',
+		title: 'Awesome Colors',
+		description: 'Choose colors that work in a real interface',
 		settings: { palette: 'wada' },
+		hide: ['Related lists', 'License'],
+		site: 'https://teles.dev.br/awesome-colors/',
 	},
 	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
