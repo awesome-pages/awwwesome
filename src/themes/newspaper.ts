@@ -36,6 +36,7 @@ const widthOf = (group: Group, site: Site) =>
 export const newspaper: Theme = {
 	name: 'newspaper',
 	description: 'A front page with headlines, columns and short news',
+	uses: ['read'],
 	defaults: {
 		color: '#b91c1c',
 		font: 'serif',

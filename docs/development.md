@@ -9,7 +9,7 @@ pnpm build     # also writes the files of the action, which are committed
 pnpm preview   # the example in every theme, at http://127.0.0.1:5300
 ```
 
-A theme is a file in `src/themes` with its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes. A theme for a few links, such as `profile`, leaves them out with `hasTools: false`.
+A theme is a file in `src/themes` with what it is good for (`uses`), its defaults, its own settings, its CSS and a function that draws the page. Search, filters and shortcuts come from `src/client` through `data-*` attributes. A theme for a few links, such as `profile`, leaves them out with `hasTools: false`.
 
 What a theme draws is the `SiteV1` of `src/site.ts`. [Themes that other people write](own-theme.md) read it too, through `src/template.ts`, so its fields are only added, never changed or removed.
 
@@ -31,6 +31,8 @@ The page in `app` writes `awwwesome.yml` for you. It starts from a public reposi
 pnpm app         # http://127.0.0.1:5301
 pnpm app:build   # static files in dist-app
 ```
+
+The themes suggested for a list come from the rules in `app/src/suggest.ts`, which look at its title, its description and how many links and sections it has. A new theme that suits a kind of list better than the others needs a rule there.
 
 ## Pictures
 

@@ -55,6 +55,7 @@ const card = (item: Item, tile: Html, color: number, site: Site) =>
 export const toolbox: Theme<ToolboxSettings> = {
 	name: 'toolbox',
 	description: 'A friendly catalog of tools, with an icon for each section',
+	uses: ['tools'],
 	defaults: {
 		color: '#15803d',
 		font: 'nunito',

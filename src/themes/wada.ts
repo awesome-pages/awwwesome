@@ -57,6 +57,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const wada: Theme = {
 	name: 'wada',
 	description: 'Vertical strips in a color combination by Sanzo Wada',
+	uses: ['few'],
 	defaults: {
 		color: '#f15a30',
 		font: 'plus-jakarta-sans',

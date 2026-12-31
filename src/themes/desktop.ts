@@ -35,6 +35,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const desktop: Theme = {
 	name: 'desktop',
 	description: 'A computer of the nineties: folders, windows and a taskbar',
+	uses: ['fun'],
 	defaults: {
 		color: '#000080',
 		font: 'tahoma',

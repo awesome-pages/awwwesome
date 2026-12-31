@@ -245,6 +245,7 @@ ${used.map(
 export const dex: Theme = {
 	name: 'dex',
 	description: 'Creatures to discover, for lists of up to 150 links',
+	uses: ['fun'],
 	defaults: {
 		color: '#e4572e',
 		font: 'nunito',

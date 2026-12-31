@@ -57,6 +57,7 @@ const block = (
 export const elements: Theme = {
 	name: 'elements',
 	description: 'A periodic table where each link is an element',
+	uses: ['fun'],
 	defaults: {
 		color: '#1e293b',
 		font: 'inter',

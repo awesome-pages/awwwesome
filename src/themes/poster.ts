@@ -46,6 +46,7 @@ const widthOf = (text: string) =>
 export const poster: Theme<{ bands?: string[] }> = {
 	name: 'poster',
 	description: 'A huge title and a band of solid color for each section',
+	uses: ['read'],
 	defaults: {
 		color: '#1d4ed8',
 		font: 'archivo',

@@ -43,6 +43,7 @@ const tick = raw(
 export const trail: Theme = {
 	name: 'trail',
 	description: 'A path to follow in order, for lists of things to learn',
+	uses: ['learn'],
 	defaults: {
 		color: '#c2410c',
 		font: 'nunito',

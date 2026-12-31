@@ -34,6 +34,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const swiss: Theme = {
 	name: 'swiss',
 	description: 'A strict grid with heavy type and numbered sections',
+	uses: ['read'],
 	defaults: {
 		color: '#e00000',
 		font: 'archivo',

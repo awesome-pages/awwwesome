@@ -48,6 +48,7 @@ export const profile: Theme<ProfileSettings> = {
 	name: 'profile',
 	description:
 		'A photo and big buttons, for the links of a person or a project',
+	uses: ['few'],
 	defaults: {
 		color: '#6d28d9',
 		font: 'plus-jakarta-sans',

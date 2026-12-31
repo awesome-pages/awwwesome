@@ -42,6 +42,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const columns: Theme = {
 	name: 'columns',
 	description: 'Three panes: sections, links and details',
+	uses: ['long'],
 	defaults: {
 		color: '#f97316',
 		font: 'inter',

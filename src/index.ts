@@ -16,6 +16,6 @@ export { themes } from './themes';
 export { BANDS } from './themes/poster';
 export { BACKGROUNDS, BUTTONS } from './themes/profile';
 export { PALETTES } from './themes/swatch';
-export type { Theme } from './themes/theme';
+export { type Theme, USES, type Use } from './themes/theme';
 export { TILES } from './themes/toolbox';
 export { type ConfigDraft, writeConfig } from './write';

@@ -34,6 +34,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const minimal: Theme = {
 	name: 'minimal',
 	description: 'Only text and blue links, like the first pages of the web',
+	uses: ['read', 'long'],
 	defaults: {
 		color: '#0000ee',
 		font: 'serif',

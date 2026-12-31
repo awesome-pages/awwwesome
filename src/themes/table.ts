@@ -33,6 +33,7 @@ ${withMarkers && html`<td class="marker-cell">${markerList(item)}</td>`}
 export const table: Theme = {
 	name: 'table',
 	description: 'A table with sortable columns, for long lists',
+	uses: ['long'],
 	defaults: {
 		color: '#0f766e',
 		font: 'inter',

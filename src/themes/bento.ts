@@ -36,6 +36,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const bento: Theme = {
 	name: 'bento',
 	description: 'Pastel tiles of different sizes, one for each section',
+	uses: ['few'],
 	defaults: {
 		color: '#2f221a',
 		font: 'plus-jakarta-sans',

@@ -45,6 +45,7 @@ ${group.children.map((child) => section(child, site, depth + 1))}
 export const guide: Theme = {
 	name: 'guide',
 	description: 'A side menu of sections and one line for each link',
+	uses: ['learn', 'long'],
 	defaults: {
 		color: '#0f6b4f',
 		font: 'plus-jakarta-sans',

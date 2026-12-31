@@ -85,6 +85,7 @@ const card = (item: Item, swatch: Swatch | undefined, site: Site) =>
 export const swatch: Theme<SwatchSettings> = {
 	name: 'swatch',
 	description: 'Paint samples, with a scale of tones for each section',
+	uses: ['tools'],
 	defaults: {
 		color: '#e11d48',
 		font: 'inter',

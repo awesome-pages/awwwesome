@@ -34,7 +34,8 @@ export interface List {
 	/** The workflow that publishes the site, or where to create it */
 	workflow?: Workflow;
 	links: number;
-	sections: { title: string; links: number }[];
+	/** The ones inside another have a depth, from 1 */
+	sections: { title: string; links: number; depth?: number }[];
 	/** What the site shows when nothing is configured */
 	title: string;
 	description: string;
@@ -352,9 +353,17 @@ export async function describeList(
 		const section = everything.sections.find((s) => s.id === id);
 		return section !== undefined && !titles.has(section.title);
 	};
+	const parents = new Map(everything.sections.map((s) => [s.id, s.parentId]));
+	const depthOf = (id: string): number => {
+		const parent = parents.get(id);
+		return parent ? depthOf(parent) + 1 : 0;
+	};
 	const sections = everything.sections.flatMap(({ id, title }) => {
 		const count = counts.get(id) ?? 0;
-		return count > 0 ? [{ title, links: count }] : [];
+		const depth = depthOf(id);
+		return count > 0
+			? [{ title, links: count, ...(depth > 0 && { depth }) }]
+			: [];
 	});
 
 	return {

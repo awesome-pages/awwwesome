@@ -15,6 +15,7 @@ import { draftToYaml, startDraft } from '../app/src/draft';
 import { applyExample, countOf, EXAMPLES } from '../app/src/examples';
 import { addressToAdd, siteAddress } from '../app/src/github';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
+import { suggestThemes } from '../app/src/suggest';
 import {
 	OTHER_WORKFLOW_FILE,
 	WORKFLOW_FILE,
@@ -464,6 +465,63 @@ A list
 ## License
 - [CC0](https://cc.dev)
 `;
+
+describe('suggestions', () => {
+	const section = (title: string, depth = 0) => ({ title, links: 5, depth });
+	const many = (amount: number, depth = 0) =>
+		Array.from({ length: amount }, (_, i) => section(`${depth}-${i}`, depth));
+	const suggest = (
+		about: string,
+		links: number,
+		sections = many(4),
+		hidden?: string[],
+	) =>
+		suggestThemes({ title: about, description: '', links, sections }, hidden);
+	const first = (...list: Parameters<typeof suggest>) =>
+		suggest(...list)[0]?.theme;
+
+	it('should always suggest three different themes that exist', () => {
+		const names = themes.map(({ name }) => name);
+		for (const links of [1, 40, 120, 900]) {
+			for (const about of ['', 'Learning tools about color', 'Blogs']) {
+				const found = suggest(about, links).map(({ theme }) => theme);
+				expect(new Set(found).size).toBe(3);
+				expect(names).toEqual(expect.arrayContaining(found));
+			}
+		}
+	});
+
+	it('should look at what the list is about', () => {
+		expect(first('Learn game development', 228, many(9, 1))).toBe('roadmap');
+		expect(first('Data Science for Beginners', 37)).toBe('trail');
+		expect(first('Awesome List Tools', 60)).toBe('toolbox');
+		expect(first('Awesome Colors', 60)).toBe('swatch');
+		expect(first('My links', 6)).toBe('profile');
+		expect(first('Podcasts for tool makers', 400)).toBe('newspaper');
+		// Part of a word is not the word
+		expect(first('Stools and bookshelves', 200)).toBe('table');
+	});
+
+	it('should say why, with the numbers of the list', () => {
+		const [table, guide] = suggest('Things', 300, many(9));
+		expect(table?.reason).toContain('300 links');
+		expect(guide?.reason).toContain('9 sections');
+	});
+
+	it('should not count the hidden sections', () => {
+		const sections = [...many(7), section('License')];
+		const names = (hidden?: string[]) =>
+			suggest('Things', 90, sections, hidden).map(({ theme }) => theme);
+		expect(names()).toContain('guide');
+		expect(names(['License'])[0]).not.toBe('guide');
+	});
+});
+
+describe('uses of the themes', () => {
+	it('should have at least one for each theme', () => {
+		for (const { uses } of themes) expect(uses.length).toBeGreaterThan(0);
+	});
+});
 
 describe('configuration', () => {
 	const load = () => describeList(LIST, 'github:o/r@HEAD:README.md');

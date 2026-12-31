@@ -22,9 +22,15 @@ export interface ThemeFile {
 	content?: string;
 }
 
+/** What a theme is good for, to find one among many in the configurator */
+export const USES = ['learn', 'tools', 'long', 'read', 'fun', 'few'] as const;
+export type Use = (typeof USES)[number];
+
 export interface Theme<Extras = unknown> {
 	name: string;
 	description: string;
+	/** At least one, from the most important */
+	uses: Use[];
 	/** Values of the common settings when the owner chooses nothing */
 	defaults: ThemeDefaults;
 	/** Settings that only exist in this theme */

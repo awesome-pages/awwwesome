@@ -37952,6 +37952,7 @@ var list4 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var arcade = {
   name: "arcade",
   description: "An 8-bit game where each section is a level",
+  uses: ["fun"],
   defaults: {
     color: "#ffd60a",
     font: "jetbrains-mono",
@@ -38002,6 +38003,7 @@ var list5 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var bento = {
   name: "bento",
   description: "Pastel tiles of different sizes, one for each section",
+  uses: ["few"],
   defaults: {
     color: "#2f221a",
     font: "plus-jakarta-sans",
@@ -38039,6 +38041,7 @@ var list6 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var board = {
   name: "board",
   description: "A board with one column of cards for each section",
+  uses: ["tools"],
   defaults: {
     color: "#2563eb",
     font: "inter",
@@ -38086,6 +38089,7 @@ var cards = (group, site) => group.items.length > 0 && html8`<ul class="grid">${
 var classic = {
   name: "classic",
   description: "A grid of cards under a header with search and filters",
+  uses: ["tools"],
   defaults: {
     color: "#3b82f6",
     font: "inter",
@@ -38148,6 +38152,7 @@ var list7 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var columns = {
   name: "columns",
   description: "Three panes: sections, links and details",
+  uses: ["long"],
   defaults: {
     color: "#f97316",
     font: "inter",
@@ -38204,6 +38209,7 @@ var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var comic = {
   name: "comic",
   description: "A comic book page with panels and speech bubbles",
+  uses: ["fun"],
   defaults: {
     color: "#ffd60a",
     font: "plus-jakarta-sans",
@@ -38244,6 +38250,7 @@ var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="
 var desktop = {
   name: "desktop",
   description: "A computer of the nineties: folders, windows and a taskbar",
+  uses: ["fun"],
   defaults: {
     color: "#000080",
     font: "tahoma",
@@ -40923,6 +40930,7 @@ ${used.map(
 var dex = {
   name: "dex",
   description: "Creatures to discover, for lists of up to 150 links",
+  uses: ["fun"],
   defaults: {
     color: "#e4572e",
     font: "nunito",
@@ -41066,6 +41074,7 @@ var block = (group, numbers, site) => html8`<section id="${group.id}" data-group
 var elements = {
   name: "elements",
   description: "A periodic table where each link is an element",
+  uses: ["fun"],
   defaults: {
     color: "#1e293b",
     font: "inter",
@@ -41117,6 +41126,7 @@ ${group.children.map((child) => section(child, site, depth + 1))}
 var guide = {
   name: "guide",
   description: "A side menu of sections and one line for each link",
+  uses: ["learn", "long"],
   defaults: {
     color: "#0f6b4f",
     font: "plus-jakarta-sans",
@@ -41163,6 +41173,7 @@ var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class=
 var minimal = {
   name: "minimal",
   description: "Only text and blue links, like the first pages of the web",
+  uses: ["read", "long"],
   defaults: {
     color: "#0000ee",
     font: "serif",
@@ -41204,6 +41215,7 @@ var widthOf = (group, site) => !isGrouped(site) || group.count > 14 ? 3 : group.
 var newspaper = {
   name: "newspaper",
   description: "A front page with headlines, columns and short news",
+  uses: ["read"],
   defaults: {
     color: "#b91c1c",
     font: "serif",
@@ -41324,6 +41336,7 @@ var widthOf2 = (text8) => [...text8.toUpperCase()].reduce(
 var poster = {
   name: "poster",
   description: "A huge title and a band of solid color for each section",
+  uses: ["read"],
   defaults: {
     color: "#1d4ed8",
     font: "archivo",
@@ -41590,6 +41603,7 @@ var links2 = ({ items, children }, site) => html8`${items.length > 0 && (areProf
 var profile = {
   name: "profile",
   description: "A photo and big buttons, for the links of a person or a project",
+  uses: ["few"],
   defaults: {
     color: "#6d28d9",
     font: "plus-jakarta-sans",
@@ -41669,6 +41683,7 @@ function toSides(branches) {
 var roadmap = {
   name: "roadmap",
   description: "A whole subject as a diagram, for lists with subsections",
+  uses: ["learn"],
   defaults: {
     color: "#1d4480",
     font: "inter",
@@ -42025,6 +42040,7 @@ var card2 = (item, swatch2, site) => html8`<li ${itemAttributes(item, site)} sty
 var swatch = {
   name: "swatch",
   description: "Paint samples, with a scale of tones for each section",
+  uses: ["tools"],
   defaults: {
     color: "#e11d48",
     font: "inter",
@@ -42073,6 +42089,7 @@ var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class=
 var swiss = {
   name: "swiss",
   description: "A strict grid with heavy type and numbered sections",
+  uses: ["read"],
   defaults: {
     color: "#e00000",
     font: "archivo",
@@ -42122,6 +42139,7 @@ ${withMarkers && html8`<td class="marker-cell">${markerList(item)}</td>`}
 var table2 = {
   name: "table",
   description: "A table with sortable columns, for long lists",
+  uses: ["long"],
   defaults: {
     color: "#0f766e",
     font: "inter",
@@ -42182,6 +42200,7 @@ var list13 = (group, site) => html8`<section id="${group.id}" ${group.children.l
 var terminal = {
   name: "terminal",
   description: "A keyboard-driven list with a panel for the details",
+  uses: ["long"],
   defaults: {
     color: "#f59e0b",
     font: "jetbrains-mono",
@@ -42346,6 +42365,7 @@ var card3 = (item, tile2, color2, site) => html8`<li ${itemAttributes(item, site
 var toolbox = {
   name: "toolbox",
   description: "A friendly catalog of tools, with an icon for each section",
+  uses: ["tools"],
   defaults: {
     color: "#15803d",
     font: "nunito",
@@ -42439,6 +42459,7 @@ var tick = raw2(
 var trail2 = {
   name: "trail",
   description: "A path to follow in order, for lists of things to learn",
+  uses: ["learn"],
   defaults: {
     color: "#c2410c",
     font: "nunito",
@@ -42535,6 +42556,7 @@ var list15 = (group, site) => html8`${group.items.length > 0 && html8`<ul class=
 var wada = {
   name: "wada",
   description: "Vertical strips in a color combination by Sanzo Wada",
+  uses: ["few"],
   defaults: {
     color: "#f15a30",
     font: "plus-jakarta-sans",

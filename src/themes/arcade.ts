@@ -34,6 +34,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const arcade: Theme = {
 	name: 'arcade',
 	description: 'An 8-bit game where each section is a level',
+	uses: ['fun'],
 	defaults: {
 		color: '#ffd60a',
 		font: 'jetbrains-mono',

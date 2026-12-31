@@ -36,6 +36,7 @@ const list = (group: Group & { depth: number }, site: Site) =>
 export const terminal: Theme = {
 	name: 'terminal',
 	description: 'A keyboard-driven list with a panel for the details',
+	uses: ['long'],
 	defaults: {
 		color: '#f59e0b',
 		font: 'jetbrains-mono',

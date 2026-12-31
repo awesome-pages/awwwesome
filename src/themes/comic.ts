@@ -48,6 +48,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const comic: Theme = {
 	name: 'comic',
 	description: 'A comic book page with panels and speech bubbles',
+	uses: ['fun'],
 	defaults: {
 		color: '#ffd60a',
 		font: 'plus-jakarta-sans',

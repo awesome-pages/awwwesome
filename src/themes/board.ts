@@ -33,6 +33,7 @@ const list = (group: Group, site: Site): ReturnType<typeof html> =>
 export const board: Theme = {
 	name: 'board',
 	description: 'A board with one column of cards for each section',
+	uses: ['tools'],
 	defaults: {
 		color: '#2563eb',
 		font: 'inter',

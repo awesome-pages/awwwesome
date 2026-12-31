@@ -76,6 +76,7 @@ export function toSides(branches: Branch[]): [Branch[], Branch[]] {
 export const roadmap: Theme = {
 	name: 'roadmap',
 	description: 'A whole subject as a diagram, for lists with subsections',
+	uses: ['learn'],
 	defaults: {
 		color: '#1d4480',
 		font: 'inter',

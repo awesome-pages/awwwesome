@@ -38,6 +38,7 @@ const cards = (group: Group, site: Site) =>
 export const classic: Theme<{ icon?: string }> = {
 	name: 'classic',
 	description: 'A grid of cards under a header with search and filters',
+	uses: ['tools'],
 	defaults: {
 		color: '#3b82f6',
 		font: 'inter',
