@@ -5,8 +5,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createServer } from 'vite';
-import { build, takePicture } from './picture.mjs';
+import { openExamples } from './examples.mjs';
+import { takePicture } from './picture.mjs';
 
 /** From the ones that differ the most to the most common ones */
 const ORDER = [
@@ -36,37 +36,17 @@ async function takeAll(folder) {
 
 const wanted = process.argv.slice(2);
 const folder = await mkdtemp(path.join(tmpdir(), 'awwwesome-'));
-// The same code of the site, so that the pictures show what it does
-const vite = await createServer({
-	root: 'app',
-	server: { middlewareMode: true, hmr: false, ws: false },
-	appType: 'custom',
-	logLevel: 'error',
-});
-const load = (file) => vite.ssrLoadModule(`/src/${file}`);
+const examples = await openExamples();
 try {
-	const { EXAMPLES, applyExample, countOf } = await load('examples.ts');
-	const { readAddress } = await load('address.ts');
-	const { loadList } = await load('list.ts');
-	const { draftToYaml, startDraft } = await load('draft.ts');
-
+	const { EXAMPLES, countOf } = examples;
 	const links = {};
 	await mkdir('app/public/showcase', { recursive: true });
 	for (const example of EXAMPLES) {
 		const { repository, theme, place } = example;
 		links[repository] = countOf(example);
 		if (wanted.length > 0 && !wanted.includes(theme)) continue;
-		const list = await loadList(readAddress(repository));
-		const yaml = draftToYaml(applyExample(startDraft(list), example), list);
-		const source = path.join(folder, theme);
-		const file = path.join(source, list.path);
-		if (!file.startsWith(source + path.sep)) throw new Error(list.path);
-		await mkdir(path.dirname(file), { recursive: true });
-		await writeFile(file, list.markdown);
-		await writeFile(path.join(source, 'awwwesome.yml'), yaml);
 		const out = path.join(folder, `${theme}-site`);
-		const name = repository.split('/').slice(0, 2).join('/');
-		build(source, '-r', name, '-o', out);
+		await examples.build(example, path.join(folder, theme), out);
 		takePicture(out, `app/public/showcase/${theme}.jpg`, 1200, 750, {
 			place,
 		});
@@ -80,6 +60,6 @@ try {
 		`${JSON.stringify(links, null, '\t')}\n`,
 	);
 } finally {
-	await vite.close();
+	await examples.close();
 	await rm(folder, { recursive: true, force: true });
 }

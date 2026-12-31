@@ -12,10 +12,13 @@ export interface Example {
 	hide?: string[];
 	/** Of the theme, when its defaults are not enough */
 	settings?: Record<string, unknown>;
-	/** End of the address for its picture, when the first page says little */
+	/** End of the address for its picture and its demo, when the first page says little */
 	place?: string;
 	/** Only for lists that are really published with awwwesome */
 	site?: string;
+	/** For what the preview cannot show, as pictures of the websites: a whole
+	 * site beside this one, made by `scripts/demos.mjs` */
+	demo?: boolean;
 }
 
 /**
@@ -176,6 +179,9 @@ export const EXAMPLES: Example[] = [
 		theme: 'moodboard',
 		title: 'Design & Development Inspiration',
 		description: 'Galleries of websites, components and more to get ideas from',
+		// The section with most pictures in its first lines
+		place: '#web',
+		demo: true,
 	},
 	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
@@ -190,6 +196,12 @@ export const countOf = ({ repository }: Example): number =>
 
 export const findExample = (theme: string) =>
 	EXAMPLES.find((example) => example.theme === theme);
+
+/** Where the demo of a theme is, if there is one. */
+export function demoOf(theme: string): string | undefined {
+	const { demo, place = '' } = findExample(theme) ?? {};
+	return demo ? `./demos/${theme}/${place}` : undefined;
+}
 
 /** What the example changes in the draft of its list. */
 export const applyExample = (

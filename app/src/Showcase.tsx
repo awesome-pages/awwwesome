@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AddressForm } from './AddressForm';
-import { countOf, EXAMPLES, type Example } from './examples';
+import { countOf, demoOf, EXAMPLES, type Example } from './examples';
 import { Footer, Header } from './parts';
 import { routeTo } from './route';
 import { titleOf } from './Start';
@@ -46,10 +46,11 @@ export function Showcase({
 
 function Card({ example }: { example: Example }) {
 	const { repository, theme, title, site } = example;
+	const demo = demoOf(theme);
 	const route = `#/${routeTo({ address: repository, theme })}`;
 	return (
 		<li>
-			<a className="shot" href={site ?? route}>
+			<a className="shot" href={site ?? demo ?? route}>
 				<img
 					src={`./showcase/${theme}.jpg`}
 					alt={`${title} with the ${titleOf(theme)} theme`}
@@ -69,6 +70,11 @@ function Card({ example }: { example: Example }) {
 					{site && (
 						<a href={site} aria-label={`Open the site of ${title}`}>
 							Open site
+						</a>
+					)}
+					{demo && (
+						<a href={demo} aria-label={`Open the demo of ${title}`}>
+							Demo
 						</a>
 					)}
 					<a href={route} aria-label={`Try ${title} with this theme`}>

@@ -5,6 +5,10 @@
 /fonts/*
   Access-Control-Allow-Origin: *
 
+# Copies of lists that have their own place on the web
+/demos/*
+  X-Robots-Tag: noindex
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

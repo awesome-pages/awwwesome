@@ -12,7 +12,7 @@ import {
 	within,
 } from '../app/src/bookmarks';
 import { draftToYaml, startDraft } from '../app/src/draft';
-import { applyExample, countOf, EXAMPLES } from '../app/src/examples';
+import { applyExample, countOf, demoOf, EXAMPLES } from '../app/src/examples';
 import { addressToAdd, siteAddress } from '../app/src/github';
 import { entriesOf, type Shelf, shelvesFor } from '../app/src/library';
 import { describeList, loadList, readDraft, readLegend } from '../app/src/list';
@@ -686,6 +686,11 @@ describe('showcase', () => {
 	it.each(EXAMPLES)('should have the picture of $title', (example) => {
 		expect(existsSync(`app/public/showcase/${example.theme}.jpg`)).toBe(true);
 		expect(countOf(example)).toBeGreaterThan(0);
+	});
+
+	it('should have a demo only for what the preview cannot show', () => {
+		expect(demoOf('moodboard')).toBe('./demos/moodboard/#web');
+		expect(demoOf('wada')).toBeUndefined();
 	});
 
 	it('should show the list with the theme and the texts of the example', async () => {

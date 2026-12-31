@@ -14,6 +14,7 @@ import {
 	themes,
 } from '../../src';
 import { type Draft, draftToYaml } from './draft';
+import { demoOf } from './examples';
 import { download } from './files';
 import { addressToAdd, CONFIG_FILE } from './github';
 import type { List } from './list';
@@ -191,7 +192,12 @@ export function Configurator({
 							/>
 							<p className="soft">
 								The picture of each website is downloaded when your site is
-								published. Until then, the preview shows posters with the names.
+								published. Until then, the preview shows posters with the names.{' '}
+								{demoOf(theme.name) && (
+									<a href={demoOf(theme.name)} target="_blank" rel="noopener">
+										See it with real pictures
+									</a>
+								)}
 							</p>
 						</>
 					)}

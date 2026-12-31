@@ -3,4 +3,5 @@ dist
 preview
 .DS_Store
 dist-app
+app/public/demos
 .wrangler
