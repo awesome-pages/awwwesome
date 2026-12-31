@@ -41,3 +41,7 @@ node scripts/thumbnails.mjs   # the themes, in the first page
 node scripts/showcase.mjs     # the lists of the showcase, as they are on GitHub now, and the picture of the README
 node scripts/logo.mjs         # logo, icons and the image of shared links
 ```
+
+## Icons
+
+The `toolbox` theme draws the icons of [Lucide](https://lucide.dev), which are inside the compiled files. After updating `lucide-static`, run `node scripts/icon-aliases.mjs` to keep the former names working, and copy its license to `THIRD-PARTY-LICENSES.md`.

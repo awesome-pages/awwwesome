@@ -469,6 +469,102 @@ describe('the profile theme', () => {
 	});
 });
 
+describe('the toolbox theme', () => {
+	const toolbox = (extras = '') =>
+		`theme:\n  name: toolbox\n${extras.replace(/^/gm, '  ')}`;
+	const iconsOf = (document: Document, selector = '.tile use') =>
+		[...document.querySelectorAll(selector)].map((use) =>
+			use.getAttribute('href'),
+		);
+
+	it('should suggest an icon for each section and draw it once', async () => {
+		const document = await page(toolbox());
+
+		// "Editors" is inside "Tools"
+		expect(iconsOf(document)).toEqual([
+			'#icon-file-text',
+			'#icon-file-text',
+			'#icon-book-open',
+		]);
+		expect(iconsOf(document, '.sections use')).toEqual([
+			'#icon-wrench',
+			'#icon-book-open',
+		]);
+		const drawings = [...document.querySelectorAll('symbol')];
+		expect(drawings.map(({ id }) => id).sort()).toEqual([
+			'icon-book-open',
+			'icon-file-text',
+			'icon-wrench',
+		]);
+		expect(drawings.every(({ children }) => children.length > 0)).toBe(true);
+	});
+
+	it('should follow the icons that the owner chose', async () => {
+		const document = await page(
+			toolbox('icons: { "✏️ editors": pencil, Reading: none }'),
+		);
+
+		expect(iconsOf(document)).toEqual(['#icon-pencil', '#icon-pencil']);
+		expect(iconsOf(document, '.sections use')).toEqual(['#icon-wrench']);
+		expect(
+			document.querySelector<HTMLElement>('[data-name=Blog] .tile')?.dataset
+				.initials,
+		).toBe('Bl');
+	});
+
+	it('should explain that an icon does not exist', async () => {
+		await expect(page(toolbox('icons: { Tools: wrenhc }'))).rejects.toThrow(
+			'theme.icons.Tools: "wrenhc" is not an icon',
+		);
+	});
+
+	it('should show the note in the place of the description', async () => {
+		const textOf = async (extras?: string) =>
+			(await page(toolbox(extras))).querySelector('.finder p')?.textContent;
+
+		expect(await textOf('note: No signup')).toBe('No signup');
+		expect(await textOf()).toBe('A list of things');
+	});
+
+	it('should show the initials when there are no favicons', async () => {
+		const document = await page(toolbox('tile: favicon'));
+
+		expect(document.querySelectorAll('.tile[data-initials]')).toHaveLength(3);
+		expect(document.querySelector('main img')).toBeNull();
+	});
+
+	it('should give the same color to a section and to its cards', async () => {
+		const list = `# L\n## About\nText.\n${LIST.slice(LIST.indexOf('## Tools'))}`;
+		const document = await page(toolbox(), list);
+		const style = (selector: string) =>
+			document.querySelector(selector)?.getAttribute('style');
+
+		expect(style('.sections [value=reading]')).toMatch(/--hue/);
+		expect(style('[data-name=Blog]')).toBe(style('.sections [value=reading]'));
+	});
+
+	it('should keep the favorites in the browser', async () => {
+		const document = await page(toolbox());
+		const row = document.querySelector<HTMLElement>('[data-favorites]');
+		const star = document.querySelector<HTMLElement>(
+			'[data-name=Ace] [data-favorite]',
+		);
+		const storage = document.defaultView?.localStorage;
+		const key = 'awwwesome:favorites:/list/';
+		expect(row?.hidden).toBe(true);
+
+		star?.click();
+		expect(star?.getAttribute('aria-pressed')).toBe('true');
+		expect(row?.hidden).toBe(false);
+		expect(row?.querySelector('a')?.href).toBe('https://ace.dev/');
+		expect(storage?.getItem(key)).toBe('["https://ace.dev"]');
+
+		star?.click();
+		expect(row?.hidden).toBe(true);
+		expect(storage?.getItem(key)).toBe('[]');
+	});
+});
+
 it('should not run anything written in the list', async () => {
 	const { html } = await renderSite(
 		`# <script>alert(1)</script> "x"
@@ -520,6 +616,8 @@ describe('configuration', () => {
 		['theme: { name: profile, avatar: me.png }', 'theme.avatar'],
 		['theme: { name: profile, avatar: "http://a.dev/b" }', 'https://'],
 		['theme: { name: profile, buttons: big }', 'theme.buttons'],
+		['theme: { name: toolbox, tile: photo }', 'theme.tile'],
+		['theme: { name: toolbox, icons: { A: 1 } }', 'theme.icons.A'],
 	])('should explain what is wrong in %j', (yaml, message) => {
 		expect(() => readConfig(yaml)).toThrow(message);
 	});

@@ -762,6 +762,71 @@ input[type="color"] {
 	background: none;
 	border: 0;
 }
+.section-icons {
+	display: grid;
+	gap: 0.25rem;
+}
+.section-icons li {
+	display: grid;
+	grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.25rem 0.625rem;
+	padding: 0.25rem;
+}
+.section-icon {
+	display: grid;
+	place-items: center;
+	height: 2.25rem;
+	background: var(--field);
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+}
+.section-title {
+	display: grid;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+.section-title .soft {
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+.picker {
+	grid-column: 1 / -1;
+	display: grid;
+	gap: 0.625rem;
+	padding: 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+}
+.icon-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+	gap: 0.25rem;
+	max-height: 13rem;
+	overflow-y: auto;
+	/* Room for the outline of the focus */
+	padding: 0.25rem;
+}
+.icon-grid button {
+	display: grid;
+	place-items: center;
+	height: 2.5rem;
+	padding: 0;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: 0.5rem;
+}
+.icon-grid button:hover {
+	background: var(--field);
+	border-color: var(--line);
+}
+.icon-grid button[aria-pressed="true"],
+.picker .button[aria-pressed="true"] {
+	border-color: var(--accent-ink);
+	color: var(--accent-ink);
+}
 .preview {
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);

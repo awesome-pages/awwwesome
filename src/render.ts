@@ -10,6 +10,7 @@ import { seoTags } from './seo';
 import { toSite } from './site';
 import baseCss from './themes/base.css?raw';
 import { exportDialog } from './themes/parts';
+import type { Resources } from './themes/theme';
 
 export interface RenderedSite {
 	/** The whole page, with its styles and scripts */
@@ -33,6 +34,7 @@ export async function renderSite(
 	template = '',
 	/** Text of the file named in `theme.head`: markup of the owner of the site */
 	headMarkup = '',
+	resources: Resources = {},
 ): Promise<RenderedSite> {
 	const { title, description, read } = config;
 	const domain = await parseMarkdown(markdown, { source, read });
@@ -59,6 +61,7 @@ export async function renderSite(
 	].join(';');
 	const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${color}"/><path d="M9 11h14M9 16h14M9 21h9" stroke="${textOn(color)}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 
+	const body = await theme.render(site, settings, resources);
 	const page = html`<!doctype html>
 <html lang="${site.language}" ${settings.mode !== 'auto' && html`data-mode="${settings.mode}"`}>
 <head>
@@ -70,7 +73,7 @@ ${seoTags(site, url)}
 <style>${raw(fonts.map((font) => fontFaces(font, fontsBase)).join('') + baseCss)}:root{${raw(variables)}}${raw(theme.css)}${decorations && raw(seasonCss(theme))}</style>
 ${raw(headMarkup)}</head>
 <body>
-${theme.render(site, settings)}
+${body}
 ${theme.hasTools !== false && exportDialog(site)}
 ${decorations && seasonLayer}
 <script>${raw(client)}</script>

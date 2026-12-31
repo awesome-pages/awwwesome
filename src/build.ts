@@ -2,6 +2,7 @@ import { access, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hasTemplate, readConfig } from './config';
+import { downloadFavicons, type Favicon } from './favicons';
 import type { FontFile } from './fonts';
 import { isRemote, isWebPage, toRaw } from './remote';
 import { renderSite } from './render';
@@ -107,6 +108,7 @@ export async function build({
 		head = await readBeside(directory, file, 'theme.head: the file');
 	}
 
+	let favicons = new Map<string, Favicon>();
 	const site = await renderSite(
 		markdown,
 		config,
@@ -115,6 +117,12 @@ export async function build({
 		address,
 		template,
 		head,
+		{
+			async findFavicons(items) {
+				favicons = await downloadFavicons(items);
+				return new Map([...favicons].map(([host, { path }]) => [host, path]));
+			},
+		},
 	);
 
 	await mkdir(out, { recursive: true });
@@ -128,6 +136,11 @@ export async function build({
 		const target = path.join(out, font.path);
 		await mkdir(path.dirname(target), { recursive: true });
 		await copyFile(await locate(font), target);
+	}
+	for (const favicon of favicons.values()) {
+		const target = path.join(out, favicon.path);
+		await mkdir(path.dirname(target), { recursive: true });
+		await writeFile(target, favicon.content);
 	}
 	return { links: site.links, theme: config.theme.name };
 }

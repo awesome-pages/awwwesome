@@ -38,6 +38,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `newspaper` | A front page with headlines, columns and short news |
 | `elements` | A periodic table where each link is an element |
 | `comic` | A comic book page with panels and speech bubbles |
+| `toolbox` | A friendly catalog of tools, with an icon for each section. See [A catalog of tools](#a-catalog-of-tools) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -45,16 +46,40 @@ These settings mean the same in every theme, and each theme has its own defaults
 | Setting | Values |
 | --- | --- |
 | `color` | A hexadecimal color, between quotes |
-| `font` | `system`, `serif`, `tahoma`, `inter`, `plus-jakarta-sans`, `jetbrains-mono`, `archivo`, `press-start-2p`, `playfair-display`, `bangers` |
+| `font` | `system`, `serif`, `tahoma`, `inter`, `plus-jakarta-sans`, `nunito`, `jetbrains-mono`, `archivo`, `press-start-2p`, `playfair-display`, `bangers` |
 | `mode` | `light`, `dark`, `auto` |
 | `groupBy` | `section`, `marker`, `none` |
 | `sortBy` | `original`, `name` |
 | `decorations` | `true` decorates the site for Halloween, in October, and for Christmas, from December 1 to January 6. `false` by default |
 | `head` | An HTML file with tags of your own for the `<head>` of the page. See [Your own tags in the head](#your-own-tags-in-the-head) |
 
-Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`profile`](#a-page-for-your-own-links).
+Some themes have settings of their own: `icon` in `classic` (an emoji), `bands` in `poster` (a list of colors), and the ones of [`toolbox`](#a-catalog-of-tools) and [`profile`](#a-page-for-your-own-links).
 
 With `file` instead of `name`, the page is drawn by an HTML file that you write. See [Your own theme](own-theme.md).
+
+## A catalog of tools
+
+The `toolbox` theme is for lists of things to use, more than to read. Everything is in a single grid of cards, with a big search, a button for each section and an icon that tells the sections apart. Visitors can mark favorites, which stay only in their browser.
+
+```yaml
+theme:
+  name: toolbox
+  note: No signup · No download · No paywall
+  icons:
+    Regex: regex
+    Image manipulation: images
+    Other: none
+```
+
+| Setting | Values |
+| --- | --- |
+| `tile` | What each card shows: `section-icon`, `initials` (two letters of its name) or `favicon` (the icon of its website) |
+| `note` | The line under the search. Without it, the description of the list |
+| `icons` | An icon for each section, by its title. The names are the ones of [Lucide](https://lucide.dev/icons), and `none` leaves the section without one |
+
+- A section that is not in `icons` receives an icon that goes with its title, when there is one. The cards of a section without an icon show initials.
+- A subsection without an icon of its own uses the one of the section around it.
+- With `favicon`, the icons are downloaded when the site is generated, so visitors make no requests to other websites. A website without an icon in PNG, ICO, JPEG, GIF or WebP shows initials, and so does the preview of the configurator.
 
 ## A page for your own links
 

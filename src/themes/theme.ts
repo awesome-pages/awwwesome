@@ -2,7 +2,13 @@ import type { ZodRawShape } from 'zod';
 import type { FontName } from '../fonts';
 import type { Html } from '../html';
 import type { Settings, ThemeDefaults } from '../settings';
-import type { Site } from '../site';
+import type { Item, Site } from '../site';
+
+/** What only the command line can do: a page in the browser cannot. */
+export interface Resources {
+	/** Downloads the icons of the websites. Gives the address of each, by host */
+	findFavicons?(items: Item[]): Promise<Map<string, string>>;
+}
 
 export interface Theme<Extras = unknown> {
 	name: string;
@@ -18,5 +24,9 @@ export interface Theme<Extras = unknown> {
 	/** False for pages without search, filters and export, made for a few links */
 	hasTools?: boolean;
 	css: string;
-	render(site: Site, settings: Settings & Extras): Html;
+	render(
+		site: Site,
+		settings: Settings & Extras,
+		resources: Resources,
+	): Html | Promise<Html>;
 }

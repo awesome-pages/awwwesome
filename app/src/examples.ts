@@ -121,6 +121,12 @@ export const EXAMPLES: Example[] = [
 		description: 'Resources about the Preact ecosystem',
 	},
 	{
+		repository: 'aviaryan/awesome-no-login-web-apps',
+		theme: 'toolbox',
+		title: 'Awesome Web Apps',
+		description: 'Web apps that work without creating an account',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',

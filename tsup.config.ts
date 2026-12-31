@@ -5,6 +5,17 @@ import { defineConfig, type Options } from 'tsup';
 
 const esbuildPlugins: Options['esbuildPlugins'] = [
 	{
+		// As text in a single line, the icons take a third of the space
+		name: 'icons',
+		setup(build) {
+			build.onLoad({ filter: /icon-nodes\.json$/ }, async ({ path: file }) => {
+				const icons = JSON.parse(await readFile(file, 'utf8'));
+				const text = JSON.stringify(JSON.stringify(icons));
+				return { contents: `export default JSON.parse(${text})`, loader: 'js' };
+			});
+		},
+	},
+	{
 		// Same meaning as in Vite: the content of the file, as text
 		name: 'raw',
 		setup(build) {
@@ -33,6 +44,8 @@ export default defineConfig([
 		format: ['esm'],
 		dts: { entry: 'src/index.ts' },
 		clean: true,
+		// Node.js would ask for the type of a JSON file of another package
+		noExternal: ['lucide-static'],
 		esbuildPlugins,
 	},
 	{

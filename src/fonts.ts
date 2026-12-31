@@ -29,6 +29,15 @@ export const FONTS = {
 		},
 		descriptors: 'font-weight:200 800',
 	},
+	nunito: {
+		stack: `'Nunito', ${SANS}`,
+		files: {
+			package: '@fontsource-variable/nunito',
+			prefix: 'nunito',
+			suffix: 'wght-normal',
+		},
+		descriptors: 'font-weight:200 1000',
+	},
 	'jetbrains-mono': {
 		stack: "'JetBrains Mono', ui-monospace, monospace",
 		files: {

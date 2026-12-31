@@ -199,6 +199,56 @@
 		});
 	}
 
+	// Favorites stay in this browser. Sites of an owner share the same storage,
+	// so each address has its own
+	const stars = all('[data-favorite]');
+	if (stars.length > 0) {
+		const key = `awwwesome:favorites:${location.pathname.replace(/index\.html$/, '')}`;
+		const row = one('[data-favorites]');
+		const linkOf = (element) => element.querySelector('[data-link]');
+		const addressOf = (star) =>
+			linkOf(star.closest('[data-item]')).getAttribute('href');
+		let favorites = [];
+		try {
+			const saved = JSON.parse(localStorage.getItem(key));
+			if (Array.isArray(saved)) favorites = saved;
+		} catch {}
+		const show = () => {
+			press(stars, (star) => favorites.includes(addressOf(star)));
+			const links = favorites.flatMap((address) => {
+				const item = items.find(
+					({ element }) => linkOf(element).getAttribute('href') === address,
+				);
+				if (!item) return [];
+				const link = document.createElement('a');
+				link.textContent = item.name;
+				Object.assign(link, {
+					href: address,
+					target: '_blank',
+					rel: 'noopener',
+				});
+				const entry = document.createElement('li');
+				entry.append(link);
+				return [entry];
+			});
+			row.hidden = links.length === 0;
+			row.querySelector('ul').replaceChildren(...links);
+		};
+		for (const star of stars) {
+			star.addEventListener('click', () => {
+				const address = addressOf(star);
+				favorites = favorites.includes(address)
+					? favorites.filter((other) => other !== address)
+					: [...favorites, address];
+				try {
+					localStorage.setItem(key, JSON.stringify(favorites));
+				} catch {}
+				show();
+			});
+		}
+		show();
+	}
+
 	const exporter = one('[data-exporter]');
 	if (exporter) {
 		const form = exporter.querySelector('form');

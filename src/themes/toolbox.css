@@ -1,0 +1,424 @@
+:root {
+	--radius: 1rem;
+	--page: light-dark(#faf8f3, #1c1a17);
+	--card: light-dark(#ffffff, #292622);
+	--line: light-dark(#e6e1d6, #403b34);
+	--edge: light-dark(#8a8375, #8d8578);
+	--ink: light-dark(#25221d, #f4efe6);
+	--soft: light-dark(#5f594e, #bdb5a8);
+	--star: light-dark(#b45309, #fbbf24);
+}
+body {
+	max-width: 84rem;
+	margin: 0 auto;
+	padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 3rem;
+	background: var(--page);
+	color: var(--ink);
+}
+.icon-sheet {
+	position: absolute;
+}
+.icon {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+header {
+	display: grid;
+	gap: 1.25rem;
+	margin-bottom: 1.25rem;
+}
+.bar,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.625rem;
+}
+.actions {
+	margin-left: auto;
+}
+.badge,
+.tile {
+	--tint: light-dark(
+		oklch(0.94 0.045 var(--hue)),
+		oklch(0.36 0.055 var(--hue))
+	);
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	background: var(--tint);
+	color: light-dark(oklch(0.45 0.13 var(--hue)), oklch(0.87 0.08 var(--hue)));
+	border-radius: 0.75rem;
+	font-weight: 800;
+}
+[data-initials]::before {
+	content: attr(data-initials);
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+}
+.badge {
+	width: 2.25rem;
+	height: 2.25rem;
+	background: color-mix(in srgb, var(--accent) 16%, var(--card));
+	color: var(--ink);
+	font-size: 0.875rem;
+}
+.tile .icon {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+.site {
+	/* In both modes: icons of websites are drawn for a light background */
+	background: #f4f1ea;
+}
+.site img {
+	border-radius: 0.25rem;
+	object-fit: contain;
+}
+h1 {
+	min-width: 0;
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+.count {
+	padding: 0.125rem 0.625rem;
+	background: light-dark(#eeeae0, #35312b);
+	color: var(--soft);
+	border-radius: 1rem;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+.repository,
+.export,
+.mode {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.5rem;
+	padding: 0 1rem;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 2rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+.repository:hover,
+.mode:hover {
+	border-color: var(--edge);
+}
+.export {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+.mode {
+	width: 2.5rem;
+	padding: 0;
+}
+.finder {
+	display: grid;
+	justify-items: center;
+	gap: 0.625rem;
+}
+.search {
+	width: min(100%, 42rem);
+	height: 3.25rem;
+	padding: 0 1.5rem;
+	background: var(--card);
+	border: 2px solid var(--edge);
+	border-radius: 2rem;
+	font-size: 1.0625rem;
+	font-weight: 600;
+}
+.search::placeholder {
+	color: var(--soft);
+	opacity: 1;
+}
+.search:focus-visible {
+	border-color: var(--accent-ink);
+	outline: 4px solid color-mix(in srgb, var(--accent) 28%, transparent);
+	outline-offset: 0;
+}
+.finder p {
+	max-width: 42rem;
+	color: var(--soft);
+	font-size: 0.9375rem;
+	text-align: center;
+	text-wrap: balance;
+}
+.sections,
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+}
+.sections button,
+.filter {
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+	gap: 0.4375rem;
+	min-height: 2.25rem;
+	padding: 0 0.875rem;
+	border: 2px solid transparent;
+	border-radius: 2rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+.sections button {
+	background: light-dark(
+		oklch(0.94 0.045 var(--hue)),
+		oklch(0.33 0.05 var(--hue))
+	);
+	color: light-dark(oklch(0.38 0.11 var(--hue)), oklch(0.9 0.06 var(--hue)));
+}
+.sections button[value=""],
+.filter {
+	background: light-dark(#eeeae0, #35312b);
+	color: var(--ink);
+}
+.sections button:hover,
+.filter:hover {
+	border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.sections button[aria-pressed="true"],
+.filter[aria-pressed="true"] {
+	border-color: currentColor;
+}
+.sections .icon {
+	width: 1rem;
+	height: 1rem;
+}
+.sections .number {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.favorites {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+}
+.favorites-title {
+	flex: none;
+	color: var(--soft);
+	font-weight: 700;
+}
+.favorites-title::before {
+	content: "★ " / "";
+	color: var(--star);
+}
+.favorites-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	min-width: 0;
+}
+.favorites-list a {
+	display: block;
+	padding: 0.3125rem 0.875rem;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 2rem;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.favorites-list a:hover {
+	border-color: var(--edge);
+}
+/* One grid for every section: the icons and the colors tell them apart */
+main {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	gap: 0.875rem;
+}
+main section:not([hidden]),
+.cards {
+	display: contents;
+}
+h2 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+main li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1.125rem 1.125rem 2.375rem;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	transition: border-color 0.12s;
+}
+main li:hover,
+main li:focus-within {
+	border-color: var(--edge);
+}
+main li:has(.cover:focus-visible) {
+	outline: 3px solid var(--accent-ink);
+	outline-offset: 2px;
+}
+.cover:focus-visible {
+	outline: none;
+}
+main li::after {
+	content: "Open ↗" / "";
+	position: absolute;
+	right: 1.125rem;
+	bottom: 0.75rem;
+	color: var(--accent-ink);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	opacity: 0;
+	pointer-events: none;
+}
+main li:hover::after,
+main li:has(.cover:focus-visible)::after {
+	opacity: 1;
+}
+.card-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+.star {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin: -0.5rem -0.625rem 0 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+	color: var(--soft);
+}
+.star path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linejoin: round;
+}
+.star:hover,
+.star[aria-pressed="true"] {
+	color: var(--star);
+}
+.star[aria-pressed="true"] path {
+	fill: currentColor;
+}
+.card-text {
+	min-width: 0;
+}
+.cover {
+	font-size: 1.0625rem;
+	font-weight: 800;
+	line-height: 1.3;
+	text-decoration: none;
+}
+.text {
+	margin-top: 0.25rem;
+	color: var(--soft);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.markers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.75rem;
+	margin-top: 0.5rem;
+	color: var(--soft);
+	font-size: 0.8125rem;
+}
+.empty {
+	grid-column: 1 / -1;
+	padding: 4rem 0;
+	text-align: center;
+}
+.empty button {
+	min-height: 2.5rem;
+	margin-top: 0.75rem;
+	padding: 0 1.25rem;
+	background: var(--accent);
+	color: var(--on-accent);
+	border: 0;
+	border-radius: 2rem;
+	font-weight: 700;
+}
+@media (max-width: 40rem) {
+	body {
+		padding-top: 0.875rem;
+	}
+	header {
+		gap: 1rem;
+	}
+	/* The title takes what is left by the count and the mode, so that the
+	other two always go to the line below */
+	.bar h1 {
+		flex: 1 1 calc(100% - 14.5rem);
+	}
+	.actions {
+		display: contents;
+	}
+	.repository,
+	.export {
+		flex: 1 1 8rem;
+		order: 1;
+		padding: 0 0.75rem;
+		white-space: nowrap;
+	}
+	/* One line that scrolls to the sides, up to the edges of the screen */
+	.sections,
+	.favorites-list {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.sections {
+		margin: 0 -1rem;
+		padding: 0.25rem 1rem;
+	}
+	main {
+		gap: 0.625rem;
+	}
+	main li {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr) 2.75rem;
+		padding: 0.875rem;
+	}
+	main li::after {
+		content: none;
+	}
+	.card-top {
+		display: contents;
+	}
+	.tile {
+		grid-row: 1;
+		grid-column: 1;
+	}
+	.card-text {
+		grid-row: 1;
+		grid-column: 2;
+	}
+	.star {
+		grid-row: 1;
+		grid-column: 3;
+		margin: -0.375rem -0.375rem 0 0;
+	}
+}

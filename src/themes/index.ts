@@ -17,6 +17,7 @@ import { swiss } from './swiss';
 import { table } from './table';
 import { terminal } from './terminal';
 import type { Theme } from './theme';
+import { toolbox } from './toolbox';
 import { wada } from './wada';
 
 /** In the order they are offered. The first one is the default. */
@@ -37,6 +38,7 @@ export const themes = [
 	newspaper,
 	elements,
 	comic,
+	toolbox,
 	profile,
 ] as Theme[];
 

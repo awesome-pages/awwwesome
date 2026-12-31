@@ -1,4 +1,11 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import {
+	mkdir,
+	mkdtemp,
+	readdir,
+	readFile,
+	rm,
+	writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -87,6 +94,40 @@ describe('a theme that the owner of the list wrote', () => {
 		expect(html).toContain('<h1>Awesome List Tools</h1>');
 		expect(html.match(/<li>/g)).toHaveLength(links);
 		expect(html).not.toContain('<ul>\n\n</ul>');
+	});
+});
+
+describe('icons of the websites', () => {
+	const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
+
+	it('should be downloaded once, beside the page', async () => {
+		await write(
+			'README.md',
+			'# L\n## S\n- [A](https://a.dev/x)\n- [B](https://a.dev/y)\n- [C](https://c.dev)\n- [D](https://d.dev)\n',
+		);
+		await write('awwwesome.yml', 'theme: { name: toolbox, tile: favicon }');
+		const answers: Record<string, BodyInit> = {
+			'https://a.dev/': '<link rel="icon" sizes="32x32" href="/a.png?x&amp;y">',
+			'https://a.dev/a.png?x&y': PNG,
+			// Not a picture, whatever it says
+			'https://c.dev/favicon.ico': '<svg onload="alert(1)"></svg>',
+		};
+		const download = vi.fn(async (url: string) =>
+			url in answers
+				? new Response(answers[url])
+				: new Response('', { status: 404 }),
+		);
+		vi.stubGlobal('fetch', download);
+
+		const html = await run();
+
+		expect(html.match(/src="favicons\/a\.dev\.png"/g)).toHaveLength(2);
+		expect(html).not.toMatch(/favicons\/[cd]\.dev/);
+		const folder = path.join(directory, 'out/favicons');
+		expect(await readdir(folder)).toEqual(['a.dev.png']);
+		expect(new Uint8Array(await readFile(`${folder}/a.dev.png`))).toEqual(PNG);
+		const asked = download.mock.calls.map(([url]) => url);
+		expect(asked.filter((url) => url === 'https://a.dev/')).toHaveLength(1);
 	});
 });
 

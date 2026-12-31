@@ -18,6 +18,8 @@ export function takePicture(site, file, width, height, screen = '1280,800') {
 		'--headless=new',
 		`--user-data-dir=${path.join(site, 'chrome')}`,
 		'--hide-scrollbars',
+		// Whatever the mode of the computer, for the themes that follow it
+		'--blink-settings=preferredColorScheme=1',
 		'--allow-file-access-from-files',
 		'--virtual-time-budget=4000',
 		`--window-size=${screen}`,
