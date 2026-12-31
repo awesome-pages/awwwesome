@@ -8,7 +8,7 @@ export interface Favicon {
 
 const TIMEOUT = 8000;
 const MAX_BYTES = 200_000;
-const AT_ONCE = 8;
+const AT_ONCE = 24;
 
 /** The type comes from the content, and SVG is left out: it can have scripts. */
 export function extensionOf(content: Uint8Array): string | undefined {
@@ -21,7 +21,7 @@ export function extensionOf(content: Uint8Array): string | undefined {
 	return undefined;
 }
 
-const attribute = (tag: string, name: string) => {
+export const attribute = (tag: string, name: string) => {
 	const match = tag.match(
 		new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'),
 	);
@@ -50,19 +50,23 @@ export function iconsOf(page: string, address: string): string[] {
 	];
 }
 
-const request = async (url: string) => {
+export const request = async (url: string) => {
 	const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
 	if (!response.ok) throw new Error(`${url}: ${response.status}`);
 	return response;
 };
 
 async function findFavicon(
+	/** A host, or the owner of a repository as in "github.com/owner" */
 	host: string,
 	address: string,
 ): Promise<Favicon | undefined> {
-	const candidates = await request(address)
-		.then(async (page) => iconsOf(await page.text(), page.url || address))
-		.catch(() => [new URL('/favicon.ico', address).href]);
+	const isOwner = host.startsWith('github.com/');
+	const candidates = isOwner
+		? [`${address}.png?size=64`]
+		: await request(address)
+				.then(async (page) => iconsOf(await page.text(), page.url || address))
+				.catch(() => [new URL('/favicon.ico', address).href]);
 	for (const url of new Set(candidates.slice(0, 4))) {
 		try {
 			const content = new Uint8Array(await (await request(url)).arrayBuffer());
@@ -78,24 +82,47 @@ async function findFavicon(
 	return undefined;
 }
 
-/** One for each website of the list, by host. The ones that fail are left out. */
+// First parts of an address of GitHub that are not somebody's name
+const PAGES =
+	/^(?:about|apps|collections|enterprise|explore|features|login|marketplace|orgs|search|settings|site|sponsors|topics|trending)$/i;
+
+/** Who made it: in GitHub, a person or an organization. Elsewhere, the website. */
+export function makerOf(url: string): { name: string; address: string } {
+	const { hostname, pathname, origin } = new URL(url);
+	const host = hostname.replace(/^www\./, '');
+	// Names of GitHub ignore the case
+	const owner = pathname.split('/')[1]?.toLowerCase();
+	return host === 'github.com' && owner && !PAGES.test(owner)
+		? {
+				name: `github.com/${owner}`,
+				address: `${origin}/${owner}`,
+			}
+		: { name: host, address: `${origin}/` };
+}
+
+/** One for each website or owner, by the address of the link. */
 export async function downloadFavicons(
-	items: { host: string; url: string }[],
+	items: { url: string }[],
 ): Promise<Map<string, Favicon>> {
-	const pages = new Map(
-		items
-			.filter(({ url }) => /^https?:/i.test(url))
-			.map(({ host, url }) => [host, new URL('/', url).href]),
-	);
-	const waiting = [...pages];
+	const links = items
+		.filter(({ url }) => /^https?:/i.test(url))
+		.map(({ url }) => ({ url, ...makerOf(url) }));
+	const waiting = [
+		...new Map(links.map(({ name, address }) => [name, address])),
+	];
 	const favicons = new Map<string, Favicon>();
 	const work = async () => {
 		for (let next = waiting.shift(); next; next = waiting.shift()) {
-			const [host, address] = next;
-			const favicon = await findFavicon(host, address);
-			if (favicon) favicons.set(host, favicon);
+			const [name, address] = next;
+			const favicon = await findFavicon(name, address);
+			if (favicon) favicons.set(name, favicon);
 		}
 	};
 	await Promise.all(Array.from({ length: AT_ONCE }, work));
-	return favicons;
+	return new Map(
+		links.flatMap(({ url, name }) => {
+			const favicon = favicons.get(name);
+			return favicon ? [[url, favicon] as const] : [];
+		}),
+	);
 }

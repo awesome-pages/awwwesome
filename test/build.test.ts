@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { build } from '../src/build';
+import { sizeOf } from '../src/previews';
 
 const LIST = '# L\n## S\n- [A](https://a.dev) - One\n- [B](b.md) - Two\n';
 const URL_OF_LIST = 'https://github.com/o/r/blob/main/docs/list.md';
@@ -128,6 +129,95 @@ describe('icons of the websites', () => {
 		expect(new Uint8Array(await readFile(`${folder}/a.dev.png`))).toEqual(PNG);
 		const asked = download.mock.calls.map(([url]) => url);
 		expect(asked.filter((url) => url === 'https://a.dev/')).toHaveLength(1);
+	});
+});
+
+describe('pictures of the chat theme', () => {
+	/** Only the first bytes of a PNG, which have its size */
+	const png = (width: number, height: number) => {
+		const content = new Uint8Array(24);
+		content.set([0x89, 0x50, 0x4e, 0x47]);
+		new DataView(content.buffer).setUint32(16, width);
+		new DataView(content.buffer).setUint32(20, height);
+		return content;
+	};
+	const og = (image: string) => `<meta property="og:image" content="${image}">`;
+	const answers: Record<string, BodyInit> = {
+		'https://a.dev/': og('/wide.png'),
+		'https://a.dev/wide.png': png(1200, 630),
+		'https://b.dev/': og('https://b.dev/logo.png'),
+		'https://b.dev/logo.png': png(500, 500),
+		'https://c.dev/': og('https://a.dev/wide.png'),
+		'https://github.com/Owner/one': og(
+			'https://opengraph.githubassets.com/1/Owner/one',
+		),
+		'https://github.com/owner.png?size=64': png(64, 64),
+		'https://d.dev/': og('https://d.dev/d.png'),
+		'https://d.dev/d.png': png(800, 420),
+	};
+	const LINKS =
+		'# L\n## S\n- [A](https://a.dev/)\n- [B](https://b.dev/)\n- [C](https://c.dev/)\n- [One](https://github.com/Owner/one)\n- [Two](https://github.com/owner/two)\n- [D](https://d.dev/)\n';
+	const chat = async (extras: string) => {
+		await write('README.md', LINKS);
+		await write('awwwesome.yml', `theme: { name: chat${extras} }`);
+		const download = vi.fn(async (url: string) =>
+			url in answers
+				? new Response(answers[url])
+				: new Response('', { status: 404 }),
+		);
+		vi.stubGlobal('fetch', download);
+		const html = await run();
+		return { html, asked: download.mock.calls.map(([url]) => url) };
+	};
+
+	it('should not be downloaded unless the owner asks', async () => {
+		const { html, asked } = await chat('');
+		expect(html).not.toContain('<img');
+		expect(asked).toEqual([]);
+	});
+
+	it('should have the picture of who owns a repository, once', async () => {
+		const { html, asked } = await chat(', favicons: true');
+		expect(html.match(/src="favicons\/github\.com_owner\.png"/g)).toHaveLength(
+			2,
+		);
+		expect(asked.filter((url) => url.includes('github.com'))).toEqual([
+			'https://github.com/owner.png?size=64',
+		]);
+	});
+
+	it('should have preview images that say something, loaded when near', async () => {
+		const { html } = await chat(', images: 6');
+		const images = html.match(/<img class="preview"[^>]*>/g) ?? [];
+		// Without the logo, the repeated one and the automatic one of GitHub
+		expect(images).toHaveLength(2);
+		for (const image of images) expect(image).toContain('loading="lazy"');
+		expect(images[0]).toContain('width="1200" height="630"');
+		const files = await readdir(path.join(directory, 'out/images'));
+		expect(files).toHaveLength(2);
+	});
+
+	it('should respect the limit and the links left out', async () => {
+		const { html, asked } = await chat(
+			', images: 1, withoutImage: ["https://a.dev/"]',
+		);
+		expect(html.match(/class="preview"/g)).toHaveLength(1);
+		expect(asked).not.toContain('https://a.dev/');
+	});
+});
+
+describe('size of a picture', () => {
+	it('should be read from JPEG and WebP', () => {
+		const jpeg = [0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc2, 0, 17, 8];
+		expect(sizeOf(new Uint8Array([...jpeg, 2, 118, 4, 176]))).toEqual({
+			width: 1200,
+			height: 630,
+		});
+		const webp = new Uint8Array(30);
+		webp.set(new TextEncoder().encode('RIFF....WEBPVP8X'));
+		webp.set([0xaf, 4, 0, 0x75, 2, 0], 24);
+		expect(sizeOf(webp)).toEqual({ width: 1200, height: 630 });
+		expect(sizeOf(new Uint8Array([0xff, 0xd8, 0xff]))).toBeUndefined();
 	});
 });
 

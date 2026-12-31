@@ -103,7 +103,7 @@ export const toolbox: Theme<ToolboxSettings> = {
 		const initials = (item: Item) =>
 			html`<span class="tile" aria-hidden="true" data-initials="${symbolOf(item.title)}"></span>`;
 		const tileOf = (item: Item) => {
-			const favicon = favicons?.get(item.host);
+			const favicon = favicons?.get(item.url);
 			if (favicon) {
 				return html`<span class="tile site"><img src="${favicon}" alt="" width="24" height="24" loading="lazy"></span>`;
 			}

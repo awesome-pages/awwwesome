@@ -105,7 +105,7 @@ theme:
 
 - A section that is not in `icons` receives an icon that goes with its title, when there is one. The cards of a section without an icon show initials.
 - A subsection without an icon of its own uses the one of the section around it.
-- With `favicon`, the icons are downloaded when the site is generated, so visitors make no requests to other websites. A website without an icon in PNG, ICO, JPEG, GIF or WebP shows initials, and so does the preview of the configurator.
+- With `favicon`, the icons are downloaded when the site is generated, so visitors make no requests to other websites. A link to GitHub has the picture of who owns the repository. A website without an icon in PNG, ICO, JPEG, GIF or WebP shows initials, and so does the preview of the configurator.
 
 ## Paint samples
 
@@ -187,10 +187,15 @@ theme:
 | --- | --- |
 | `colors` | The colors of the whole page: `plum`, `green`, `blue` or `mono`. `plum` by default. With `color`, the buttons and the news have a color of your own |
 | `pattern` | What is behind the messages: `doodles`, small drawings of things of a list, or `none`. `doodles` by default |
+| `favicons` | With `true`, each link has the icon of its website. A link to GitHub has the picture of who owns the repository |
+| `images` | How many links of each conversation have their preview image, up to 50. `0` by default |
+| `withoutImage` | A list of addresses of links that never have a preview image |
 
 - Conversations with news come first, and their new links are at the end, after a line. Opening a conversation marks its links as read.
 - What each visitor has seen is kept in their browser, and nowhere else. The first visit has nothing to compare with, so it shows no news.
 - When a link changes of address, it is new again.
+- Icons and images are downloaded when the site is generated, so visitors make no requests to other websites. It takes longer to generate, and the preview of the configurator does not have them. The images are the ones that each page has for when somebody shares it (`og:image`), so check that you can show them.
+- Each image is only loaded when the visitor gets near it. Images that are small, narrow or over 500 KB are left out, and so are the cards that GitHub draws for repositories without an image. Another link of the conversation gets the place.
 
 ## A page for your own links
 

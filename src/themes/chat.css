@@ -310,6 +310,27 @@ h2:focus-visible {
 	color: var(--soft);
 	font-size: 0.875rem;
 }
+/* Dark icons need a light background in the dark mode */
+.host img {
+	width: 1rem;
+	height: 1rem;
+	margin-right: 0.375rem;
+	background: #fff;
+	border-radius: 0.1875rem;
+	object-fit: contain;
+	vertical-align: -0.1875rem;
+}
+/* It has its place before it arrives, so the messages do not move */
+.preview {
+	width: calc(100% + 1.5rem);
+	max-width: none;
+	height: auto;
+	aspect-ratio: 1.91;
+	margin: -0.5rem -0.75rem 0.5rem;
+	background: var(--line);
+	border-radius: 0.5rem 0.5rem 0 0;
+	object-fit: cover;
+}
 .text,
 .markers,
 .part {

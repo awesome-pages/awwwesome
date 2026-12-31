@@ -496,8 +496,9 @@ describe('suggestions', () => {
 		expect(first('Data Science for Beginners', 37)).toBe('trail');
 		expect(first('Awesome List Tools', 60)).toBe('toolbox');
 		expect(first('Awesome Colors', 60)).toBe('swatch');
+		expect(first('Awesome Newsletters', 373)).toBe('chat');
 		expect(first('My links', 6)).toBe('profile');
-		expect(first('Podcasts for tool makers', 400)).toBe('newspaper');
+		expect(first('Books for tool makers', 400)).toBe('newspaper');
 		// Part of a word is not the word
 		expect(first('Stools and bookshelves', 200)).toBe('table');
 	});

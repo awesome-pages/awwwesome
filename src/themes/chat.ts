@@ -18,7 +18,7 @@ import {
 	repositoryLink,
 	searchField,
 } from './parts';
-import type { Theme } from './theme';
+import type { Preview, Theme } from './theme';
 
 /**
  * The colors of the whole page, with the one for buttons and news. The first
@@ -38,6 +38,16 @@ export const PATTERNS = ['doodles', 'none'] as const;
 export interface ChatSettings {
 	colors: ChatColors;
 	pattern: (typeof PATTERNS)[number];
+	favicons: boolean;
+	/** How many links of each conversation have their preview image */
+	images: number;
+	/** Addresses of links that never have one */
+	withoutImage: string[];
+}
+
+interface Pictures {
+	favicons?: Map<string, string>;
+	previews?: Map<string, Preview>;
 }
 
 /** Two letters for a section: "Getting started" is GS, and "Audio" is AU */
@@ -58,14 +68,27 @@ const itemsOf = ({ items, children }: Group): Item[] => [
 const badge = (title: string, index: number) =>
 	html`<span class="badge" style="${hue(index)}" aria-hidden="true">${initialsOf(title)}</span>`;
 
-const message = (item: Item, site: Site) => {
+const message = (item: Item, site: Site, pictures: Pictures) => {
 	const text = description(item);
-	return html`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${link(item, 'cover')}<span class="host">${item.host}</span></div>${text && html`<p class="text">${text}</p>`}${markerList(item)}</div></li>`;
+	const icon = pictures.favicons?.get(item.url);
+	const image = pictures.previews?.get(item.url);
+	// The conversations that are closed do not download theirs either
+	const picture =
+		image &&
+		html`<img class="preview" src="${image.path}" alt="" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">`;
+	const mark =
+		icon &&
+		html`<img src="${icon}" alt="" width="16" height="16" loading="lazy" decoding="async">`;
+	return html`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${picture}${link(item, 'cover')}<span class="host">${mark}${item.host}</span></div>${text && html`<p class="text">${text}</p>`}${markerList(item)}</div></li>`;
 };
 
-const messages = (items: Item[], site: Site): Html | false =>
+const messages = (
+	items: Item[],
+	site: Site,
+	pictures: Pictures,
+): Html | false =>
 	items.length > 0 &&
-	html`<ul>${items.map((item) => message(item, site))}</ul>`;
+	html`<ul>${items.map((item) => message(item, site, pictures))}</ul>`;
 
 export const chat: Theme<ChatSettings> = {
 	name: 'chat',
@@ -83,10 +106,26 @@ export const chat: Theme<ChatSettings> = {
 			.enum(Object.keys(CHAT_COLORS) as [ChatColors, ...ChatColors[]])
 			.default('plum'),
 		pattern: z.enum(PATTERNS).default(PATTERNS[0]),
+		favicons: z.boolean().default(false),
+		images: z.number().int().min(0).max(50).default(0),
+		withoutImage: z.array(z.string()).default([]),
 	},
 	surfaces: { light: '#ffffff', dark: '#2a1e31' },
 	css,
-	render: (site, { colors, color, pattern }) => {
+	render: async (
+		site,
+		{ colors, color, pattern, favicons, images, withoutImage },
+		{ findFavicons, findPreviews },
+	) => {
+		const wanted = site.groups.map((group) =>
+			itemsOf(group)
+				.map(({ url }) => url)
+				.filter((url) => !withoutImage.includes(url)),
+		);
+		const pictures: Pictures = {
+			favicons: favicons ? await findFavicons?.(site.items) : undefined,
+			previews: images > 0 ? await findPreviews?.(wanted, images) : undefined,
+		};
 		// A color that the owner chose wins over the one of the set
 		const isOwn = color.toLowerCase() !== CHAT_COLORS.plum;
 		return html`<div class="chat" data-chat data-colors="${colors}" data-pattern="${pattern}"${isOwn && raw(' data-own-color')}>
@@ -110,10 +149,10 @@ ${site.groups.map(
 		html`<section class="talk" id="${group.id}" data-group data-sheet>
 <div class="talk-top"><button type="button" class="back" data-back data-js aria-label="Back to the conversations">←</button>${badge(group.title, index)}<div><h2 tabindex="-1">${group.title}</h2><p><span data-group-count>${group.count}</span> ${group.count === 1 ? 'link' : 'links'}</p></div></div>
 <div class="messages">
-${messages(group.items, site)}
+${messages(group.items, site, pictures)}
 ${flattenPaths(group.children).map(
 	({ id, path, items }) =>
-		html`<section id="${id}" data-group data-part="${path}"><h3><span>${path}</span></h3>${messages(items, site)}</section>`,
+		html`<section id="${id}" data-group data-part="${path}"><h3><span>${path}</span></h3>${messages(items, site, pictures)}</section>`,
 )}
 </div>
 </section>`,

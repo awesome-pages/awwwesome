@@ -16,6 +16,9 @@ const COLORS = /\b(?:colou?rs?|palettes?)\b/i;
 const READING =
 	/\b(?:articles?|blogs?|books?|newsletters?|podcasts?|papers?|essays?|reading|news)\b/i;
 
+const UPDATES =
+	/\b(?:newsletters?|news|podcasts?|blogs?|jobs?|events?|conferences?)\b/i;
+
 const AMOUNT = 3;
 
 /** The themes that suit a list best, from what is known about it. */
@@ -52,6 +55,11 @@ export function suggestThemes(
 			'roadmap',
 			isLearning && nested >= 3,
 			`It has ${nested} subsections, which become branches of a diagram`,
+		],
+		[
+			'chat',
+			UPDATES.test(title),
+			'It is the kind of list that keeps growing, and visitors see what is new',
 		],
 		[
 			'newspaper',

@@ -4,10 +4,25 @@ import type { Html } from '../html';
 import type { Settings, ThemeDefaults } from '../settings';
 import type { Item, Site } from '../site';
 
+/** Image that a page has for when somebody shares it */
+export interface Preview {
+	/** Where it is served, relative to the page */
+	path: string;
+	width: number;
+	height: number;
+}
+
 /** What only the command line can do: a page in the browser cannot. */
 export interface Resources {
-	/** Downloads the icons of the websites. Gives the address of each, by host */
+	/** Downloads the icons of the websites, or the pictures of who has the
+	 * repositories. Gives where each one is, by the address of the link */
 	findFavicons?(items: Item[]): Promise<Map<string, string>>;
+	/** Downloads the preview images of some links, up to an amount for each
+	 * group of addresses. Gives them by the address of the link */
+	findPreviews?(
+		groups: string[][],
+		amount: number,
+	): Promise<Map<string, Preview>>;
 	/** The page of the last build, for themes that keep what they chose */
 	previousPage?(): Promise<string>;
 	/** Address of the folder with the files, when it is not beside the page */

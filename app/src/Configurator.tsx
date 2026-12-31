@@ -25,6 +25,8 @@ import { suggestThemes } from './suggest';
 import { ThemePicker } from './ThemePicker';
 
 const SWATCHES = ['#2563eb', '#0f766e', '#d97706', '#e11d48', '#7c3aed'];
+/** Preview images in each conversation, for who chooses to have them */
+const IMAGES = 5;
 const FONTS: Record<string, string> = {
 	system: 'System font',
 	serif: 'Serif',
@@ -182,6 +184,34 @@ export function Configurator({
 							value={draft.settings.pattern}
 							onChange={(name) => set('pattern', name)}
 						/>
+					)}
+					{'favicons' in theme.extras && (
+						<div className="field">
+							<label className="check">
+								<input
+									type="checkbox"
+									checked={Boolean(draft.settings.favicons)}
+									onChange={(event) =>
+										set('favicons', event.target.checked || undefined)
+									}
+								/>
+								Site icons
+							</label>
+							<label className="check">
+								<input
+									type="checkbox"
+									checked={Boolean(draft.settings.images)}
+									onChange={(event) =>
+										set('images', event.target.checked ? IMAGES : undefined)
+									}
+								/>
+								Preview images in some links
+							</label>
+							<p className="soft">
+								They are downloaded when your site is published, so the preview
+								does not show them.
+							</p>
+						</div>
 					)}
 					<Field label="Font">
 						{(id) => (

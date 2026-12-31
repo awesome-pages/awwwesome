@@ -8094,7 +8094,7 @@ import { PassThrough } from "stream";
 import { sep, extname, resolve as resolve$1, dirname as dirname$1 } from "path";
 import { statSync, readFileSync as readFileSync$1, realpathSync, stat, readFile as readFile$1, realpath } from "fs";
 import { createRequire } from "module";
-import { createHash, createHmac } from "crypto";
+import { createHash as createHash2, createHmac } from "crypto";
 function getType(code4) {
   return code4 >= 128 ? TYPES[code4] : ASCII_TYPES[code4];
 }
@@ -9855,7 +9855,7 @@ function isBase64(str) {
   return str.length % 4 !== 1 && /^[A-Za-z0-9+/]*$/.test(str);
 }
 function sha256(str) {
-  return createHash("sha256").update(str, "utf8").digest("hex");
+  return createHash2("sha256").update(str, "utf8").digest("hex");
 }
 function hmacSha256(str, key2) {
   return createHmac("sha256", key2).update(str, "utf8").digest("hex");
@@ -16076,8 +16076,8 @@ function listLoose(node2) {
   return loose;
 }
 function listItemLoose(node2) {
-  const spread = node2.spread;
-  return spread === null || spread === void 0 ? node2.children.length > 1 : spread;
+  const spread2 = node2.spread;
+  return spread2 === null || spread2 === void 0 ? node2.children.length > 1 : spread2;
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-to-hast@13.2.0/node_modules/mdast-util-to-hast/lib/handlers/list.js
@@ -16483,13 +16483,13 @@ var serializer = (strict, json2, $, _) => {
       }
       case ARRAY: {
         if (type) {
-          let spread = value2;
+          let spread2 = value2;
           if (type === "DataView") {
-            spread = new Uint8Array(value2.buffer);
+            spread2 = new Uint8Array(value2.buffer);
           } else if (type === "ArrayBuffer") {
-            spread = new Uint8Array(value2);
+            spread2 = new Uint8Array(value2);
           }
-          return as([type, [...spread]], value2);
+          return as([type, [...spread2]], value2);
         }
         const arr = [];
         const index2 = as([TYPE, arr], value2);
@@ -38073,7 +38073,7 @@ var chat_default = '(()=>{const n=(t,e=document)=>e.querySelector(t),i=(t,e=docu
 init_html();
 
 // raw:src/themes/chat.css?raw
-var chat_default2 = `:root{--ink: light-dark(#2b1a30, #f0e6f4);--soft: light-dark(#665568, #bbaac2);--line: light-dark(#e2d8dd, #3d2d46);--paper: light-dark(#faf6ee, #17101b);--side: light-dark(#f3ede7, #1e1523);--page: light-dark(#fff, #2a1e31);--card: light-dark(#f8f4f0, #1e1523);--chosen: light-dark(#ebe0f7, #3b2a4a);--tint: .12;--radius: .875rem}:root:has([data-colors=green]){--ink: light-dark(#14231c, #e8f3ec);--soft: light-dark(#4a5e53, #a3b8ad);--line: light-dark(#d3ddd2, #28392f);--paper: light-dark(#efe9df, #0d1613);--side: light-dark(#fff, #121e1a);--page: light-dark(#e2f7d9, #1b3a2d);--card: light-dark(#d2edc7, #14291f);--chosen: light-dark(#e4efe6, #22352c)}:root:has([data-colors=blue]){--ink: light-dark(#132238, #e8f0fa);--soft: light-dark(#4e6078, #a3b4ca);--line: light-dark(#d0dbe8, #2a3a50);--paper: light-dark(#e9f0f7, #0d141e);--side: light-dark(#fff, #131c29);--page: light-dark(#fff, #1c2c42);--card: light-dark(#eff5fb, #132033);--chosen: light-dark(#dce9fb, #21395a)}:root:has([data-colors=mono]){--ink: light-dark(#111, #f2f2f2);--soft: light-dark(#595959, #adadad);--line: light-dark(#dcdcdc, #353535);--paper: light-dark(#f4f4f4, #0e0e0e);--side: light-dark(#fff, #151515);--page: light-dark(#fff, #232323);--card: light-dark(#f2f2f2, #181818);--chosen: light-dark(#e6e6e6, #303030);--tint: 0}:root:has([data-colors=green]:not([data-own-color])){--accent: #14804a;--on-accent: #fff;--accent-ink: light-dark(#0f6b3d, #5fd699)}:root:has([data-colors=blue]:not([data-own-color])){--accent: #1f66c7;--on-accent: #fff;--accent-ink: light-dark(#1a58ad, #8abaff)}:root:has([data-colors=mono]:not([data-own-color])){--accent: #d0342c;--on-accent: #fff;--accent-ink: light-dark(#b52a23, #ff9088)}body{background:var(--paper);color:var(--ink)}.list{background:var(--side)}.list header{display:grid;gap:.75rem;padding:1.25rem 1.25rem .75rem;border-bottom:1px solid var(--line)}h1{font-size:1.375rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.about{margin-top:-.5rem;color:var(--soft);font-size:.9375rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.search,.repository,.export,.mode,.filter,.views button,.empty button{min-height:2.5rem;padding:.375rem .875rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:1.25rem;font-size:.875rem;font-weight:600;text-decoration:none}:is(.repository,.export,.mode,.filter,.views button):hover{border-color:var(--soft)}.repository{display:inline-flex;align-items:center}.mode{display:grid;place-items:center;width:2.5rem;padding:0}.search{width:100%;font-size:1rem;font-weight:400}.search::placeholder{color:var(--soft);opacity:1}.filters-row,.filters,.views{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.count{color:var(--soft);font-size:.875rem}.filter,.views button{min-height:2.25rem}.filter[aria-pressed=true],.views [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--side)}nav{padding:.5rem}nav a{display:flex;align-items:center;gap:.75rem;min-height:4rem;padding:.5rem .75rem;border-radius:var(--radius);text-decoration:none}nav a:hover{background:color-mix(in srgb,var(--chosen) 50%,#0000)}.badge{display:grid;flex:none;place-items:center;width:2.75rem;height:2.75rem;background:oklch(.47 var(--tint) var(--hue));color:#fff;border-radius:50%;font-size:.875rem;font-weight:700}.entry{flex:1;min-width:0}.entry b,.last{display:block;overflow:hidden;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.last,.number{color:var(--soft);font-size:.875rem}.unread{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;padding-inline:.4375rem;background:var(--accent);color:var(--on-accent);border-radius:.75rem;font-size:.8125rem;font-weight:700}[data-has-news] .number{display:none}[data-has-news] .last{color:var(--ink);font-weight:600}.talk-top{display:flex;align-items:center;gap:.75rem;min-height:4.25rem;padding:.625rem 1.25rem;background:var(--side);border-bottom:1px solid var(--line)}.talk-top>div{min-width:0}.talk-top p{color:var(--soft);font-size:.875rem;line-height:1.3}h2{font-size:1.125rem;font-weight:700;line-height:1.3}h2:focus-visible{outline:none}.back{width:2.75rem;height:2.75rem;margin-left:-.75rem;background:none;border:0;border-radius:50%;font-size:1.375rem}.messages{position:relative;padding:1.25rem}.messages li{max-width:36rem;margin-bottom:.75rem;padding-left:.5rem}.bubble{display:grid;gap:.5rem;padding:.5rem;background:var(--page);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius)}.bubble:before{content:"";position:absolute;top:0;left:0;width:calc(.5rem + 1px);height:.5rem;background:var(--page);border:inherit;border-width:1px 0 0 1px;border-top-left-radius:.1875rem;transform:skew(45deg);transform-origin:top}.messages li:hover .bubble{border-color:var(--soft)}.card{display:grid;padding:.5rem .75rem;background:var(--card);border-radius:.5rem}.cover{font-weight:700;text-decoration:none}.messages li:hover .cover{text-decoration:underline;text-underline-offset:3px}.cover:focus-visible{outline:none}.messages li:has(.cover:focus-visible) .bubble{outline:2px solid var(--accent-ink);outline-offset:2px}.host{color:var(--soft);font-size:.875rem}.text,.markers,.part{padding-inline:.75rem}.text{padding-bottom:.25rem}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;padding-bottom:.25rem;color:var(--soft);font-size:.875rem}.part{padding-top:.125rem;color:var(--soft);font-size:.875rem;font-weight:600}h3{margin:1.25rem 0 .75rem;font-size:.875rem;font-weight:600;text-align:center}h3 span{display:inline-block;padding:.25rem .875rem;background:var(--side);border:1px solid var(--line);border-radius:1rem;color:var(--soft)}.line{display:flex;align-items:center;margin:1.5rem 0 1rem;color:var(--accent-ink);font-size:.875rem;font-weight:700}.line span{padding:.25rem .875rem;background:var(--paper);border:1px solid currentColor;border-radius:1rem}.line:before,.line:after{content:"";flex:1;height:1px;background:currentColor}[data-new] .bubble:after{content:"";position:absolute;top:1rem;right:.75rem;width:.625rem;height:.625rem;background:var(--accent-ink);border-radius:50%}[data-new] .card{padding-right:1.75rem}.next{padding:.75rem 1.25rem;background:var(--side);border-top:1px solid var(--line);text-align:right}.next button{max-width:100%;min-height:2.75rem;padding:.375rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:1.375rem;font-size:.9375rem}.next button:hover{filter:brightness(1.1)}.empty{display:grid;justify-items:center;gap:.75rem;padding:2rem 1rem;text-align:center}main{position:relative}main>*{position:relative}[data-pattern=doodles] main:before{content:"";position:absolute;inset:0;background:var(--ink);opacity:.1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='translate(34 38) rotate(-12)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(104 24) rotate(10)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(172 46)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(246 30) rotate(8)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(300 76)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(72 92) rotate(-8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(128 78)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(214 96) rotate(6)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(268 118)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(20 140) rotate(10)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(118 136) rotate(-6)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(174 148) rotate(12)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(-6 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(314 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(236 168)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(62 194) rotate(-14)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(94 168)' d='M0 0h.1'/%3E%3Cpath transform='translate(136 206) rotate(-10)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(194 204) rotate(20)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(274 222) rotate(14)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(20 236)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(90 250) rotate(40)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(212 256) rotate(8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(156 266) rotate(15)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(44 290) rotate(-10)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(276 284) rotate(-8)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(116 -14) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(116 306) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(180 -2) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(180 318) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(240 300)' d='M0 0h.1'/%3E%3Cpath transform='translate(-2 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(-2 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(204 18)' d='M0 0h.1'/%3E%3Cpath transform='translate(160 104)' d='M0 0h.1'/%3E%3C/svg%3E") 0 0 / 20rem;pointer-events:none}.js .chat{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);height:100dvh}.js .list{overflow-y:auto}.js main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}.js .talk[data-active]{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}.js .messages{overflow-y:auto;overscroll-behavior:contain}@media(min-width:60rem){.js .chat{grid-template-columns:24.5rem minmax(0,1fr)}.js .list{border-right:1px solid var(--line)}nav a[aria-current]{background:var(--chosen)}.back{display:none}.messages{padding-inline:2rem}}@media(max-width:59.99rem){.js .chat[data-reading] .list,.js .chat:not([data-reading]) main{display:none}.messages{padding:1rem .75rem}.next button{width:100%}}`;
+var chat_default2 = `:root{--ink: light-dark(#2b1a30, #f0e6f4);--soft: light-dark(#665568, #bbaac2);--line: light-dark(#e2d8dd, #3d2d46);--paper: light-dark(#faf6ee, #17101b);--side: light-dark(#f3ede7, #1e1523);--page: light-dark(#fff, #2a1e31);--card: light-dark(#f8f4f0, #1e1523);--chosen: light-dark(#ebe0f7, #3b2a4a);--tint: .12;--radius: .875rem}:root:has([data-colors=green]){--ink: light-dark(#14231c, #e8f3ec);--soft: light-dark(#4a5e53, #a3b8ad);--line: light-dark(#d3ddd2, #28392f);--paper: light-dark(#efe9df, #0d1613);--side: light-dark(#fff, #121e1a);--page: light-dark(#e2f7d9, #1b3a2d);--card: light-dark(#d2edc7, #14291f);--chosen: light-dark(#e4efe6, #22352c)}:root:has([data-colors=blue]){--ink: light-dark(#132238, #e8f0fa);--soft: light-dark(#4e6078, #a3b4ca);--line: light-dark(#d0dbe8, #2a3a50);--paper: light-dark(#e9f0f7, #0d141e);--side: light-dark(#fff, #131c29);--page: light-dark(#fff, #1c2c42);--card: light-dark(#eff5fb, #132033);--chosen: light-dark(#dce9fb, #21395a)}:root:has([data-colors=mono]){--ink: light-dark(#111, #f2f2f2);--soft: light-dark(#595959, #adadad);--line: light-dark(#dcdcdc, #353535);--paper: light-dark(#f4f4f4, #0e0e0e);--side: light-dark(#fff, #151515);--page: light-dark(#fff, #232323);--card: light-dark(#f2f2f2, #181818);--chosen: light-dark(#e6e6e6, #303030);--tint: 0}:root:has([data-colors=green]:not([data-own-color])){--accent: #14804a;--on-accent: #fff;--accent-ink: light-dark(#0f6b3d, #5fd699)}:root:has([data-colors=blue]:not([data-own-color])){--accent: #1f66c7;--on-accent: #fff;--accent-ink: light-dark(#1a58ad, #8abaff)}:root:has([data-colors=mono]:not([data-own-color])){--accent: #d0342c;--on-accent: #fff;--accent-ink: light-dark(#b52a23, #ff9088)}body{background:var(--paper);color:var(--ink)}.list{background:var(--side)}.list header{display:grid;gap:.75rem;padding:1.25rem 1.25rem .75rem;border-bottom:1px solid var(--line)}h1{font-size:1.375rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.about{margin-top:-.5rem;color:var(--soft);font-size:.9375rem;line-height:1.4}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.search,.repository,.export,.mode,.filter,.views button,.empty button{min-height:2.5rem;padding:.375rem .875rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:1.25rem;font-size:.875rem;font-weight:600;text-decoration:none}:is(.repository,.export,.mode,.filter,.views button):hover{border-color:var(--soft)}.repository{display:inline-flex;align-items:center}.mode{display:grid;place-items:center;width:2.5rem;padding:0}.search{width:100%;font-size:1rem;font-weight:400}.search::placeholder{color:var(--soft);opacity:1}.filters-row,.filters,.views{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.count{color:var(--soft);font-size:.875rem}.filter,.views button{min-height:2.25rem}.filter[aria-pressed=true],.views [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--side)}nav{padding:.5rem}nav a{display:flex;align-items:center;gap:.75rem;min-height:4rem;padding:.5rem .75rem;border-radius:var(--radius);text-decoration:none}nav a:hover{background:color-mix(in srgb,var(--chosen) 50%,#0000)}.badge{display:grid;flex:none;place-items:center;width:2.75rem;height:2.75rem;background:oklch(.47 var(--tint) var(--hue));color:#fff;border-radius:50%;font-size:.875rem;font-weight:700}.entry{flex:1;min-width:0}.entry b,.last{display:block;overflow:hidden;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.last,.number{color:var(--soft);font-size:.875rem}.unread{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;padding-inline:.4375rem;background:var(--accent);color:var(--on-accent);border-radius:.75rem;font-size:.8125rem;font-weight:700}[data-has-news] .number{display:none}[data-has-news] .last{color:var(--ink);font-weight:600}.talk-top{display:flex;align-items:center;gap:.75rem;min-height:4.25rem;padding:.625rem 1.25rem;background:var(--side);border-bottom:1px solid var(--line)}.talk-top>div{min-width:0}.talk-top p{color:var(--soft);font-size:.875rem;line-height:1.3}h2{font-size:1.125rem;font-weight:700;line-height:1.3}h2:focus-visible{outline:none}.back{width:2.75rem;height:2.75rem;margin-left:-.75rem;background:none;border:0;border-radius:50%;font-size:1.375rem}.messages{position:relative;padding:1.25rem}.messages li{max-width:36rem;margin-bottom:.75rem;padding-left:.5rem}.bubble{display:grid;gap:.5rem;padding:.5rem;background:var(--page);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius)}.bubble:before{content:"";position:absolute;top:0;left:0;width:calc(.5rem + 1px);height:.5rem;background:var(--page);border:inherit;border-width:1px 0 0 1px;border-top-left-radius:.1875rem;transform:skew(45deg);transform-origin:top}.messages li:hover .bubble{border-color:var(--soft)}.card{display:grid;padding:.5rem .75rem;background:var(--card);border-radius:.5rem}.cover{font-weight:700;text-decoration:none}.messages li:hover .cover{text-decoration:underline;text-underline-offset:3px}.cover:focus-visible{outline:none}.messages li:has(.cover:focus-visible) .bubble{outline:2px solid var(--accent-ink);outline-offset:2px}.host{color:var(--soft);font-size:.875rem}.host img{width:1rem;height:1rem;margin-right:.375rem;background:#fff;border-radius:.1875rem;object-fit:contain;vertical-align:-.1875rem}.preview{width:calc(100% + 1.5rem);max-width:none;height:auto;aspect-ratio:1.91;margin:-.5rem -.75rem .5rem;background:var(--line);border-radius:.5rem .5rem 0 0;object-fit:cover}.text,.markers,.part{padding-inline:.75rem}.text{padding-bottom:.25rem}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;padding-bottom:.25rem;color:var(--soft);font-size:.875rem}.part{padding-top:.125rem;color:var(--soft);font-size:.875rem;font-weight:600}h3{margin:1.25rem 0 .75rem;font-size:.875rem;font-weight:600;text-align:center}h3 span{display:inline-block;padding:.25rem .875rem;background:var(--side);border:1px solid var(--line);border-radius:1rem;color:var(--soft)}.line{display:flex;align-items:center;margin:1.5rem 0 1rem;color:var(--accent-ink);font-size:.875rem;font-weight:700}.line span{padding:.25rem .875rem;background:var(--paper);border:1px solid currentColor;border-radius:1rem}.line:before,.line:after{content:"";flex:1;height:1px;background:currentColor}[data-new] .bubble:after{content:"";position:absolute;top:1rem;right:.75rem;width:.625rem;height:.625rem;background:var(--accent-ink);border-radius:50%}[data-new] .card{padding-right:1.75rem}.next{padding:.75rem 1.25rem;background:var(--side);border-top:1px solid var(--line);text-align:right}.next button{max-width:100%;min-height:2.75rem;padding:.375rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:1.375rem;font-size:.9375rem}.next button:hover{filter:brightness(1.1)}.empty{display:grid;justify-items:center;gap:.75rem;padding:2rem 1rem;text-align:center}main{position:relative}main>*{position:relative}[data-pattern=doodles] main:before{content:"";position:absolute;inset:0;background:var(--ink);opacity:.1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='translate(34 38) rotate(-12)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(104 24) rotate(10)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(172 46)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(246 30) rotate(8)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(300 76)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(72 92) rotate(-8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(128 78)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(214 96) rotate(6)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(268 118)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(20 140) rotate(10)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(118 136) rotate(-6)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(174 148) rotate(12)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(-6 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(314 166) rotate(-10)' d='M0-7c-4-3-9-3-12-2v15c3-1 8-1 12 2 4-3 9-3 12-2v-15c-3-1-8-1-12 2zM0-7v15'/%3E%3Cpath transform='translate(236 168)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(62 194) rotate(-14)' d='M0-12l3.6 7.6 8.4 1-6.2 5.7 1.7 8.3-7.5-4.2-7.5 4.2 1.7-8.3-6.2-5.7 8.4-1z'/%3E%3Cpath transform='translate(94 168)' d='M0 0h.1'/%3E%3Cpath transform='translate(136 206) rotate(-10)' d='M-13-10h26v20h-26zM-13-4h26M-9.500-7h.1M-6-7h.1'/%3E%3Cpath transform='translate(194 204) rotate(20)' d='M0-5v10M-5 0h10'/%3E%3Cpath transform='translate(274 222) rotate(14)' d='M-8-12h16v24l-8-6-8 6z'/%3E%3Cpath transform='translate(20 236)' d='M4 0a4 4 0 1 1-8 0a4 4 0 1 1 8 0z'/%3E%3Cpath transform='translate(90 250) rotate(40)' d='M-3 3l6-6M-1-6l4-4a5.6 5.6 0 0 1 8 8l-4 4M1 6l-4 4a5.6 5.6 0 0 1-8-8l4-4'/%3E%3Cpath transform='translate(212 256) rotate(8)' d='M-11-9h22v14h-13l-5 5v-5h-4z'/%3E%3Cpath transform='translate(156 266) rotate(15)' d='M0-8v16M-7-4l14 8M-7 4l14-8'/%3E%3Cpath transform='translate(44 290) rotate(-10)' d='M-7-10l15 7-6.5 2.3-2.5 6.7z'/%3E%3Cpath transform='translate(276 284) rotate(-8)' d='M-10-7h.1M-5-7h15M-10 0h.1M-5 0h11M-10 7h.1M-5 7h15'/%3E%3Cpath transform='translate(116 -14) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(116 306) rotate(-10)' d='M0 9c-13-9-9-18-4-18 3 0 4 3 4 4 0-1 1-4 4-4 5 0 9 9-4 18z'/%3E%3Cpath transform='translate(180 -2) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(180 318) rotate(8)' d='M-3-9l-3 18M6-9l-3 18M-9-3h18M-10 4h18'/%3E%3Cpath transform='translate(240 300)' d='M0 0h.1'/%3E%3Cpath transform='translate(-2 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(-2 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 -4) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(318 316) rotate(10)' d='M-7 7l14-14M-3-7h10v10'/%3E%3Cpath transform='translate(204 18)' d='M0 0h.1'/%3E%3Cpath transform='translate(160 104)' d='M0 0h.1'/%3E%3C/svg%3E") 0 0 / 20rem;pointer-events:none}.js .chat{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);height:100dvh}.js .list{overflow-y:auto}.js main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}.js .talk[data-active]{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}.js .messages{overflow-y:auto;overscroll-behavior:contain}@media(min-width:60rem){.js .chat{grid-template-columns:24.5rem minmax(0,1fr)}.js .list{border-right:1px solid var(--line)}nav a[aria-current]{background:var(--chosen)}.back{display:none}.messages{padding-inline:2rem}}@media(max-width:59.99rem){.js .chat[data-reading] .list,.js .chat:not([data-reading]) main{display:none}.messages{padding:1rem .75rem}.next button{width:100%}}`;
 
 // src/themes/chat.ts
 init_parts();
@@ -38095,11 +38095,15 @@ var itemsOf = ({ items, children }) => [
   ...children.flatMap(itemsOf)
 ];
 var badge = (title, index2) => html8`<span class="badge" style="${hue(index2)}" aria-hidden="true">${initialsOf(title)}</span>`;
-var message = (item, site) => {
+var message = (item, site, pictures) => {
   const text8 = description(item);
-  return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${link3(item, "cover")}<span class="host">${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
+  const icon2 = pictures.favicons?.get(item.url);
+  const image3 = pictures.previews?.get(item.url);
+  const picture = image3 && html8`<img class="preview" src="${image3.path}" alt="" width="${image3.width}" height="${image3.height}" loading="lazy" decoding="async">`;
+  const mark2 = icon2 && html8`<img src="${icon2}" alt="" width="16" height="16" loading="lazy" decoding="async">`;
+  return html8`<li ${itemAttributes(item, site)}><div class="bubble"><div class="card">${picture}${link3(item, "cover")}<span class="host">${mark2}${item.host}</span></div>${text8 && html8`<p class="text">${text8}</p>`}${markerList(item)}</div></li>`;
 };
-var messages = (items, site) => items.length > 0 && html8`<ul>${items.map((item) => message(item, site))}</ul>`;
+var messages = (items, site, pictures) => items.length > 0 && html8`<ul>${items.map((item) => message(item, site, pictures))}</ul>`;
 var chat = {
   name: "chat",
   description: "Conversations with messages, which show what is new",
@@ -38113,11 +38117,21 @@ var chat = {
   },
   extras: {
     colors: external_exports2.enum(Object.keys(CHAT_COLORS)).default("plum"),
-    pattern: external_exports2.enum(PATTERNS).default(PATTERNS[0])
+    pattern: external_exports2.enum(PATTERNS).default(PATTERNS[0]),
+    favicons: external_exports2.boolean().default(false),
+    images: external_exports2.number().int().min(0).max(50).default(0),
+    withoutImage: external_exports2.array(external_exports2.string()).default([])
   },
   surfaces: { light: "#ffffff", dark: "#2a1e31" },
   css: chat_default2,
-  render: (site, { colors, color: color2, pattern }) => {
+  render: async (site, { colors, color: color2, pattern, favicons, images, withoutImage }, { findFavicons, findPreviews }) => {
+    const wanted = site.groups.map(
+      (group) => itemsOf(group).map(({ url }) => url).filter((url) => !withoutImage.includes(url))
+    );
+    const pictures = {
+      favicons: favicons ? await findFavicons?.(site.items) : void 0,
+      previews: images > 0 ? await findPreviews?.(wanted, images) : void 0
+    };
     const isOwn = color2.toLowerCase() !== CHAT_COLORS.plum;
     return html8`<div class="chat" data-chat data-colors="${colors}" data-pattern="${pattern}"${isOwn && raw2(" data-own-color")}>
 <div class="list">
@@ -38138,9 +38152,9 @@ ${site.groups.map(
       (group, index2) => html8`<section class="talk" id="${group.id}" data-group data-sheet>
 <div class="talk-top"><button type="button" class="back" data-back data-js aria-label="Back to the conversations">←</button>${badge(group.title, index2)}<div><h2 tabindex="-1">${group.title}</h2><p><span data-group-count>${group.count}</span> ${group.count === 1 ? "link" : "links"}</p></div></div>
 <div class="messages">
-${messages(group.items, site)}
+${messages(group.items, site, pictures)}
 ${flattenPaths(group.children).map(
-        ({ id, path: path4, items }) => html8`<section id="${id}" data-group data-part="${path4}"><h3><span>${path4}</span></h3>${messages(items, site)}</section>`
+        ({ id, path: path4, items }) => html8`<section id="${id}" data-group data-part="${path4}"><h3><span>${path4}</span></h3>${messages(items, site, pictures)}</section>`
       )}
 </div>
 </section>`
@@ -42492,7 +42506,7 @@ var toolbox = {
     };
     const initials = (item) => html8`<span class="tile" aria-hidden="true" data-initials="${symbolOf(item.title)}"></span>`;
     const tileOf = (item) => {
-      const favicon = favicons?.get(item.host);
+      const favicon = favicons?.get(item.url);
       if (favicon) {
         return html8`<span class="tile site"><img src="${favicon}" alt="" width="24" height="24" loading="lazy"></span>`;
       }
@@ -42760,7 +42774,7 @@ var isExtraOf = (themeName, key2) => key2 in findTheme(themeName).extras;
 // src/favicons.ts
 var TIMEOUT = 8e3;
 var MAX_BYTES = 2e5;
-var AT_ONCE = 8;
+var AT_ONCE = 24;
 function extensionOf(content3) {
   const start = String.fromCharCode(...content3.subarray(0, 12));
   if (start.startsWith("\x89PNG")) return "png";
@@ -42800,7 +42814,8 @@ var request = async (url) => {
   return response;
 };
 async function findFavicon(host, address) {
-  const candidates = await request(address).then(async (page) => iconsOf(await page.text(), page.url || address)).catch(() => [new URL("/favicon.ico", address).href]);
+  const isOwner = host.startsWith("github.com/");
+  const candidates = isOwner ? [`${address}.png?size=64`] : await request(address).then(async (page) => iconsOf(await page.text(), page.url || address)).catch(() => [new URL("/favicon.ico", address).href]);
   for (const url of new Set(candidates.slice(0, 4))) {
     try {
       const content3 = new Uint8Array(await (await request(url)).arrayBuffer());
@@ -42814,21 +42829,169 @@ async function findFavicon(host, address) {
   }
   return void 0;
 }
+var PAGES = /^(?:about|apps|collections|enterprise|explore|features|login|marketplace|orgs|search|settings|site|sponsors|topics|trending)$/i;
+function makerOf(url) {
+  const { hostname, pathname, origin } = new URL(url);
+  const host = hostname.replace(/^www\./, "");
+  const owner = pathname.split("/")[1]?.toLowerCase();
+  return host === "github.com" && owner && !PAGES.test(owner) ? {
+    name: `github.com/${owner}`,
+    address: `${origin}/${owner}`
+  } : { name: host, address: `${origin}/` };
+}
 async function downloadFavicons(items) {
-  const pages = new Map(
-    items.filter(({ url }) => /^https?:/i.test(url)).map(({ host, url }) => [host, new URL("/", url).href])
-  );
-  const waiting = [...pages];
+  const links3 = items.filter(({ url }) => /^https?:/i.test(url)).map(({ url }) => ({ url, ...makerOf(url) }));
+  const waiting = [
+    ...new Map(links3.map(({ name, address }) => [name, address]))
+  ];
   const favicons = /* @__PURE__ */ new Map();
   const work = async () => {
     for (let next = waiting.shift(); next; next = waiting.shift()) {
-      const [host, address] = next;
-      const favicon = await findFavicon(host, address);
-      if (favicon) favicons.set(host, favicon);
+      const [name, address] = next;
+      const favicon = await findFavicon(name, address);
+      if (favicon) favicons.set(name, favicon);
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, work));
-  return favicons;
+  return new Map(
+    links3.flatMap(({ url, name }) => {
+      const favicon = favicons.get(name);
+      return favicon ? [[url, favicon]] : [];
+    })
+  );
+}
+
+// src/previews.ts
+import { createHash } from "crypto";
+var MAX_BYTES2 = 5e5;
+var MIN_WIDTH = 400;
+var AT_ONCE2 = 8;
+var AUTOMATIC = ["opengraph.githubassets.com"];
+function sizeOf2(content3) {
+  const view = new DataView(
+    content3.buffer,
+    content3.byteOffset,
+    content3.byteLength
+  );
+  try {
+    switch (extensionOf(content3)) {
+      case "png":
+        return { width: view.getUint32(16), height: view.getUint32(20) };
+      case "jpg":
+        return sizeOfJpeg(view);
+      case "webp":
+        return sizeOfWebp(view);
+    }
+  } catch {
+  }
+  return void 0;
+}
+function sizeOfJpeg(view) {
+  for (let at = 2; view.getUint8(at) === 255; ) {
+    const marker = view.getUint8(at + 1);
+    const isFrame = marker >= 192 && marker <= 207;
+    if (isFrame && ![196, 200, 204].includes(marker)) {
+      return { width: view.getUint16(at + 7), height: view.getUint16(at + 5) };
+    }
+    at += 2 + view.getUint16(at + 2);
+  }
+  return void 0;
+}
+function sizeOfWebp(view) {
+  const little = true;
+  switch (view.getUint32(12)) {
+    case 1448097824:
+      return {
+        width: view.getUint16(26, little) & 16383,
+        height: view.getUint16(28, little) & 16383
+      };
+    case 1448097868: {
+      const bits = view.getUint32(21, little);
+      return {
+        width: (bits & 16383) + 1,
+        height: (bits >>> 14 & 16383) + 1
+      };
+    }
+    case 1448097880:
+      return {
+        width: (view.getUint32(24, little) & 16777215) + 1,
+        height: (view.getUint32(26, little) >>> 8) + 1
+      };
+  }
+  return void 0;
+}
+function previewOf(page, address) {
+  for (const tag of page.match(/<meta\s[^>]*>/gi) ?? []) {
+    const name = attribute(tag, "property") ?? attribute(tag, "name");
+    if (name?.toLowerCase() !== "og:image") continue;
+    const content3 = attribute(tag, "content")?.trim();
+    if (!content3 || !URL.canParse(content3, address)) continue;
+    const { protocol, hostname, href } = new URL(content3, address);
+    if (!/^https?:$/.test(protocol) || AUTOMATIC.includes(hostname)) continue;
+    return href;
+  }
+  return void 0;
+}
+var isWide = ({ width, height }) => width >= MIN_WIDTH && width / height >= 1.2 && width / height <= 2.6;
+async function findPreview(url, seen) {
+  try {
+    const page = await request(url);
+    const image3 = previewOf(await page.text(), page.url || url);
+    if (!image3 || seen.has(image3)) return void 0;
+    seen.add(image3);
+    const response = await request(image3);
+    if (Number(response.headers.get("content-length")) > MAX_BYTES2) {
+      await response.body?.cancel();
+      return void 0;
+    }
+    const content3 = new Uint8Array(await response.arrayBuffer());
+    const size2 = sizeOf2(content3);
+    if (!size2 || !isWide(size2) || content3.length > MAX_BYTES2) return void 0;
+    const name = createHash("sha256").update(url).digest("hex").slice(0, 12);
+    return { path: `images/${name}.${extensionOf(content3)}`, ...size2, content: content3 };
+  } catch {
+    return void 0;
+  }
+}
+function spread(list16, amount) {
+  if (amount >= list16.length) return list16;
+  const chosen = new Set(
+    Array.from(
+      { length: amount },
+      (_, index2) => Math.floor(index2 * list16.length / amount)
+    )
+  );
+  return [
+    ...list16.filter((_, index2) => chosen.has(index2)),
+    ...list16.filter((_, index2) => !chosen.has(index2))
+  ];
+}
+async function downloadPreviews(groups, amount) {
+  const previews = /* @__PURE__ */ new Map();
+  const seen = /* @__PURE__ */ new Set();
+  const waiting = [...groups];
+  const work = async () => {
+    for (let group = waiting.shift(); group; group = waiting.shift()) {
+      const urls = spread(
+        [...new Set(group)].filter((url) => /^https?:/i.test(url)),
+        amount
+      );
+      let missing = amount;
+      while (missing > 0 && urls.length > 0) {
+        const batch = urls.splice(0, Math.min(missing, AT_ONCE2));
+        await Promise.all(
+          batch.map(async (url) => {
+            const preview = await findPreview(url, seen);
+            if (!preview) return;
+            previews.set(url, preview);
+            missing--;
+          })
+        );
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE2 }, work));
+  return previews;
 }
 
 // src/remote.ts
@@ -43165,6 +43328,7 @@ async function build({
     head2 = await readBeside(directory, file, "theme.head: the file");
   }
   let favicons = /* @__PURE__ */ new Map();
+  let previews = /* @__PURE__ */ new Map();
   const site = await renderSite(
     markdown,
     config,
@@ -43176,7 +43340,11 @@ async function build({
     {
       async findFavicons(items) {
         favicons = await downloadFavicons(items);
-        return new Map([...favicons].map(([host, { path: path4 }]) => [host, path4]));
+        return new Map([...favicons].map(([url2, { path: path4 }]) => [url2, path4]));
+      },
+      async findPreviews(groups, amount) {
+        previews = await downloadPreviews(groups, amount);
+        return previews;
       },
       async previousPage() {
         return await readFirst2(out, ["index.html"]) || readPublished(address);
@@ -43201,10 +43369,11 @@ async function build({
     if (content3 === void 0) await copyFile(await locateAsset(name), target);
     else await writeFile(target, content3);
   }
-  for (const favicon of favicons.values()) {
-    const target = path2.join(out, favicon.path);
+  const pictures = /* @__PURE__ */ new Set([...favicons.values(), ...previews.values()]);
+  for (const picture of pictures) {
+    const target = path2.join(out, picture.path);
     await mkdir(path2.dirname(target), { recursive: true });
-    await writeFile(target, favicon.content);
+    await writeFile(target, picture.content);
   }
   return { links: site.links, theme: config.theme.name };
 }

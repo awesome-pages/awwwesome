@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { hasTemplate, readConfig } from './config';
 import { downloadFavicons, type Favicon } from './favicons';
 import type { FontFile } from './fonts';
+import { downloadPreviews, type PreviewFile } from './previews';
 import { isRemote, isWebPage, toRaw } from './remote';
 import { renderSite } from './render';
 import { seoFiles, toAddress } from './seo';
@@ -135,6 +136,7 @@ export async function build({
 	}
 
 	let favicons = new Map<string, Favicon>();
+	let previews = new Map<string, PreviewFile>();
 	const site = await renderSite(
 		markdown,
 		config,
@@ -146,7 +148,11 @@ export async function build({
 		{
 			async findFavicons(items) {
 				favicons = await downloadFavicons(items);
-				return new Map([...favicons].map(([host, { path }]) => [host, path]));
+				return new Map([...favicons].map(([url, { path }]) => [url, path]));
+			},
+			async findPreviews(groups, amount) {
+				previews = await downloadPreviews(groups, amount);
+				return previews;
 			},
 			async previousPage() {
 				return (await readFirst(out, ['index.html'])) || readPublished(address);
@@ -172,10 +178,12 @@ export async function build({
 		if (content === undefined) await copyFile(await locateAsset(name), target);
 		else await writeFile(target, content);
 	}
-	for (const favicon of favicons.values()) {
-		const target = path.join(out, favicon.path);
+	// Many links can have the same icon
+	const pictures = new Set([...favicons.values(), ...previews.values()]);
+	for (const picture of pictures) {
+		const target = path.join(out, picture.path);
 		await mkdir(path.dirname(target), { recursive: true });
-		await writeFile(target, favicon.content);
+		await writeFile(target, picture.content);
 	}
 	return { links: site.links, theme: config.theme.name };
 }
