@@ -30,6 +30,20 @@ export const markerFilters = ({ markers }: Site) =>
 export const searchField = (placeholder = 'Search links…') =>
 	html`<input class="search" type="search" data-search data-js placeholder="${placeholder}" aria-label="Search links" autocomplete="off" spellcheck="false">`;
 
+/** For themes with progress. See progress.js, which also fills the counts */
+export const stateFilters = () =>
+	html`<div class="states" role="group" aria-label="Show" data-js>${(
+		[
+			['all', 'All'],
+			['todo', 'To do'],
+			['done', 'Done'],
+			['skipped', 'Skipped'],
+		] as const
+	).map(
+		([value, label]) =>
+			html`<button type="button" data-state="${value}" aria-pressed="${String(value === 'all')}">${label} <b></b></button>`,
+	)}</div>`;
+
 /** The parser already left only safe markup; here the paragraph is unwrapped. */
 export const description = ({ descriptionHtml }: Item) =>
 	descriptionHtml && raw(descriptionHtml.replace(/^<p>|<\/p>$/g, ''));

@@ -624,6 +624,100 @@ it('should convert colors from and to OKLCH', () => {
 	expect(Math.abs(hueOf(vivid) - 150)).toBeLessThan(2);
 });
 
+describe('the roadmap theme', () => {
+	const ROADMAP = 'theme: { name: roadmap }';
+	const many = (name: string, amount: number) =>
+		Array.from(
+			{ length: amount },
+			(_, i) => `- [${name}${i + 1}](https://${name}${i + 1}.dev) - About it.`,
+		).join('\n');
+	const FIELD = `# My field\n## Art\n- [Own](https://own.dev)\n### Shapes\n${many('s', 8)}\n### Colors\n${many('c', 2)}\n## Sound\n${many('n', 5)}`;
+	const find = (document: Document, selector: string) =>
+		document.querySelector<HTMLElement>(selector);
+	const open = async (yaml = ROADMAP, list = FIELD) => {
+		const document = await page(yaml, list);
+		Object.assign(document.defaultView?.Element.prototype ?? {}, {
+			scrollIntoView() {},
+		});
+		return document;
+	};
+
+	it('should keep the order of the list across both sides', async () => {
+		const document = await open();
+
+		expect(names(document)).toEqual([
+			'Own',
+			...['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'],
+			...['c1', 'c2', 'n1', 'n2', 'n3', 'n4', 'n5'],
+		]);
+		const sides = [...document.querySelectorAll('.side')].map(
+			(side) => side.querySelectorAll('[data-item]').length,
+		);
+		// Without subsections, the links of the section are divided
+		expect(sides).toEqual([9, 2, 3, 2]);
+	});
+
+	it('should show the details of a link, and mark it from there', async () => {
+		const document = await open();
+		const panel = find(document, '[data-panel]');
+		expect(panel?.hidden).toBe(true);
+
+		find(document, '[data-name="s1"] [data-link]')?.click();
+		expect(panel?.hidden).toBe(false);
+		expect(find(document, '[data-panel-path]')?.textContent).toBe(
+			'Art / Shapes',
+		);
+		expect(find(document, '[data-panel-text]')?.textContent).toBe('About it.');
+		expect(find(document, '[data-panel-link]')?.getAttribute('href')).toBe(
+			'https://s1.dev',
+		);
+
+		find(document, '[data-set="done"]')?.click();
+		expect(find(document, '[data-done-total]')?.textContent).toBe('1');
+		find(document, '[data-set="skipped"]')?.click();
+		expect(find(document, '[data-done-total]')?.textContent).toBe('0');
+		expect(find(document, '[data-name="s1"]')?.dataset.progress).toBe(
+			'skipped',
+		);
+
+		find(document, '[data-panel-close]')?.click();
+		expect(panel?.hidden).toBe(true);
+		expect(document.activeElement?.textContent).toBe('s1');
+	});
+
+	it('should open what a search finds, even in a closed section', async () => {
+		const document = await open();
+		const node = find(document, '[data-node]');
+		node?.click();
+		expect(node?.getAttribute('aria-expanded')).toBe('false');
+		const diagram = find(document, '[data-diagram]');
+		expect(diagram?.hasAttribute('data-filtering')).toBe(false);
+
+		search(document, 's8');
+		expect(names(document)).toEqual(['s8']);
+		expect(diagram?.hasAttribute('data-filtering')).toBe(true);
+	});
+
+	it('should show the other links of a long box', async () => {
+		const document = await open();
+		const buttons = document.querySelectorAll<HTMLElement>('[data-more]');
+		expect(buttons).toHaveLength(1);
+		expect(buttons[0]?.textContent).toBe('+ 3 more');
+
+		buttons[0]?.click();
+		expect(buttons[0]?.textContent).toBe('Show fewer');
+	});
+
+	it('should draw a list without sections', async () => {
+		const document = await open(
+			'theme: { name: roadmap, groupBy: none }',
+			FIELD,
+		);
+		expect(names(document)).toHaveLength(16);
+		expect(find(document, '[data-fold]')).toBeNull();
+	});
+});
+
 describe('the trail theme', () => {
 	const TRAIL = 'theme: { name: trail }';
 	const STAGES =

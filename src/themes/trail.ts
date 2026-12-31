@@ -1,3 +1,4 @@
+import progress from '../client/progress.js?raw';
 import script from '../client/trail.js?raw';
 import { html, raw } from '../html';
 import type { Group, Item } from '../site';
@@ -15,6 +16,7 @@ import {
 	modeToggle,
 	repositoryLink,
 	searchField,
+	stateFilters,
 } from './parts';
 import type { Theme } from './theme';
 import css from './trail.css?raw';
@@ -109,17 +111,7 @@ ${
 </section>
 <div class="columns">
 <main>
-<div class="tools">${count(site)}<div class="states" role="group" aria-label="Show" data-js>${(
-			[
-				['all', 'All'],
-				['todo', 'To do'],
-				['done', 'Done'],
-				['skipped', 'Skipped'],
-			] as const
-		).map(
-			([value, label]) =>
-				html`<button type="button" data-state="${value}" aria-pressed="${String(value === 'all')}">${label} <b></b></button>`,
-		)}</div>${markerFilters(site)}</div>
+<div class="tools">${count(site)}${stateFilters()}${markerFilters(site)}</div>
 ${site.groups.map(stage)}
 ${empty}
 <div class="summit" data-summit data-js><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 21V3l11 4-11 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b data-summit-title>The summit</b> <span data-summit-text></span></p><button type="button" data-unskip hidden>Go back to skipped</button><button type="button" data-restart hidden>Start over</button></div>
@@ -135,6 +127,6 @@ ${
 <div class="now" data-now data-js><p><b><span data-done-total>0</span> of ${total}</b></p><span class="now-line" aria-hidden="true"><span data-done-line></span></span><button type="button" data-jump>Go to next stop</button></div>
 </aside>
 </div>
-<script>${raw(script)}</script>`;
+<script>${raw(progress + script)}</script>`;
 	},
 };

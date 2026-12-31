@@ -14,6 +14,7 @@ import { minimal } from './minimal';
 import { newspaper } from './newspaper';
 import { poster } from './poster';
 import { profile } from './profile';
+import { roadmap } from './roadmap';
 import { swatch } from './swatch';
 import { swiss } from './swiss';
 import { table } from './table';
@@ -46,6 +47,7 @@ export const themes = [
 	profile,
 	dex,
 	trail,
+	roadmap,
 ] as Theme[];
 
 export function findTheme(name: string): Theme {

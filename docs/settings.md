@@ -63,6 +63,7 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `swatch` | Paint samples, with a scale of tones for each section. See [Paint samples](#paint-samples) |
 | `dex` | A game of creatures to discover, one for each link. See [Creatures to discover](#creatures-to-discover) |
 | `trail` | A path to follow in order, for lists of things to learn. See [A path to learn](#a-path-to-learn) |
+| `roadmap` | A whole subject as a diagram, for lists with subsections. See [A subject at a glance](#a-subject-at-a-glance) |
 | `profile` | A photo and big buttons, for the links of a person or a project. See [A page for your own links](#a-page-for-your-own-links) |
 
 These settings mean the same in every theme, and each theme has its own defaults:
@@ -155,6 +156,21 @@ theme:
 - The progress is kept in the browser of each visitor, and nowhere else.
 - When a link changes of address, its stop is no longer marked as done.
 - A list without an order, such as a catalog of tools, looks better in another theme.
+
+## A subject at a glance
+
+The `roadmap` theme draws the list as a diagram: the sections are on a trunk, and their subsections are boxes at both sides of it, with the links inside. It suits lists about a field of study, in which a section such as Art is divided into 2D, 3D and Animation.
+
+```yaml
+theme:
+  name: roadmap
+```
+
+- A link opens its details beside it, with the button to visit the website.
+- Visitors mark each link as done or skipped, as in [`trail`](#a-path-to-learn). Changing from one theme to the other keeps the progress of everyone.
+- A box shows the first 5 links, and a button shows the others. A search shows everything that it finds.
+- The sections open and close. On a phone the diagram is a tree in one column, and only the first section starts open.
+- A list without subsections works too, but `trail` and `guide` say more about it.
 
 ## A page for your own links
 
