@@ -165,7 +165,8 @@ header p {
 	top: 0;
 	z-index: 5;
 	height: 52px;
-	margin: 0 4px;
+	/* Over the bottom line of the header, to be one window with it */
+	margin: -4px 4px 0;
 	box-shadow:
 		0 4px var(--frame),
 		-4px 0 var(--frame),
