@@ -266,15 +266,21 @@ h2:focus-visible {
 	border: 1px solid var(--line);
 	border-radius: 0 var(--radius) var(--radius);
 }
+/* The beak: it hides the corner of the bubble, and its border goes on with the
+   border of the bubble, in the same color */
 .bubble::before {
 	content: "";
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: 0.5625rem;
-	height: 0.625rem;
+	width: calc(0.5rem + 1px);
+	height: 0.5rem;
 	background: var(--page);
-	clip-path: polygon(0 0, 100% 0, 100% 100%);
+	border: inherit;
+	border-width: 1px 0 0 1px;
+	border-top-left-radius: 0.1875rem;
+	transform: skewX(45deg);
+	transform-origin: top;
 }
 .messages li:hover .bubble {
 	border-color: var(--soft);
