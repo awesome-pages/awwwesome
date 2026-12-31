@@ -160,6 +160,19 @@ describe('creatures of the links', () => {
 
 		expect(slugOf(await run({ url: 'https://example.com' }))).toBeTruthy();
 	});
+
+	it('should be chosen again when the page online stops in the middle', async () => {
+		await write('README.md', LIST);
+		await write('awwwesome.yml', 'theme: { name: dex }');
+		const broken = new ReadableStream({
+			start: (stream) => stream.error(new Error('timeout')),
+		});
+		vi.stubGlobal('fetch', async () => new Response(broken));
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+		expect(slugOf(await run({ url: 'https://example.com' }))).toBeTruthy();
+		expect(warn).toHaveBeenCalledTimes(1);
+	});
 });
 
 describe('a file for the head of the page', () => {

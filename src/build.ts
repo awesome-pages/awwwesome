@@ -44,13 +44,15 @@ const TIMEOUT = 10_000;
 /** What is online now. A site that is not published yet has no page. */
 async function readPublished(address?: string) {
 	if (!address) return '';
-	const response = await fetch(address, {
-		signal: AbortSignal.timeout(TIMEOUT),
-	}).catch(() => undefined);
-	if (response?.ok) return response.text();
-	if (response?.status !== 404) {
-		console.warn(`${address} could not be read: creatures may change of link`);
-	}
+	try {
+		const response = await fetch(address, {
+			signal: AbortSignal.timeout(TIMEOUT),
+		});
+		// The answer can also stop in the middle of the page
+		if (response.ok) return await response.text();
+		if (response.status === 404) return '';
+	} catch {}
+	console.warn(`${address} could not be read: creatures may change of link`);
 	return '';
 }
 

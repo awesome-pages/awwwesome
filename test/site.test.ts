@@ -679,6 +679,62 @@ describe('the dex theme', () => {
 		expect(new Set(after.values()).size).toBe(4);
 	});
 
+	describe('with an address twice in the list', () => {
+		const TWICE =
+			'# My list\n## One\n- [A](https://a.dev) - Text.\n## Two\n- [Also A](https://a.dev) - Text.\n- [B](https://b.dev) - Text.';
+
+		it('should keep the creature of both links', async () => {
+			const build = (previous: string) =>
+				renderSite(
+					TWICE,
+					readConfig(DEX),
+					SOURCE,
+					undefined,
+					undefined,
+					undefined,
+					undefined,
+					{ previousPage: async () => previous },
+				);
+			const before = await build('');
+
+			expect(homes((await build(before.html)).html)).toEqual(
+				homes(before.html),
+			);
+		});
+
+		it('should count both as found', async () => {
+			const document = await page(DEX, TWICE);
+			document.querySelector<HTMLElement>('[data-link]')?.click();
+			const amount = (state: string) =>
+				document.querySelector(`[data-state="${state}"] b`)?.textContent;
+
+			expect(document.querySelectorAll('[data-item][data-found]')).toHaveLength(
+				2,
+			);
+			expect(['all', 'found', 'missing'].map(amount)).toEqual(['3', '2', '1']);
+		});
+	});
+
+	it('should have nothing to visit when no link is shown', async () => {
+		const document = await page(DEX);
+		const aside = document.querySelector<HTMLElement>('aside');
+		const search = document.querySelector<HTMLInputElement>('[data-search]');
+		const type = async (value: string) => {
+			if (search) search.value = value;
+			search?.dispatchEvent(
+				new (document.defaultView as unknown as typeof globalThis).Event(
+					'input',
+				),
+			);
+			await new Promise((resolve) => setTimeout(resolve));
+		};
+
+		await type('nothing like this');
+		expect(aside?.hidden).toBe(true);
+		await type('');
+		expect(aside?.hidden).toBe(false);
+	});
+
 	it('should bring the drawings in use, and the credits of who made them', async () => {
 		const { html, files } = await render(['A', 'B']);
 		const used = [...homes(html).values()];

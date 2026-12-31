@@ -7,7 +7,8 @@
 	const items = all('[data-item]');
 	const addressOf = (item) =>
 		item.querySelector('[data-link]').getAttribute('href');
-	const addresses = new Set(items.map(addressOf));
+	// An item can be in two groups, and an address in two items
+	const amount = (list) => new Set(list.map((item) => item.dataset.item)).size;
 	let found = new Set();
 	try {
 		const saved = JSON.parse(localStorage.getItem(key));
@@ -28,13 +29,13 @@
 				.querySelector(`[data-post="${box.id}"]`)
 				?.toggleAttribute('data-complete', isComplete);
 		}
-		const total = [...addresses].filter((one) => found.has(one)).length;
+		const total = amount(items.filter((item) => found.has(addressOf(item))));
 		document.querySelector('[data-found-total]').textContent = total;
 		document.querySelector('[data-state="found"] b').textContent = total;
 		document.querySelector('[data-state="missing"] b').textContent =
-			addresses.size - total;
+			amount(items) - total;
 		document.querySelector('[data-found-bar]').style.width =
-			`${(total / addresses.size) * 100}%`;
+			`${(total / amount(items)) * 100}%`;
 		mark();
 	};
 	const pane = document.querySelector('[data-pane]');
@@ -87,6 +88,8 @@
 	const visit = document.querySelector('[data-visit]');
 	const mark = () => {
 		const selected = document.querySelector('[data-selected]');
+		// Without results there is nothing to visit
+		visit.closest('aside').hidden = !selected;
 		if (!selected) return;
 		visit.href = addressOf(selected);
 		visit.setAttribute('aria-label', `Visit ${selected.dataset.name}`);

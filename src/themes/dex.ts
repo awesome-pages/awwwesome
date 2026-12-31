@@ -78,15 +78,18 @@ function toSubjects(items: Item[], common: Set<string>): Item[][] {
 /** Opens the box of each habitat, being the first one that people see */
 const STARTERS = new Set(['budaye', 'axolightl', 'agnite', 'eskipup']);
 
-/** Who lives in each address, read from the page of the last build. */
-function readHomes(page: string): Map<string, string> {
+/**
+ * Who lives in each address, read from the page of the last build. An address
+ * that is twice in the list has two creatures, in the order of the page.
+ */
+function readHomes(page: string): Map<string, string[]> {
 	const pattern = /data-creature="([\w-]+)"[\s\S]*?data-link href="([^"]*)"/g;
-	return new Map(
-		[...page.matchAll(pattern)].map(([, slug = '', url = '']) => [
-			url.replaceAll('&amp;', '&'),
-			slug,
-		]),
-	);
+	const homes = new Map<string, string[]>();
+	for (const [, slug = '', address = ''] of page.matchAll(pattern)) {
+		const url = address.replaceAll('&amp;', '&');
+		homes.set(url, [...(homes.get(url) ?? []), slug]);
+	}
+	return homes;
 }
 
 /**
@@ -97,7 +100,7 @@ function readHomes(page: string): Map<string, string> {
 function settle(
 	groups: Group[],
 	title: string,
-	previous: Map<string, string>,
+	previous: Map<string, string[]>,
 ): Map<string, Creature> {
 	// "SEO" does not tell apart the links of a list about SEO
 	const common = new Set(title.toLowerCase().split(/[^\p{L}\p{N}]+/u));
@@ -118,8 +121,9 @@ function settle(
 	const bySlug = new Map(creatures.map((one) => [one.slug, one]));
 	const kept = new Set<Creature>();
 	for (const item of groups.flatMap(siteItems)) {
-		const creature = bySlug.get(previous.get(item.url) ?? '');
-		if (!creature || homes.has(item.id) || kept.has(creature)) continue;
+		if (homes.has(item.id)) continue;
+		const creature = bySlug.get(previous.get(item.url)?.shift() ?? '');
+		if (!creature || kept.has(creature)) continue;
 		homes.set(item.id, creature);
 		kept.add(creature);
 	}
