@@ -27,17 +27,17 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 
 > The title and the description can stay outside
 
-<!--awesome-pages:start-->
+<!-- awesome-pages:start -->
 ## Tools
 - [Name](https://example.com) - Description
-<!--awesome-pages:end-->
+<!-- awesome-pages:end -->
 
 ## Sponsors
 ```
 
 - There can be more than one pair. Without any, the whole file is read.
-- To do the opposite, and leave something out, use `<!--awesome-pages:ignore:start-->` and `<!--awesome-pages:ignore:end-->`. They also work inside the first ones.
-- Each comment goes in a line of its own, without spaces at its start or inside it.
+- To do the opposite, and leave something out, use `<!-- awesome-pages:ignore:start -->` and `<!-- awesome-pages:ignore:end -->`. They also work inside the first ones.
+- Each comment goes in a line of its own, without spaces before it.
 
 ## Themes
 

@@ -170,13 +170,13 @@ it('should read only what is between the comments of the README', async () => {
 
 - [Badge](https://badge.dev)
 
-<!--awesome-pages:start-->
+<!-- awesome-pages:start -->
 ## S
 - [A](https://a.dev)
 <!--awesome-pages:ignore:start-->
 - [B](https://b.dev)
 <!--awesome-pages:ignore:end-->
-<!--awesome-pages:end-->
+<!-- awesome-pages:end -->
 
 ## Sponsors
 - [C](https://c.dev)

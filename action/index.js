@@ -33588,7 +33588,7 @@ function escapeHtml(value2) {
   return value2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 var remarkAwesomePagesMarkers = () => (tree, file) => {
-  const isCmd = (value2, cmd) => value2.trim() === `<!--awesome-pages:${cmd}-->`;
+  const isCmd = (value2, cmd) => value2.trim().match(/^<!--\s*awesome-pages:([a-z:]+)\s*-->$/i)?.[1]?.toLowerCase() === cmd;
   let hasExplicitBlocks = false;
   for (const node2 of tree.children) {
     if (node2.type === "html") {
