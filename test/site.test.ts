@@ -693,6 +693,41 @@ describe('the trail theme', () => {
 		expect(textOf(document, '[data-done-total]')).toBe('2');
 	});
 
+	it('should skip any stop, and find it again later', async () => {
+		const document = await page(TRAIL, STAGES);
+		const [, second] =
+			document.querySelectorAll<HTMLElement>('[data-skip-toggle]');
+		const shown = () =>
+			[
+				...document.querySelectorAll<HTMLElement>('[data-item]:not([hidden])'),
+			].map(({ dataset }) => dataset.name);
+		Object.assign(document.defaultView?.Element.prototype ?? {}, {
+			scrollIntoView() {},
+		});
+
+		second?.click();
+		// The next stop is another one, and it stays
+		expect(textOf(document, '[data-next-title]')).toBe('A');
+		click(document, '[data-show-skipped]');
+		expect(shown()).toEqual(['B']);
+
+		second?.click();
+		expect(document.querySelector('[data-item][data-skipped]')).toBeNull();
+		expect(shown()).toEqual(['B']);
+		click(document, '[data-state="todo"]');
+		expect(shown()).toEqual(['A', 'B', 'C', 'A again']);
+	});
+
+	it('should undo a skip made from the next stop', async () => {
+		const document = await page(TRAIL, STAGES);
+		click(document, '[data-next-skip]');
+		expect(textOf(document, '[data-undo]')).toBe('Skipped “A”. Undo');
+
+		click(document, '[data-undo] button');
+		expect(textOf(document, '[data-next-title]')).toBe('A');
+		expect(textOf(document, '[data-undo]')).toBe('');
+	});
+
 	it('should offer the skipped stops again at the summit', async () => {
 		const document = await page(TRAIL, STAGES);
 		// Not in the browser of the tests

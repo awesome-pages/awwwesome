@@ -67,6 +67,10 @@
 			const isStopDone = isDone(stop);
 			stop.toggleAttribute('data-done', isStopDone);
 			stop.toggleAttribute('data-skipped', isSkipped(stop));
+			const skip = one('[data-skip-toggle]', stop);
+			skip.setAttribute('aria-pressed', String(isSkipped(stop)));
+			// Drawn by the styles, so that a search for "skip" does not find it
+			skip.dataset.label = isSkipped(stop) ? 'Unskip' : 'Skip';
 			stop.toggleAttribute('data-current', stop === next);
 			one('[data-done-toggle]', stop).setAttribute(
 				'aria-pressed',
@@ -91,7 +95,13 @@
 		}
 
 		text('[data-done-total]', finished);
-		text('[data-skipped-total]', skipped > 0 ? ` · ${skipped} skipped` : '');
+		text('[data-show-skipped]', `${skipped} skipped`);
+		one('[data-show-skipped]').hidden = skipped === 0;
+		const left = total - finished - skipped;
+		text('[data-state="all"] b', total);
+		text('[data-state="todo"] b', left);
+		text('[data-state="done"] b', finished);
+		text('[data-state="skipped"] b', skipped);
 		one('[data-done-line]').style.width = `${(finished / total) * 100}%`;
 		const distance = distanceOf(next);
 		profile.style.setProperty('--at', `${distance}%`);
@@ -106,7 +116,6 @@
 		one('[data-summit]').toggleAttribute('data-reached', !next);
 		text('[data-summit-title]', next ? 'The summit' : 'You reached the summit');
 		one('[data-unskip]').hidden = Boolean(next) || skipped === 0;
-		const left = total - finished - skipped;
 		const plural = (value) => `${value} ${value === 1 ? 'stop' : 'stops'}`;
 		text(
 			'[data-summit-text]',
@@ -136,6 +145,7 @@
 		go.setAttribute('aria-label', `${go.textContent}: ${next.dataset.name}`);
 	};
 	const save = () => {
+		one('[data-undo]').replaceChildren();
 		for (const [state, key] of Object.entries(keys)) {
 			try {
 				localStorage.setItem(key, JSON.stringify([...marked[state]]));
@@ -149,6 +159,12 @@
 		if (!marked.done.delete(address)) marked.done.add(address);
 		save();
 	};
+	const toggleSkip = (stop) => {
+		const address = addressOf(stop);
+		marked.done.delete(address);
+		if (!marked.skipped.delete(address)) marked.skipped.add(address);
+		save();
+	};
 	// The card goes away at the end, and the focus would be lost with it
 	const keepFocus = () => {
 		if (!next) one('[data-summit] button:not([hidden])').focus();
@@ -158,15 +174,62 @@
 		one('[data-done-toggle]', stop).addEventListener('click', () =>
 			toggle(stop),
 		);
+		one('[data-skip-toggle]', stop).addEventListener('click', () =>
+			toggleSkip(stop),
+		);
 	}
 	one('[data-next-done]').addEventListener('click', () => {
 		toggle(next);
 		keepFocus();
 	});
 	one('[data-next-skip]').addEventListener('click', () => {
-		marked.skipped.add(addressOf(next));
-		save();
+		const stop = next;
+		toggleSkip(stop);
 		keepFocus();
+		// The stop itself may be far below, where nobody sees that it changed
+		const undo = document.createElement('button');
+		undo.type = 'button';
+		undo.textContent = 'Undo';
+		undo.addEventListener('click', () => {
+			toggleSkip(stop);
+			one('[data-next-skip]').focus();
+		});
+		one('[data-undo]').append(`Skipped “${stop.dataset.name}”. `, undo);
+	});
+	// Only the stops in one state. The choice is applied when made: a stop that
+	// is marked does not vanish under the pointer
+	const states = all('[data-state]');
+	const belongs = {
+		all: () => true,
+		todo: (stop) => !isDone(stop) && !isSkipped(stop),
+		done: isDone,
+		skipped: isSkipped,
+	};
+	const choose = (state) => {
+		for (const button of states) {
+			button.setAttribute(
+				'aria-pressed',
+				String(button.dataset.state === state),
+			);
+		}
+		for (const stop of stops) {
+			stop.toggleAttribute('data-left-out', !belongs[state](stop));
+		}
+	};
+	for (const button of states) {
+		button.addEventListener('click', () => {
+			choose(button.dataset.state);
+			one('[data-search]').dispatchEvent(new Event('input'));
+		});
+	}
+	one('[data-clear]').addEventListener('click', () => choose('all'));
+	one('[data-show-skipped]').addEventListener('click', () => {
+		// Whatever is in the search could hide them
+		one('[data-clear]').click();
+		const button = one('[data-state="skipped"]');
+		button.click();
+		button.focus({ preventScroll: true });
+		one('.tools').scrollIntoView();
 	});
 	one('[data-unskip]').addEventListener('click', () => {
 		marked.skipped.clear();
