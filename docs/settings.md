@@ -59,6 +59,8 @@ See it in use in [Awesome List Tools](https://github.com/awesome-pages/awesome-l
 | `newspaper` | A front page with headlines, columns and short news |
 | `elements` | A periodic table where each link is an element |
 | `comic` | A comic book page with panels and speech bubbles |
+| `blueprint` | A technical drawing, with a numbered sheet for each section |
+| `stamps` | A stamp album, with a perforated stamp for each link |
 | `toolbox` | A friendly catalog of tools, with an icon for each section. See [A catalog of tools](#a-catalog-of-tools) |
 | `swatch` | Paint samples, with a scale of tones for each section. See [Paint samples](#paint-samples) |
 | `dex` | A game of creatures to discover, one for each link. See [Creatures to discover](#creatures-to-discover) |

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { commonSettings, type Settings } from '../settings';
 import { arcade } from './arcade';
 import { bento } from './bento';
+import { blueprint } from './blueprint';
 import { board } from './board';
 import { chat } from './chat';
 import { classic } from './classic';
@@ -18,6 +19,7 @@ import { poster } from './poster';
 import { profile } from './profile';
 import { roadmap } from './roadmap';
 import { search } from './search';
+import { stamps } from './stamps';
 import { swatch } from './swatch';
 import { swiss } from './swiss';
 import { table } from './table';
@@ -45,6 +47,8 @@ export const themes = [
 	newspaper,
 	elements,
 	comic,
+	blueprint,
+	stamps,
 	toolbox,
 	swatch,
 	profile,

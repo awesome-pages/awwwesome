@@ -1,0 +1,365 @@
+:root {
+	--radius: 0;
+	--page: light-dark(#f7f1e3, #171513);
+	--card: light-dark(#fffdf8, #211e1a);
+	--ink: light-dark(#221d16, #f1eadb);
+	--soft: light-dark(#5e554a, #b9b0a0);
+	--line: light-dark(#d8cdb6, #3a352e);
+	--edge: light-dark(#a99c80, #5d5545);
+	--guide: light-dark(rgb(120 100 60 / 0.1), rgb(240 225 190 / 0.05));
+	/* Stamps are paper in both modes, as over the black pages of an album */
+	--paper: light-dark(#fffdf8, #ebe3d2);
+	--print: #221d16;
+	--side: clamp(1rem, 3.5vw, 3rem);
+	scroll-padding-top: 1.5rem;
+}
+/* The page of an album, with the guides that help to align the stamps */
+body {
+	max-width: 92rem;
+	margin: 0 auto;
+	padding: 1.5rem var(--side) 5rem;
+	background:
+		linear-gradient(var(--guide) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+		linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 / 1.5rem
+		1.5rem,
+		var(--page);
+	color: var(--ink);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+header,
+.actions,
+.tools,
+.filters,
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+/* The label on the cover of the album */
+header {
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem);
+	background: var(--card);
+	border: 2px solid var(--ink);
+	outline: 1px solid var(--ink);
+	outline-offset: -0.5rem;
+}
+h1,
+h2,
+h3,
+nav a,
+.cover {
+	font-family: var(--display);
+}
+h1 {
+	font-size: clamp(2rem, 5vw, 3.25rem);
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+.title p {
+	margin-top: 0.375rem;
+	color: var(--soft);
+}
+.repository,
+.export,
+.filter,
+.mode {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375em;
+	min-height: 2.5rem;
+	padding: 0 0.875rem;
+	background: none;
+	border: 1px solid var(--ink);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.repository {
+	padding: 0 0.5rem;
+	border-color: transparent;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.export {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+.mode {
+	justify-content: center;
+	width: 2.5rem;
+	padding: 0;
+}
+.tools {
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--line);
+}
+.search {
+	flex: 1 1 14rem;
+	min-width: 0;
+	max-width: 22rem;
+	height: 2.5rem;
+	padding: 0 0.875rem;
+	background: var(--card);
+	border: 1px solid var(--edge);
+	border-radius: 0;
+}
+.search::placeholder {
+	color: var(--soft);
+}
+.filter {
+	min-height: 2rem;
+	background: var(--card);
+	border-color: var(--edge);
+	border-radius: 62rem;
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+.filter[aria-pressed="true"] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+.count {
+	margin-left: auto;
+	color: var(--soft);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+/* Each section has its ink, which its stamps are printed in */
+.ink-0 {
+	--stamp: #9b2c1f;
+	--tone: light-dark(#9b2c1f, #e89380);
+}
+.ink-1 {
+	--stamp: #23583f;
+	--tone: light-dark(#23583f, #82c7a5);
+}
+.ink-2 {
+	--stamp: #1f3a6b;
+	--tone: light-dark(#1f3a6b, #93b2e8);
+}
+.ink-3 {
+	--stamp: #80530a;
+	--tone: light-dark(#80530a, #deb365);
+}
+.ink-4 {
+	--stamp: #5d2a57;
+	--tone: light-dark(#5d2a57, #cf9bc7);
+}
+nav {
+	padding-top: 1rem;
+}
+nav ul {
+	gap: 0.25rem 1.5rem;
+}
+nav a {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.375rem;
+	color: var(--tone);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+nav a::before {
+	content: "";
+	align-self: center;
+	width: 0.5rem;
+	height: 0.5rem;
+	background: currentColor;
+	border-radius: 50%;
+}
+nav a:hover,
+nav a[aria-current] {
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+.number {
+	flex: none;
+	color: var(--soft);
+	font-family: var(--font);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+nav .number::before {
+	content: "(";
+}
+nav .number::after {
+	content: ")";
+}
+main .number::before {
+	content: "Stamps ";
+}
+.page {
+	margin-top: 3rem;
+}
+h2,
+h3 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	color: var(--tone);
+	overflow-wrap: anywhere;
+}
+h2 {
+	padding-bottom: 0.5rem;
+	border-bottom: 3px double var(--tone);
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-weight: 800;
+	line-height: 1.15;
+}
+h3 {
+	margin-top: 1.75rem;
+	font-size: 1.1875rem;
+	font-weight: 700;
+}
+.album {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.75rem), 1fr));
+	gap: 1.5rem 1rem;
+	margin-top: 1.5rem;
+}
+/* The shadow follows the perforation, which a mask cuts in the paper */
+.stamp {
+	display: flex;
+	filter: drop-shadow(0 1px 1.5px rgb(40 30 10 / 0.3));
+	transition: transform 0.15s;
+}
+.stamp:hover,
+.stamp:focus-within {
+	z-index: 1;
+	filter: drop-shadow(0 0.375rem 0.5rem rgb(40 30 10 / 0.32));
+	transform: translateY(-0.1875rem) rotate(-0.6deg);
+}
+/* Holes in a lattice that starts at the corner, left only around the edge */
+.paper {
+	--hole: 0.25rem;
+	--pitch: 0.75rem;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	padding: 0.5625rem;
+	background: var(--paper);
+	mask:
+		linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole))
+		calc(100% - 2 * var(--hole)) no-repeat,
+		radial-gradient(circle, #0000 calc(var(--hole) - 0.5px), #000 var(--hole))
+		calc(var(--pitch) / -2) calc(var(--pitch) / -2) / var(--pitch) var(--pitch)
+		round;
+}
+.face {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	padding: 0.75rem 0.875rem 0.625rem;
+	background: color-mix(in srgb, var(--stamp) 7%, var(--paper));
+	border: 1.5px solid var(--stamp);
+	color: var(--print);
+}
+.face > :nth-last-child(2) {
+	margin-bottom: 0.875rem;
+}
+/* Where the name of the country would be */
+.host {
+	padding-right: 1.5rem;
+	overflow: hidden;
+	color: var(--stamp);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.cover {
+	margin-top: 0.5rem;
+	color: var(--stamp);
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.15;
+	text-decoration: none;
+}
+.stamp:hover .cover {
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.15em;
+}
+.text {
+	margin-top: 0.3125rem;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+}
+.foot {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	margin-top: auto;
+	padding-top: 0.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--stamp) 25%, transparent);
+	font-size: 0.75rem;
+}
+.markers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5rem;
+	color: #4f473c;
+}
+.serial {
+	flex: none;
+	margin-left: auto;
+	color: var(--stamp);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+}
+/* Stamped by hand: two rings, a little crooked */
+.postmark {
+	position: absolute;
+	top: -0.75rem;
+	right: -0.5rem;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	background: var(--paper);
+	border: 2px dashed var(--stamp);
+	border-radius: 50%;
+	box-shadow:
+		inset 0 0 0 0.1875rem var(--paper),
+		inset 0 0 0 calc(0.1875rem + 1px) var(--stamp);
+	color: var(--stamp);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+	pointer-events: none;
+	transform: rotate(-8deg);
+}
+.empty {
+	padding: 4rem 0;
+	font-family: var(--display);
+	font-size: 1.375rem;
+	font-weight: 700;
+	text-align: center;
+}
+.empty button {
+	display: block;
+	margin: 1rem auto 0;
+	padding: 0.625rem 1.25rem;
+	background: var(--accent);
+	color: var(--on-accent);
+	border: 0;
+	font-family: var(--font);
+	font-size: 0.875rem;
+	font-weight: 600;
+}

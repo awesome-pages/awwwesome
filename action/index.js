@@ -6552,15 +6552,15 @@ var require_parser = __commonJS({
     var node_process = __require("process");
     var cst = require_cst();
     var lexer = require_lexer();
-    function includesToken(list16, type) {
-      for (let i = 0; i < list16.length; ++i)
-        if (list16[i].type === type)
+    function includesToken(list18, type) {
+      for (let i = 0; i < list18.length; ++i)
+        if (list18[i].type === type)
           return true;
       return false;
     }
-    function findNonEmptyIndex(list16) {
-      for (let i = 0; i < list16.length; ++i) {
-        switch (list16[i].type) {
+    function findNonEmptyIndex(list18) {
+      for (let i = 0; i < list18.length; ++i) {
+        switch (list18[i].type) {
           case "space":
           case "comment":
           case "newline":
@@ -8962,12 +8962,12 @@ function getOutputEscapeFunction(nameOrFunction) {
   return nameOrFunction;
 }
 function normalizeDirectoryList(value2) {
-  let list16 = [];
+  let list18 = [];
   if (isArray(value2))
-    list16 = value2;
+    list18 = value2;
   if (isString(value2))
-    list16 = [value2];
-  return list16;
+    list18 = [value2];
+  return list18;
 }
 function whiteSpaceCtrl(tokens, options) {
   let inRaw = false;
@@ -9057,8 +9057,8 @@ function* _analyze(templates, partials, sync) {
       for (const ident of template.localScope()) {
         scope.add(ident.content);
         scope.deleteAlias(ident.content);
-        const [row14, col] = ident.getPosition();
-        locals.push(new Variable([ident.content], { row: row14, col, file: ident.file }));
+        const [row15, col] = ident.getPosition();
+        locals.push(new Variable([ident.content], { row: row15, col, file: ident.file }));
       }
     }
     if (template.children) {
@@ -9189,9 +9189,9 @@ function extractPropertyAccessVariable(token) {
       segments.push(extractPropertyAccessVariable(prop));
     }
   }
-  const [row14, col] = token.getPosition();
+  const [row15, col] = token.getPosition();
   return new Variable(segments, {
-    row: row14,
+    row: row15,
     col,
     file
   });
@@ -9926,15 +9926,15 @@ var init_liquid_node = __esm({
         return this.input.slice(this.begin, this.end);
       }
       getPosition() {
-        let [row14, col] = [1, 1];
+        let [row15, col] = [1, 1];
         for (let i = 0; i < this.begin; i++) {
           if (this.input[i] === "\n") {
-            row14++;
+            row15++;
             col = 1;
           } else
             col++;
         }
-        return [row14, col];
+        return [row15, col];
       }
       size() {
         return this.end - this.begin;
@@ -21200,10 +21200,10 @@ function remarkFrontmatter(options) {
 }
 
 // ../parser/node_modules/.pnpm/mdast-util-find-and-replace@3.0.2/node_modules/mdast-util-find-and-replace/lib/index.js
-function findAndReplace(tree, list16, options) {
+function findAndReplace(tree, list18, options) {
   const settings = options || {};
   const ignored = convert(settings.ignore || []);
-  const pairs = toPairs(list16);
+  const pairs = toPairs(list18);
   let pairIndex = -1;
   while (++pairIndex < pairs.length) {
     visitParents(tree, "text", visitor);
@@ -21287,10 +21287,10 @@ function toPairs(tupleOrList) {
   if (!Array.isArray(tupleOrList)) {
     throw new TypeError("Expected find and replace tuple or list of tuples");
   }
-  const list16 = !tupleOrList[0] || Array.isArray(tupleOrList[0]) ? tupleOrList : [tupleOrList];
+  const list18 = !tupleOrList[0] || Array.isArray(tupleOrList[0]) ? tupleOrList : [tupleOrList];
   let index2 = -1;
-  while (++index2 < list16.length) {
-    const tuple = list16[index2];
+  while (++index2 < list18.length) {
+    const tuple = list18[index2];
     result2.push([toExpression(tuple[0]), toFunction(tuple[1])]);
   }
   return result2;
@@ -21639,7 +21639,7 @@ function markdownTable(table3, options) {
   let mostCellsPerRow = 0;
   let rowIndex = -1;
   while (++rowIndex < table3.length) {
-    const row15 = [];
+    const row16 = [];
     const sizes2 = [];
     let columnIndex2 = -1;
     if (table3[rowIndex].length > mostCellsPerRow) {
@@ -21654,9 +21654,9 @@ function markdownTable(table3, options) {
           longestCellByColumn[columnIndex2] = size2;
         }
       }
-      row15.push(cell);
+      row16.push(cell);
     }
-    cellMatrix[rowIndex] = row15;
+    cellMatrix[rowIndex] = row16;
     sizeMatrix[rowIndex] = sizes2;
   }
   let columnIndex = -1;
@@ -21671,7 +21671,7 @@ function markdownTable(table3, options) {
     }
   }
   columnIndex = -1;
-  const row14 = [];
+  const row15 = [];
   const sizes = [];
   while (++columnIndex < mostCellsPerRow) {
     const code4 = alignments[columnIndex];
@@ -21697,19 +21697,19 @@ function markdownTable(table3, options) {
       }
       sizes[columnIndex] = size2;
     }
-    row14[columnIndex] = cell;
+    row15[columnIndex] = cell;
   }
-  cellMatrix.splice(1, 0, row14);
+  cellMatrix.splice(1, 0, row15);
   sizeMatrix.splice(1, 0, sizes);
   rowIndex = -1;
   const lines = [];
   while (++rowIndex < cellMatrix.length) {
-    const row15 = cellMatrix[rowIndex];
+    const row16 = cellMatrix[rowIndex];
     const sizes2 = sizeMatrix[rowIndex];
     columnIndex = -1;
     const line = [];
     while (++columnIndex < mostCellsPerRow) {
-      const cell = row15[columnIndex] || "";
+      const cell = row16[columnIndex] || "";
       let before = "";
       let after = "";
       if (settings.alignDelimiters !== false) {
@@ -21786,16 +21786,16 @@ function map(line, _, blank) {
 function patternInScope(stack, pattern) {
   return listInScope(stack, pattern.inConstruct, true) && !listInScope(stack, pattern.notInConstruct, false);
 }
-function listInScope(stack, list16, none) {
-  if (typeof list16 === "string") {
-    list16 = [list16];
+function listInScope(stack, list18, none) {
+  if (typeof list18 === "string") {
+    list18 = [list18];
   }
-  if (!list16 || list16.length === 0) {
+  if (!list18 || list18.length === 0) {
     return none;
   }
   let index2 = -1;
-  while (++index2 < list16.length) {
-    if (stack.includes(list16[index2])) {
+  while (++index2 < list18.length) {
+    if (stack.includes(list18[index2])) {
       return true;
     }
   }
@@ -24991,8 +24991,8 @@ function gfmTableToMarkdown(options) {
     return serializeData(handleTableAsData(node2, state, info), node2.align);
   }
   function handleTableRow(node2, _, state, info) {
-    const row14 = handleTableRowAsData(node2, state, info);
-    const value2 = serializeData([row14]);
+    const row15 = handleTableRowAsData(node2, state, info);
+    const value2 = serializeData([row15]);
     return value2.slice(0, value2.indexOf("\n"));
   }
   function handleTableCell(node2, _, state, info) {
@@ -25145,8 +25145,8 @@ function gfmToMarkdown(options) {
 }
 
 // ../parser/node_modules/.pnpm/micromark-util-chunked@2.0.1/node_modules/micromark-util-chunked/index.js
-function splice(list16, start, remove2, items) {
-  const end = list16.length;
+function splice(list18, start, remove2, items) {
+  const end = list18.length;
   let chunkStart = 0;
   let parameters;
   if (start < 0) {
@@ -25158,22 +25158,22 @@ function splice(list16, start, remove2, items) {
   if (items.length < 1e4) {
     parameters = Array.from(items);
     parameters.unshift(start, remove2);
-    list16.splice(...parameters);
+    list18.splice(...parameters);
   } else {
-    if (remove2) list16.splice(start, remove2);
+    if (remove2) list18.splice(start, remove2);
     while (chunkStart < items.length) {
       parameters = items.slice(chunkStart, chunkStart + 1e4);
       parameters.unshift(start, 0);
-      list16.splice(...parameters);
+      list18.splice(...parameters);
       chunkStart += 1e4;
       start += 1e4;
     }
   }
 }
-function push(list16, items) {
-  if (list16.length > 0) {
-    splice(list16, list16.length, 0, items);
-    return list16;
+function push(list18, items) {
+  if (list18.length > 0) {
+    splice(list18, list18.length, 0, items);
+    return list18;
   }
   return items;
 }
@@ -25208,12 +25208,12 @@ function syntaxExtension(all3, extension2) {
     }
   }
 }
-function constructs(existing, list16) {
+function constructs(existing, list18) {
   let index2 = -1;
   const before = [];
-  while (++index2 < list16.length) {
+  while (++index2 < list18.length) {
     ;
-    (list16[index2].add === "after" ? existing : before).push(list16[index2]);
+    (list18[index2].add === "after" ? existing : before).push(list18[index2]);
   }
   splice(existing, 0, 0, before);
 }
@@ -26535,13 +26535,13 @@ var SpliceBuffer = class {
     }
   }
 };
-function chunkedPush(list16, right) {
+function chunkedPush(list18, right) {
   let chunkStart = 0;
   if (right.length < 1e4) {
-    list16.push(...right);
+    list18.push(...right);
   } else {
     while (chunkStart < right.length) {
-      list16.push(...right.slice(chunkStart, chunkStart + 1e4));
+      list18.push(...right.slice(chunkStart, chunkStart + 1e4));
       chunkStart += 1e4;
     }
   }
@@ -29783,11 +29783,11 @@ function initializeFactory(field) {
       if (code4 === null) {
         return true;
       }
-      const list16 = constructs2[code4];
+      const list18 = constructs2[code4];
       let index2 = -1;
-      if (list16) {
-        while (++index2 < list16.length) {
-          const item = list16[index2];
+      if (list18) {
+        while (++index2 < list18.length) {
+          const item = list18[index2];
           if (!item.previous || item.previous.call(self2, self2.previous)) {
             return true;
           }
@@ -30124,22 +30124,22 @@ function createTokenizer(parser, initialize, from) {
         function start(code4) {
           const left = code4 !== null && map4[code4];
           const all3 = code4 !== null && map4.null;
-          const list16 = [
+          const list18 = [
             // To do: add more extension tests.
             /* c8 ignore next 2 */
             ...Array.isArray(left) ? left : left ? [left] : [],
             ...Array.isArray(all3) ? all3 : all3 ? [all3] : []
           ];
-          return handleListOfConstructs(list16)(code4);
+          return handleListOfConstructs(list18)(code4);
         }
       }
-      function handleListOfConstructs(list16) {
-        listOfConstructs = list16;
+      function handleListOfConstructs(list18) {
+        listOfConstructs = list18;
         constructIndex = 0;
-        if (list16.length === 0) {
+        if (list18.length === 0) {
           return bogusState;
         }
-        return handleConstruct(list16[constructIndex]);
+        return handleConstruct(list18[constructIndex]);
       }
       function handleConstruct(construct) {
         return start;
@@ -30463,8 +30463,8 @@ function compiler(options) {
       link: opener2(link4),
       listItem: opener2(listItem3),
       listItemValue: onenterlistitemvalue,
-      listOrdered: opener2(list16, onenterlistordered),
-      listUnordered: opener2(list16),
+      listOrdered: opener2(list18, onenterlistordered),
+      listUnordered: opener2(list18),
       paragraph: opener2(paragraph3),
       reference: onenterreference,
       referenceString: buffer,
@@ -31020,7 +31020,7 @@ function compiler(options) {
       children: []
     };
   }
-  function list16(token) {
+  function list18(token) {
     return {
       type: "list",
       ordered: token.type === "listOrdered",
@@ -33280,13 +33280,13 @@ function createReader(context) {
     if (first2 && !hasWebLink(first2)) {
       if (hasAnchor(first2)) {
         section2.isContents = true;
-        for (const list16 of nested) readList2(list16, section2);
+        for (const list18 of nested) readList2(list18, section2);
         return;
       }
       if (nested.some(hasWebLink)) {
         const label = collapse(textOf(first2)).replace(/\s*[:：]$/, "");
         const group = createDraft(label, section2.level + 1);
-        for (const list16 of nested) readList2(list16, group);
+        for (const list18 of nested) readList2(list18, group);
         section2.children.push(group);
         return;
       }
@@ -33304,13 +33304,13 @@ function createReader(context) {
         format: "list"
       });
     }
-    for (const list16 of nested) {
-      if (entry?.url && !hasWebLink(list16)) continue;
-      readList2(list16, section2);
+    for (const list18 of nested) {
+      if (entry?.url && !hasWebLink(list18)) continue;
+      readList2(list18, section2);
     }
   }
-  function detailsOf(list16) {
-    return list16.children.flatMap((item, index2) => {
+  function detailsOf(list18) {
+    return list18.children.flatMap((item, index2) => {
       const paragraph3 = item.children.find((node2) => node2.type === "paragraph");
       if (!paragraph3) return [];
       return index2 === 0 ? paragraph3.children : [{ type: "text", value: " \xB7 " }, ...paragraph3.children];
@@ -33335,8 +33335,8 @@ function createReader(context) {
       markers: [.../* @__PURE__ */ new Set([...entry.markers, ...read.markers])]
     };
   }
-  function readList2(list16, section2) {
-    for (const item of list16.children) readListItem(item, section2);
+  function readList2(list18, section2) {
+    for (const item of list18.children) readListItem(item, section2);
   }
   function readTable(table3, section2) {
     const [header, ...rows] = table3.children;
@@ -33344,15 +33344,15 @@ function createReader(context) {
     const descriptionColumn = titles.findIndex(
       (title) => /desc|about|summary|what|notes?$|说明|描述|简介|介绍/i.test(title)
     );
-    for (const row14 of rows) {
-      const column = row14.children.findIndex(hasWebLink);
+    for (const row15 of rows) {
+      const column = row15.children.findIndex(hasWebLink);
       if (column === -1) continue;
-      const cell = row14.children[column];
-      const name = row14.children[0];
+      const cell = row15.children[column];
+      const name = row15.children[0];
       const linkText = collapse(textOf(cell));
       const isNamedElsewhere = column > 0 && collapse(textOf(name)) !== "" && !hasAnchor(name);
       const own11 = [...cell.children];
-      const others = row14.children.filter(
+      const others = row15.children.filter(
         (_, index2) => index2 !== column && !(isNamedElsewhere && index2 === 0) && (descriptionColumn === -1 || descriptionColumn === column || index2 === descriptionColumn)
       );
       const rest = others.flatMap(
@@ -38056,6 +38056,68 @@ ${empty3}
 </main>`
 };
 
+// src/themes/blueprint.ts
+init_html();
+
+// raw:src/themes/blueprint.css?raw
+var blueprint_default = ':root{--radius: 0;--page: light-dark(#f3f7fb, #071a33);--panel: light-dark(#e6eef6, #0c2649);--ink: light-dark(#0a2242, #f4f8fc);--soft: light-dark(#2b537a, #9ad7ec);--line: light-dark(#b8cee0, #1c4674);--edge: light-dark(#3b6d99, #3d80ad);--grid: light-dark(rgb(59 109 153 / .14), rgb(154 215 236 / .07));--side: clamp(.875rem, 2.5vw, 2rem);--pad: clamp(.875rem, 2vw, 1.5rem);scroll-padding-top:1rem}body{padding:var(--side);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0 / 6rem 6rem,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0 / 6rem 6rem,linear-gradient(var(--grid) 1px,transparent 1px) 0 0 / 1.5rem 1.5rem,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0 / 1.5rem 1.5rem,var(--page);color:var(--ink);font-size:.8125rem;line-height:1.5}.drawing{position:relative;max-width:96rem;margin:0 auto;border:1px solid var(--edge);outline:1px solid var(--line);outline-offset:.25rem}.drawing:before{--mark: linear-gradient(var(--edge), var(--edge));content:"";position:absolute;inset:-.625rem;background:var(--mark) 0 0 / 1rem 1px,var(--mark) 0 0 / 1px 1rem,var(--mark) 100% 0 / 1rem 1px,var(--mark) 100% 0 / 1px 1rem,var(--mark) 0 100% / 1rem 1px,var(--mark) 0 100% / 1px 1rem,var(--mark) 100% 100% / 1rem 1px,var(--mark) 100% 100% / 1px 1rem;background-repeat:no-repeat;pointer-events:none}header,.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}header{justify-content:space-between;gap:1rem 2rem;padding:1.25rem var(--pad);border-bottom:1px solid var(--edge)}.title{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.25rem 1rem;min-width:0}.title:before{content:"A0";display:grid;place-items:center;grid-row:1 / span 2;align-self:start;width:2.5rem;height:2.5rem;border:1px solid var(--soft);border-radius:50%;color:var(--soft);font-size:.75rem;font-weight:700;letter-spacing:.08em}h1,h2,h3,summary,nav a,.repository,.export,.filter,.count,.marker,.block,.empty{letter-spacing:.12em;text-transform:uppercase}h1{grid-column:2;font-size:clamp(1.375rem,3.5vw,2.125rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere}.title p{grid-column:2;color:var(--soft)}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.25rem;padding:0 .875rem;background:var(--page);border:1px solid var(--edge);font-size:.75rem;font-weight:700;text-decoration:none}.export{background:var(--panel);border-color:var(--soft)}.mode{justify-content:center;width:2.25rem;padding:0}.repository:hover,.export:hover,.filter:hover,.mode:hover{border-color:var(--accent-ink);color:var(--accent-ink)}.finder{padding:.875rem var(--pad);border-bottom:1px solid var(--edge)}.search{flex:1 1 14rem;min-width:0;max-width:26rem;height:2.25rem;padding:0 .75rem;background:var(--page);border:1px solid var(--edge);border-radius:0}.search::placeholder{color:var(--soft)}.filter{color:var(--soft)}.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.count{margin-left:auto;padding-left:1rem;border-left:1px solid var(--edge);font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}summary{padding:.75rem var(--pad);border-bottom:1px solid var(--edge);color:var(--soft);font-size:.75rem;font-weight:700;cursor:pointer}nav{padding:.625rem calc(var(--pad) - .5rem);border-bottom:1px solid var(--edge)}nav a{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.5rem;padding:.4375rem .5rem;border-left:2px solid transparent;font-size:.75rem;font-weight:700;text-decoration:none}nav a:before{content:attr(data-code);color:var(--soft)}nav .number{color:var(--soft);font-variant-numeric:tabular-nums}nav a:hover,nav a[aria-current]{background:var(--panel);border-left-color:var(--accent-ink);color:var(--accent-ink)}main{display:grid;align-content:start;gap:1.5rem;min-width:0;padding:var(--pad)}.sheet{--inset: clamp(.75rem, 1.5vw, 1.25rem);min-width:0;background:var(--page);border:1px solid var(--edge)}h2{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;padding:.75rem var(--inset);background:repeating-linear-gradient(135deg,transparent 0 .4375rem,var(--line) .4375rem .5rem) var(--panel);border-bottom:1px solid var(--edge);font-size:1.0625rem;font-weight:800;line-height:1.25}h2:before{content:attr(data-number);display:grid;place-items:center;flex:none;width:2rem;height:2rem;background:var(--page);border:1px solid var(--soft);border-radius:50%;color:var(--soft);font-size:.75rem;letter-spacing:0}.label{flex:0 1 auto;min-width:0;padding:.25rem .75rem;background:var(--page);border:1px solid var(--edge);overflow-wrap:anywhere}.label:before{content:attr(data-code) " // ";color:var(--soft)}.dimension{display:flex;align-items:center;flex:0 1 17rem;min-width:10rem;height:1.75rem;margin-left:auto;padding:0 .375rem;background:linear-gradient(var(--edge),var(--edge)) center / calc(100% - 1.25rem) 1px no-repeat,var(--page);border:1px solid var(--edge);color:var(--soft);font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}.dimension:before,.dimension:after{content:"";border-block:.1875rem solid transparent}.dimension:before{margin-right:auto;border-right:.4375rem solid var(--edge)}.dimension:after{margin-left:auto;border-left:.4375rem solid var(--edge)}.value{padding:0 .625rem;background:var(--page);white-space:nowrap}.sheet section{border-top:1px solid var(--edge)}.sheet>h2+section{border-top:0}h3{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.3125rem var(--inset);background:var(--panel);border-bottom:1px solid var(--line);color:var(--soft);font-size:.75rem;font-weight:700}h3 [data-code]:before{content:"Detail " attr(data-code) " // "}h3 .number{flex:none;font-variant-numeric:tabular-nums}h3 .number:before{content:"Qty "}.links li{display:grid;gap:.25rem 1.5rem;padding:.625rem var(--inset);border-bottom:1px solid var(--line)}.links li:last-child{border-bottom:0}.links li:hover{background:var(--panel)}.cover{font-size:.875rem;font-weight:700;text-decoration:none}li:hover .cover{color:var(--accent-ink)}.host{color:var(--soft);font-size:.75rem;letter-spacing:.04em}.markers{display:flex;flex-wrap:wrap;align-content:start;gap:.25rem}.marker{padding:.0625rem .5rem;border:1px solid var(--line);color:var(--soft);font-size:.75rem;white-space:nowrap}.empty{padding:3rem var(--pad);border:1px dashed var(--edge);font-weight:700;text-align:center}.empty button{margin-top:1rem;padding:.625rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;font-size:.75rem;font-weight:700;letter-spacing:inherit;text-transform:inherit}.block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-self:end;width:min(100%,26rem);background:var(--page);border:1px solid var(--edge);font-size:.75rem;font-weight:700;line-height:1.35}.block p{padding:.375rem .625rem;border-left:1px solid var(--edge);overflow-wrap:anywhere}.block p:nth-child(-n+2){border-left:0}.block .wide{grid-column:1 / -1;border-bottom:1px solid var(--edge)}.block span{display:block;color:var(--soft);font-weight:400}@media(min-width:48rem){.links li{grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto}.markers{justify-content:flex-end;max-width:19rem}}@media(min-width:60rem){.layout:has(>details){display:grid;grid-template-columns:17rem minmax(0,1fr)}details{border-right:1px solid var(--edge)}summary{list-style:none;pointer-events:none}summary::-webkit-details-marker{display:none}nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;border-bottom:0}details,details::details-content{height:100%}}';
+
+// src/themes/blueprint.ts
+init_parts();
+var number2 = (index2) => String(index2 + 1).padStart(2, "0");
+var sheet = (index2) => `A-${number2(index2)}`;
+var row3 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="name">${link3(item, "cover")}<p class="host">${item.host}</p></div><p class="text">${description(item)}</p>${markerList(item)}</li>`;
+var list6 = (group, site, code4) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row3(item, site))}</ul>`}${group.children.map((child, index2) => {
+  const detail = `${code4}.${index2 + 1}`;
+  return html8`<section id="${child.id}" data-group><h3><span data-code="${detail}">${child.title}</span> <span class="number" data-group-count>${child.count}</span></h3>${list6(child, site, detail)}</section>`;
+})}`;
+var ENGINEERING = word(
+  "electronics|hardware|pcbs?|kicad|circuits?|fpgas?|arduino|raspberry pi|esp32|esp8266|cad|3d[ -]print(?:ing|ers?)|mechanical|mechatronics|(?:civil|structural|electrical) engineering|(?<!weekly )robotics?|drones?|(?<!composable )architecture|system design"
+);
+var blueprint = {
+  name: "blueprint",
+  description: "A technical drawing, with a numbered sheet for each section",
+  uses: ["tools", "visual"],
+  suits: [
+    {
+      by: "subject",
+      score: 82,
+      when: (list18) => ENGINEERING.test(list18.title) && !hasPapers(list18),
+      reason: "It is about things to build, and this one is a technical drawing"
+    }
+  ],
+  defaults: {
+    color: "#f59e0b",
+    font: "jetbrains-mono",
+    mode: "dark",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  surfaces: { light: "#f3f7fb", dark: "#071a33" },
+  css: blueprint_default,
+  // The numbers of the sheets are drawn by the styles, so that titles stay clean
+  render: (site) => html8`<div class="drawing">
+<header>
+<div class="title"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="tools">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</header>
+<div class="tools finder" data-js>${searchField()}${markerFilters(site)}${count(site)}</div>
+<div class="layout">
+${isGrouped(site) && html8`<details open data-folded><summary>Sheet index</summary><nav aria-label="Sections"><ul>${site.groups.map(
+    (group, index2) => html8`<li><a href="#${group.id}" data-nav data-code="${sheet(index2)}"><span>${group.title}</span> <span class="number">${group.count}</span></a></li>`
+  )}</ul></nav></details>`}
+<main>
+${site.groups.map(
+    (group, index2) => html8`<section class="sheet" id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number2(index2)}"><span class="label" data-code="${sheet(index2)}">${group.title}</span> <span class="dimension"><span class="value"><span data-group-count>${group.count}</span> links</span></span></h2>`}${list6(group, site, sheet(index2))}</section>`
+  )}
+${empty3}
+<div class="block" aria-hidden="true"><p class="wide"><span>Project</span> ${site.title}</p><p><span>Sheets</span> ${number2(site.groups.length - 1)}</p><p><span>Links</span> ${site.items.length}</p><p><span>Scale</span> 1:1</p></div>
+</main>
+</div>
+</div>`
+};
+
 // src/themes/board.ts
 init_html();
 
@@ -38064,9 +38126,9 @@ var board_default = ":root{--radius: .75rem;--page: light-dark(#eef3f9, #10151d)
 
 // src/themes/board.ts
 init_parts();
-var row3 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
-var list6 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row3(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list6(child, site)}</section>`
+var row4 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
+var list7 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row4(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list7(child, site)}</section>`
 )}`;
 var board = {
   name: "board",
@@ -38076,7 +38138,7 @@ var board = {
     {
       by: "shape",
       score: 80,
-      when: (list16) => list16.top >= 3 && list16.top <= 6 && list16.links <= 100 && !isMostlyNested(list16),
+      when: (list18) => list18.top >= 3 && list18.top <= 6 && list18.links <= 100 && !isMostlyNested(list18),
       reason: ({ top }) => `Its ${top} sections fit side by side, as columns`
     }
   ],
@@ -38097,7 +38159,7 @@ var board = {
 </header>
 <main>
 ${site.groups.map(
-    (group, index2) => html8`<section class="column" id="${group.id}" data-group style="${hue(index2)}">${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}<div class="cards">${list6(group, site)}</div></section>`
+    (group, index2) => html8`<section class="column" id="${group.id}" data-group style="${hue(index2)}">${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}<div class="cards">${list7(group, site)}</div></section>`
   )}
 ${empty3}
 </main>
@@ -38292,7 +38354,7 @@ var columns_default = ":root{--radius: .625rem;--page: light-dark(#ffffff, #1e1e
 
 // src/themes/columns.ts
 init_parts();
-var row4 = (item, site) => html8`<li ${itemAttributes(item, site)}>
+var row5 = (item, site) => html8`<li ${itemAttributes(item, site)}>
 ${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
 <div class="detail" data-detail>
 <p class="detail-name">${item.title}</p>
@@ -38303,8 +38365,8 @@ ${markerList(item)}
 <a class="visit" href="${item.url}" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span></a>
 </div>
 </li>`;
-var list7 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row4(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list7(child, site)}</section>`
+var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row5(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list8(child, site)}</section>`
 )}`;
 var columns = {
   name: "columns",
@@ -38343,7 +38405,7 @@ var columns = {
 ${isGrouped(site) && html8`<nav aria-label="Sections">${sheetMenu(site.groups)}</nav>`}
 <main>
 ${site.groups.map(
-    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list7(group, site)}</section>`
+    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list8(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -38373,9 +38435,9 @@ function sizeOf(groups, index2) {
     Math.max(4, share === 6 ? own11 > other.count ? 7 : 5 : share)
   );
 }
-var row5 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div>${item.descriptionHtml && html8`<p class="text">${description(item)}</p>`}</li>`;
-var list8 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="strip">${group.items.map((item) => row5(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list8(child, site)}</section>`
+var row6 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div>${item.descriptionHtml && html8`<p class="text">${description(item)}</p>`}</li>`;
+var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="strip">${group.items.map((item) => row6(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list9(child, site)}</section>`
 )}`;
 var FUNNY = word(
   "comics?|manga|anime|cartoons?|memes?|funny|funniest|hilarious|jokes?|humou?r|superhero(?:es)?|weird|useless"
@@ -38410,7 +38472,7 @@ var comic = {
 <div class="panel tools" data-js>${searchField()}${markerFilters(site)}${count(site)}</div>
 <main>
 ${site.groups.map(
-    (group, index2) => html8`<section class="panel ink-${index2 % INKS}" style="--size:${sizeOf(site.groups, index2)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list8(group, site)}</section>`
+    (group, index2) => html8`<section class="panel ink-${index2 % INKS}" style="--size:${sizeOf(site.groups, index2)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list9(group, site)}</section>`
   )}
 ${empty3}
 </main>`
@@ -38425,9 +38487,9 @@ var desktop_default = ':root{--radius: 0;--desk: light-dark(#008080, #0c2f33);--
 // src/themes/desktop.ts
 init_parts();
 var folder = html8`<svg viewBox="0 0 32 26" width="32" height="26" aria-hidden="true"><path d="M1 4h11l3 3h16v18H1z" fill="#ffcf33" stroke="#000"/><path d="M2 9h28" stroke="#fff3c0"/></svg>`;
-var row6 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
-var list9 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row6(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list9(child, site)}</section>`
+var row7 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
+var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row7(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list10(child, site)}</section>`
 )}`;
 var COMPUTERS = word(
   "windows|mac ?os|mac|retro\\w*|vintage|nostalgi\\w*|ms-?dos|amiga|commodore|desktops?|operating systems?|electron"
@@ -38461,7 +38523,7 @@ ${isGrouped(site) && html8`<nav aria-label="Sections">${sheetMenu(site.groups, f
 <div class="menu">${site.description && html8`<p>${site.description}</p>`}${repositoryLink(site)}${exportButton}</div>
 <main>
 ${site.groups.map(
-    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list9(group, site)}</section>`
+    (group) => html8`<section id="${group.id}" data-group data-sheet>${isGrouped(site) && html8`<h2>${group.title}</h2>`}${list10(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -40960,7 +41022,7 @@ var HOUSES = [
 var houses = raw2(
   `<svg hidden>${HOUSES.map(
     (rows, index2) => `<symbol id="house-${index2}" viewBox="0 0 16 14">${rows.flatMap(
-      (row14, y) => [...row14.matchAll(/([a-z])\1*/gi)].map(
+      (row15, y) => [...row15.matchAll(/([a-z])\1*/gi)].map(
         ({ 0: run, index: x }) => `<rect class="h${PARTS.indexOf(run[0] ?? "")}" x="${x}" y="${y}" width="${run.length}" height="1"/>`
       )
     ).join("")}</symbol>`
@@ -41080,7 +41142,7 @@ function settle(groups, title, previous3) {
   });
   return homes;
 }
-var number2 = (value2) => String(value2).padStart(3, "0");
+var number3 = (value2) => String(value2).padStart(3, "0");
 var platform = (() => {
   const [width2, height] = [88, 18];
   const rows = (inset, top, tall) => Array.from({ length: tall }, (_, y) => {
@@ -41165,7 +41227,7 @@ var dex = {
     const total = numbers.size;
     const card5 = (item, group) => {
       const creature = homes.get(item.id);
-      const id = number2(numbers.get(item.id) ?? 0);
+      const id = number3(numbers.get(item.id) ?? 0);
       return html8`<li ${itemAttributes(item, site)} data-creature="${creature.slug}">
 ${sprite(creature)}
 <span class="id">${id}</span>
@@ -41184,7 +41246,7 @@ ${platform}${sprite(creature, "sprite big")}<span class="sparkles" aria-hidden="
     const box = (group, index2) => {
       const items = siteItems(group);
       const [first2, last2] = [items[0], items.at(-1)].map(
-        (item) => number2(numbers.get(item?.id ?? "") ?? 0)
+        (item) => number3(numbers.get(item?.id ?? "") ?? 0)
       );
       const [previous3, next] = [site.groups[index2 - 1], site.groups[index2 + 1]];
       return html8`<section id="${group.id}" class="box ${habitatOf(index2)}" data-group>
@@ -41253,11 +41315,11 @@ function symbolOf(name) {
   const [one3 = "", two = ""] = first2;
   return one3.toUpperCase() + (second?.[0] ?? two).toLowerCase();
 }
-var tile = (item, number4) => html8`<span class="symbol" aria-hidden="true" data-symbol="${symbolOf(item.title)}" data-number="${number4}"></span>`;
-var row7 = (item, number4, site) => html8`<li ${itemAttributes(item, site)} style="${hue(item.sections[0]?.index ?? 0)}">
-${tile(item, number4)}${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
+var tile = (item, number5) => html8`<span class="symbol" aria-hidden="true" data-symbol="${symbolOf(item.title)}" data-number="${number5}"></span>`;
+var row8 = (item, number5, site) => html8`<li ${itemAttributes(item, site)} style="${hue(item.sections[0]?.index ?? 0)}">
+${tile(item, number5)}${link3(item, "cover")}<span class="symbols" aria-hidden="true">${item.markers.map(({ symbol }) => symbol).join(" ")}</span>
 <div class="detail" data-detail>
-<div class="sample" style="${hue(item.sections[0]?.index ?? 0)}">${tile(item, number4)}</div>
+<div class="sample" style="${hue(item.sections[0]?.index ?? 0)}">${tile(item, number5)}</div>
 <p class="detail-name">${item.title}</p>
 <p class="path">${item.sections.map(({ title }) => title).join(" / ")}</p>
 <p class="text">${description(item)}</p>
@@ -41265,7 +41327,7 @@ ${markerList(item)}
 <div class="end"><span class="host">${item.host}</span><a class="visit" href="${item.url}" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span></a></div>
 </div>
 </li>`;
-var block = (group, numbers, site) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul>${group.items.map((item) => row7(item, numbers.get(item.id) ?? 0, site))}</ul></section>`;
+var block = (group, numbers, site) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.path}</h2>`}<ul>${group.items.map((item) => row8(item, numbers.get(item.id) ?? 0, site))}</ul></section>`;
 var SCIENCE = word(
   "chemi\\w+|physics|biolog\\w+|bioinformatics|neuro\\w+|genom\\w+|astro\\w+|geo(?:logy|physics|science)|(?<!(?:data|computer|social)[ -])sciences?|math\\w*|(?<!post-)quantum|materials science|drug discovery"
 );
@@ -41383,12 +41445,12 @@ var minimal_default = ':root{--radius: 0;--page: light-dark(#ffffff, #121212);--
 
 // src/themes/minimal.ts
 init_parts();
-var row8 = (item, site) => {
+var row9 = (item, site) => {
   const text8 = description(item);
   return html8`<li ${itemAttributes(item, site)}>${link3(item, "link")}${text8 && html8` — <span class="text">${text8}</span>`} ${markerList(item)}</li>`;
 };
-var list10 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row8(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list10(child, site)}</section>`
+var list11 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row9(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list11(child, site)}</section>`
 )}`;
 var minimal = {
   name: "minimal",
@@ -41427,7 +41489,7 @@ ${searchField("Search\u2026")}
 </header>
 <main>
 ${site.groups.map(
-    (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} (<span data-group-count>${group.count}</span>)</h2>`}${list10(group, site)}</section>`
+    (group) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} (<span data-group-count>${group.count}</span>)</h2>`}${list11(group, site)}</section>`
   )}
 ${empty3}
 </main>`
@@ -41446,9 +41508,9 @@ var moodboard_default2 = ':root{--ink: light-dark(#1a1a1a, #edebe6);--soft: ligh
 init_parts();
 var PICTURE_SIZES = ["medium", "small", "large"];
 var TOGETHER = 4;
-var inParts = (list16, size2) => Array.from(
-  { length: Math.ceil(list16.length / size2) },
-  (_, index2) => list16.slice(index2 * size2, (index2 + 1) * size2)
+var inParts = (list18, size2) => Array.from(
+  { length: Math.ceil(list18.length / size2) },
+  (_, index2) => list18.slice(index2 * size2, (index2 + 1) * size2)
 );
 function letterSize(title) {
   const longest = Math.max(...title.split(/\s+/).map((word2) => word2.length));
@@ -41564,9 +41626,9 @@ var newspaper_default = ':root{--radius: 0;--page: light-dark(#f6f3ea, #181715);
 
 // src/themes/newspaper.ts
 init_parts();
-var row9 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div><p class="text">${description(item)}</p></li>`;
-var list11 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="news">${group.items.map((item) => row9(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list11(child, site)}</section>`
+var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}><div class="top">${link3(item, "cover")}${markerList(item)}</div><p class="text">${description(item)}</p></li>`;
+var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="news">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
 )}`;
 var widthOf = (group, site) => !isGrouped(site) || group.count > 14 ? 3 : group.count > 6 ? 2 : 1;
 var READING = word(
@@ -41605,7 +41667,7 @@ ${isGrouped(site) && site.groups.length > 1 && html8`<nav aria-label="Sections">
   )}</ul></nav>`}
 <main>
 ${site.groups.map(
-    (group) => html8`<section class="story wide-${widthOf(group, site)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list11(group, site)}</section>`
+    (group) => html8`<section class="story wide-${widthOf(group, site)}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list12(group, site)}</section>`
   )}
 ${empty3}
 </main>`
@@ -42076,7 +42138,7 @@ var roadmap = {
     {
       by: "subject",
       score: 87,
-      when: (list16) => isAboutLearning(list16) && list16.nested >= 3,
+      when: (list18) => isAboutLearning(list18) && list18.nested >= 3,
       reason: ({ nested }) => `It is about learning, and its ${nested} subsections become a diagram`
     },
     {
@@ -42104,13 +42166,13 @@ var roadmap = {
   surfaces: { light: "#ffffff", dark: "#12294f" },
   css: roadmap_default2,
   render: (site) => {
-    const row14 = (item, isExtra) => html8`<li ${itemAttributes(item, site)}${isExtra && raw2(" data-extra")}>
+    const row15 = (item, isExtra) => html8`<li ${itemAttributes(item, site)}${isExtra && raw2(" data-extra")}>
 <button type="button" class="mark" data-done-toggle data-js aria-pressed="false" aria-label="${item.title}: done" title="Mark as done"></button>
 <div class="row">${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</div>
 </li>`;
     const box = (branch) => html8`<div class="branch" data-group data-branch><div class="box">
 ${branch.title && html8`<h3>${branch.title} <span>${branch.items.length}</span></h3>`}
-<ul>${branch.items.map((item, index2) => row14(item, isLong(branch) && index2 >= MAX_ROWS))}</ul>
+<ul>${branch.items.map((item, index2) => row15(item, isLong(branch) && index2 >= MAX_ROWS))}</ul>
 ${isLong(branch) && html8`<button type="button" class="more" data-more data-js aria-expanded="false" data-label="+ ${branch.items.length - MAX_ROWS} more"></button>`}
 </div></div>`;
     return html8`<header>
@@ -42291,6 +42353,65 @@ ${repositoryLink(site)}
 </main>
 </div>
 <script>${raw2(search_default)}</script>`;
+  }
+};
+
+// src/themes/stamps.ts
+init_html();
+init_parts();
+
+// raw:src/themes/stamps.css?raw
+var stamps_default = ':root{--radius: 0;--page: light-dark(#f7f1e3, #171513);--card: light-dark(#fffdf8, #211e1a);--ink: light-dark(#221d16, #f1eadb);--soft: light-dark(#5e554a, #b9b0a0);--line: light-dark(#d8cdb6, #3a352e);--edge: light-dark(#a99c80, #5d5545);--guide: light-dark(rgb(120 100 60 / .1), rgb(240 225 190 / .05));--paper: light-dark(#fffdf8, #ebe3d2);--print: #221d16;--side: clamp(1rem, 3.5vw, 3rem);scroll-padding-top:1.5rem}body{max-width:92rem;margin:0 auto;padding:1.5rem var(--side) 5rem;background:linear-gradient(var(--guide) 1px,transparent 1px) 0 0 / 1.5rem 1.5rem,linear-gradient(90deg,var(--guide) 1px,transparent 1px) 0 0 / 1.5rem 1.5rem,var(--page);color:var(--ink);font-size:.9375rem;line-height:1.45}header,.actions,.tools,.filters,nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}header{justify-content:space-between;gap:1rem 2rem;padding:1.75rem clamp(1.25rem,3vw,2.25rem);background:var(--card);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-.5rem}h1,h2,h3,nav a,.cover{font-family:var(--display)}h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:900;line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}.title p{margin-top:.375rem;color:var(--soft)}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.5rem;padding:0 .875rem;background:none;border:1px solid var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}.repository{padding:0 .5rem;border-color:transparent;text-decoration:underline;text-underline-offset:.2em}.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.mode{justify-content:center;width:2.5rem;padding:0}.tools{padding:1.25rem 0;border-bottom:1px solid var(--line)}.search{flex:1 1 14rem;min-width:0;max-width:22rem;height:2.5rem;padding:0 .875rem;background:var(--card);border:1px solid var(--edge);border-radius:0}.search::placeholder{color:var(--soft)}.filter{min-height:2rem;background:var(--card);border-color:var(--edge);border-radius:62rem;font-size:.8125rem;font-weight:500}.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.count{margin-left:auto;color:var(--soft);font-size:.8125rem;font-variant-numeric:tabular-nums}.ink-0{--stamp: #9b2c1f;--tone: light-dark(#9b2c1f, #e89380)}.ink-1{--stamp: #23583f;--tone: light-dark(#23583f, #82c7a5)}.ink-2{--stamp: #1f3a6b;--tone: light-dark(#1f3a6b, #93b2e8)}.ink-3{--stamp: #80530a;--tone: light-dark(#80530a, #deb365)}.ink-4{--stamp: #5d2a57;--tone: light-dark(#5d2a57, #cf9bc7)}nav{padding-top:1rem}nav ul{gap:.25rem 1.5rem}nav a{display:inline-flex;align-items:baseline;gap:.375rem;color:var(--tone);font-size:1.0625rem;font-weight:700;text-decoration:none}nav a:before{content:"";align-self:center;width:.5rem;height:.5rem;background:currentColor;border-radius:50%}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}.number{flex:none;color:var(--soft);font-family:var(--font);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}nav .number:before{content:"("}nav .number:after{content:")"}main .number:before{content:"Stamps "}.page{margin-top:3rem}h2,h3{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;color:var(--tone);overflow-wrap:anywhere}h2{padding-bottom:.5rem;border-bottom:3px double var(--tone);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;line-height:1.15}h3{margin-top:1.75rem;font-size:1.1875rem;font-weight:700}.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.75rem),1fr));gap:1.5rem 1rem;margin-top:1.5rem}.stamp{display:flex;filter:drop-shadow(0 1px 1.5px rgb(40 30 10 / .3));transition:transform .15s}.stamp:hover,.stamp:focus-within{z-index:1;filter:drop-shadow(0 .375rem .5rem rgb(40 30 10 / .32));transform:translateY(-.1875rem) rotate(-.6deg)}.paper{--hole: .25rem;--pitch: .75rem;display:flex;flex:1;min-width:0;padding:.5625rem;background:var(--paper);mask:linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat,radial-gradient(circle,#0000 calc(var(--hole) - .5px),#000 var(--hole)) calc(var(--pitch) / -2) calc(var(--pitch) / -2) / var(--pitch) var(--pitch) round}.face{display:flex;flex:1;flex-direction:column;min-width:0;padding:.75rem .875rem .625rem;background:color-mix(in srgb,var(--stamp) 7%,var(--paper));border:1.5px solid var(--stamp);color:var(--print)}.face>:nth-last-child(2){margin-bottom:.875rem}.host{padding-right:1.5rem;overflow:hidden;color:var(--stamp);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}.cover{margin-top:.5rem;color:var(--stamp);font-size:1.25rem;font-weight:800;line-height:1.15;text-decoration:none}.stamp:hover .cover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em}.text{margin-top:.3125rem;font-size:.8125rem;line-height:1.4}.foot{display:flex;align-items:baseline;gap:.5rem;margin-top:auto;padding-top:.5rem;border-top:1px solid color-mix(in srgb,var(--stamp) 25%,transparent);font-size:.75rem}.markers{display:flex;flex-wrap:wrap;gap:0 .5rem;color:#4f473c}.serial{flex:none;margin-left:auto;color:var(--stamp);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}.postmark{position:absolute;top:-.75rem;right:-.5rem;display:grid;place-items:center;width:2.5rem;height:2.5rem;background:var(--paper);border:2px dashed var(--stamp);border-radius:50%;box-shadow:inset 0 0 0 .1875rem var(--paper),inset 0 0 0 calc(.1875rem + 1px) var(--stamp);color:var(--stamp);font-size:1rem;font-weight:700;line-height:1;pointer-events:none;transform:rotate(-8deg)}.empty{padding:4rem 0;font-family:var(--display);font-size:1.375rem;font-weight:700;text-align:center}.empty button{display:block;margin:1rem auto 0;padding:.625rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;font-family:var(--font);font-size:.875rem;font-weight:600}';
+
+// src/themes/stamps.ts
+var INKS2 = 5;
+var serial = (position3 = 0) => `N\xBA ${String(position3).padStart(3, "0")}`;
+var stamp = (item, site, numbers) => html8`<li class="stamp" ${itemAttributes(item, site)}><div class="paper"><div class="face"><p class="host">${item.host}</p>${link3(item, "cover")}${item.descriptionHtml && html8`<p class="text">${description(item)}</p>`}<div class="foot">${markerList(item)}<span class="serial" aria-hidden="true">${serial(numbers.get(item.id))}</span></div></div></div>${item.markers[0] && html8`<span class="postmark" aria-hidden="true">${item.markers[0].symbol}</span>`}</li>`;
+var list13 = (group, site, numbers) => html8`${group.items.length > 0 && html8`<ul class="album">${group.items.map((item) => stamp(item, site, numbers))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title} <span class="number" data-group-count>${child.count}</span></h3>${list13(child, site, numbers)}</section>`
+)}`;
+var MAIL = word(
+  "e-?mails?|mail|postal|stamps?|travel|travell?ing|museums?|history|geography|countries|digital nomads?"
+);
+var stamps = {
+  name: "stamps",
+  description: "A stamp album, with a perforated stamp for each link",
+  uses: ["fun", "visual"],
+  suits: [
+    {
+      by: "subject",
+      score: 80,
+      when: ({ title, links: links3 }) => MAIL.test(title) && links3 <= 300,
+      reason: "It is about mail, places or history, and each link becomes a stamp"
+    }
+  ],
+  defaults: {
+    color: "#9b2c1f",
+    font: "inter",
+    mode: "light",
+    groupBy: "section",
+    sortBy: "original"
+  },
+  extras: {},
+  surfaces: { light: "#f7f1e3", dark: "#171513" },
+  display: "playfair-display",
+  css: stamps_default,
+  render: (site) => {
+    const numbers = new Map(site.items.map(({ id }, index2) => [id, index2 + 1]));
+    return html8`<header>
+<div class="title"><h1>${site.title}</h1>${site.description && html8`<p>${site.description}</p>`}</div>
+<div class="actions">${repositoryLink(site)}${exportButton}${modeToggle}</div>
+</header>
+<div class="tools" data-js>${searchField()}${markerFilters(site)}${count(site)}</div>
+${isGrouped(site) && site.groups.length > 1 && html8`<nav aria-label="Sections"><ul>${site.groups.map(
+      (group, index2) => html8`<li class="ink-${index2 % INKS2}"><a href="#${group.id}" data-nav>${group.title} <span class="number">${group.count}</span></a></li>`
+    )}</ul></nav>`}
+<main>
+${site.groups.map(
+      (group, index2) => html8`<section class="page ink-${index2 % INKS2}" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}${list13(group, site, numbers)}</section>`
+    )}
+${empty3}
+</main>`;
   }
 };
 
@@ -42611,8 +42732,8 @@ var swatch = {
   render: (site, { palette, color: color2 }) => {
     const { swatches, sections } = paint(site, palette, color2);
     const samples = (items) => items.length > 0 && html8`<ul class="samples" style="--columns:${columnsFor(items.length)}">${items.map((item) => card3(item, swatches.get(item.id), site))}</ul>`;
-    const list16 = (group) => html8`${samples(group.items)}${group.children.map(
-      (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list16(child)}</section>`
+    const list18 = (group) => html8`${samples(group.items)}${group.children.map(
+      (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list18(child)}</section>`
     )}`;
     return html8`<header>
 <div class="bar"><div class="intro"><h1>${site.title}</h1>${count(site)}${site.description && html8`<p>${site.description}</p>`}</div><div class="tools">${searchField()}${repositoryLink(site)}${exportButton}${modeToggle}</div></div>
@@ -42623,7 +42744,7 @@ ${markerFilters(site)}
 </header>
 <main>
 ${site.groups.map(
-      (group) => html8`<section class="scale" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}<div class="rack">${list16(group)}</div></section>`
+      (group) => html8`<section class="scale" id="${group.id}" data-group>${isGrouped(site) && html8`<h2>${group.title} <span class="number" data-group-count>${group.count}</span></h2>`}<div class="rack">${list18(group)}</div></section>`
     )}
 ${empty3}
 </main>`;
@@ -42638,10 +42759,10 @@ init_parts();
 var swiss_default = ":root{--radius: 0;--page: light-dark(#ffffff, #111111);--ink: light-dark(#0a0a0a, #f5f5f5);--soft: light-dark(#555555, #b0b0b0);--line: light-dark(#d4d4d4, #3a3a3a);--side: clamp(1.25rem, 3.5vw, 3rem);scroll-padding-top:1.5rem}body{max-width:100rem;margin:0 auto;padding:1.75rem var(--side) 6rem;background:var(--page);color:var(--ink);font-size:.9375rem;line-height:1.4}header{display:grid;gap:1.25rem 3rem;padding-bottom:1.5rem;border-bottom:3px solid}h1{font-size:clamp(2.5rem,7vw,6rem);font-weight:900;font-stretch:110%;line-height:.9;letter-spacing:-.045em;overflow-wrap:anywhere;text-transform:uppercase;text-wrap:balance}.intro p{font-size:1.25rem;font-weight:700;line-height:1.25}.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem}.intro .tools{margin-top:1rem}.repository,.export,.filter,.mode{display:inline-flex;align-items:center;gap:.375em;min-height:2.25rem;padding:0 .75rem;background:none;border:1.5px solid var(--ink);font-size:.8125rem;font-weight:700;text-decoration:none}.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.mode{justify-content:center;width:2.25rem;padding:0}.finder{gap:.75rem 1.5rem;padding:1.25rem 0}.search{flex:1 1 14rem;height:2.5rem;padding:0;background:none;border:0;border-bottom:1.5px solid;border-radius:0;font-size:1rem}.search::placeholder{color:var(--soft)}.filter{border-color:var(--line)}.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}.count{font-weight:700;font-variant-numeric:tabular-nums}summary{padding:.75rem 0;border-top:1.5px solid;font-weight:700;cursor:pointer}nav li{border-bottom:1px solid var(--line)}nav a{display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:baseline;padding:.4375rem 0;font-weight:600;text-decoration:none}nav a:before{content:attr(data-number);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}nav a:hover,nav a[aria-current]{color:var(--accent-ink)}main section{margin-top:3.5rem}main>section:first-child{margin-top:0}h2{display:flex;align-items:baseline;gap:.75rem;padding-bottom:.625rem;border-bottom:1.5px solid var(--accent-ink);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:900;line-height:1;letter-spacing:-.03em;text-transform:uppercase}h2:before{content:attr(data-number);color:var(--accent-ink);font-size:1.4em;font-variant-numeric:tabular-nums}main section section{margin-top:2rem}h3{padding-bottom:.5rem;border-bottom:1px solid;font-size:1.0625rem;font-weight:800}.links li{display:grid;gap:.125rem 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--line)}.cover{font-size:1rem;font-weight:750;text-decoration:none}li:hover .cover{color:var(--accent-ink)}.text{color:var(--soft)}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem;font-size:.8125rem;font-weight:600}.empty{padding:3rem 0;font-size:1.25rem;font-weight:700}.empty button{margin-top:1rem;padding:.625rem 1.25rem;background:var(--accent);color:var(--on-accent);border:0;font-size:.9375rem;font-weight:700}@media(min-width:48rem){header{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}.links li{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(6rem,auto)}.markers{grid-column:3;justify-content:flex-end;max-width:11rem}}@media(min-width:60rem){.layout:has(>details){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:3rem;margin-top:1rem}summary{display:none}nav{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;border-top:1.5px solid}details,details::details-content{height:100%}}";
 
 // src/themes/swiss.ts
-var number3 = (index2) => String(index2 + 1).padStart(2, "0");
-var row10 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</li>`;
-var list12 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row10(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list12(child, site)}</section>`
+var number4 = (index2) => String(index2 + 1).padStart(2, "0");
+var row11 = (item, site) => html8`<li ${itemAttributes(item, site)}>${link3(item, "cover")}<p class="text">${description(item)}</p>${markerList(item)}</li>`;
+var list14 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row11(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list14(child, site)}</section>`
 )}`;
 var DESIGN = word(
   "(?<!(?:system|software|sliced|driven|level|game|hardware|chip|asic|api|database|material)[ -])design(?! patterns?)|designers?|typography|fonts?|icons?|logos?|illustrations?|ux|ui|svg|css"
@@ -42675,11 +42796,11 @@ var swiss = {
 <div class="tools finder" data-js>${searchField("Search\u2026")}${markerFilters(site)}${count(site)}</div>
 <div class="layout">
 ${isGrouped(site) && html8`<details open data-folded><summary>Sections</summary><nav aria-label="Sections"><ul>${site.groups.map(
-    (group, index2) => html8`<li><a href="#${group.id}" data-nav data-number="${number3(index2)}"><span>${group.title} (${group.count})</span></a></li>`
+    (group, index2) => html8`<li><a href="#${group.id}" data-nav data-number="${number4(index2)}"><span>${group.title} (${group.count})</span></a></li>`
   )}</ul></nav></details>`}
 <main>
 ${site.groups.map(
-    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number3(index2)}">${group.title}</h2>`}${list12(group, site)}</section>`
+    (group, index2) => html8`<section id="${group.id}" data-group>${isGrouped(site) && html8`<h2 data-number="${number4(index2)}">${group.title}</h2>`}${list14(group, site)}</section>`
   )}
 ${empty3}
 </main>
@@ -42694,7 +42815,7 @@ init_parts();
 var table_default = ':root{--radius: .5rem;--page: light-dark(#ffffff, #111513);--raised: light-dark(#f4f7f6, #1a201d);--line: light-dark(#dbe3e0, #2c3531);--ink: light-dark(#17201d, #edf2f0);--soft: light-dark(#55625d, #a3b0ab)}body{background:var(--page);color:var(--ink);font-size:.875rem}header{display:grid;gap:1rem;padding:1.25rem}.title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem}h1{font-size:1.625rem;line-height:1.2;letter-spacing:-.025em}.title p{color:var(--soft);font-size:1rem}.tools,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.search{flex:0 1 20rem;height:2.25rem;padding:0 .75rem;background:var(--raised);border:1px solid var(--line);border-radius:.375rem}.search::placeholder{color:var(--soft)}.filter,.export,.mode{min-height:2.25rem;padding:0 .75rem;background:none;border:1px solid var(--line);border-radius:.375rem}.filter[aria-pressed=true],.export{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.export{font-weight:600}.mode{display:grid;place-items:center;width:2.25rem;padding:0}.count{margin-right:auto;color:var(--soft);font-variant-numeric:tabular-nums}.repository{padding:0 .5rem;color:var(--accent-ink);font-weight:600;text-underline-offset:.2em}table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}th,td{padding:.5625rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}th:first-child,td:first-child{padding-left:1.25rem}thead th{position:sticky;top:0;z-index:2;padding-block:0;background:var(--raised);border-top:1px solid var(--line)}th button{width:100%;padding:.5rem 0;background:none;border:0;font-size:.8125rem;font-weight:600;text-align:left}:root:not(.js) th button{pointer-events:none}.js th button:after{content:"\\2195";margin-left:.375rem;color:var(--soft);font-weight:400}.js th[aria-sort=ascending] button:after{content:"\\2191";color:var(--accent-ink)}.js th[aria-sort=descending] button:after{content:"\\2193";color:var(--accent-ink)}th.name{width:19%}th.section{width:17%}th.marker{width:12%}th.address{width:16%}tbody tr[data-item]:hover{background:var(--raised)}.link{font-weight:650;text-decoration:none}.link:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:.2em}td.description,td.address{color:var(--soft)}td.address{font-family:ui-monospace,monospace;font-size:.8125rem}td.section span{color:light-dark(oklch(.45 .13 var(--hue)),oklch(.82 .1 var(--hue)))}.markers{display:flex;flex-wrap:wrap;gap:0 .75rem}.heading td{padding:1.75rem 1.25rem .5rem}h2{font-size:1.0625rem;letter-spacing:-.01em}.number{margin-left:.375rem;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}.empty{padding:4rem 1.25rem;color:var(--soft)}.empty button{margin-top:.75rem;padding:.5rem 1rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:.375rem;font-weight:600}@media(max-width:60rem){.address{display:none}}@media(max-width:48rem){table,tbody{display:block}thead,td.section{display:none}.heading,.heading td{display:block}tr[data-item]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;padding:.75rem 1.25rem;border-bottom:1px solid var(--line)}tr[data-item] td{padding:0;border:0}tr[data-item] .description{grid-row:2;grid-column:1 / -1}.title{padding-right:3rem}.mode{position:absolute;top:1.25rem;right:1.25rem}.search{flex-basis:100%}}';
 
 // src/themes/table.ts
-var row11 = (item, site, withMarkers) => {
+var row12 = (item, site, withMarkers) => {
   const section2 = item.sections.at(-1);
   return html8`<tr ${itemAttributes(item, site)}>
 <td class="name">${link3(item, "link")}</td>
@@ -42758,7 +42879,7 @@ var table2 = {
       (title) => html8`<th scope="col" class="${title.toLowerCase()}"><button type="button" data-sort-column>${title}</button></th>`
     )}</tr></thead>
 ${flattenPaths(site.groups).map(
-      (group) => html8`<tbody id="${group.id}" data-group>${isGrouped(site) && html8`<tr class="heading"><td colspan="${columns2.length}"><h2>${group.path} <span class="number" data-group-count>${group.count}</span></h2></td></tr>`}${group.items.map((item) => row11(item, site, withMarkers))}</tbody>`
+      (group) => html8`<tbody id="${group.id}" data-group>${isGrouped(site) && html8`<tr class="heading"><td colspan="${columns2.length}"><h2>${group.path} <span class="number" data-group-count>${group.count}</span></h2></td></tr>`}${group.items.map((item) => row12(item, site, withMarkers))}</tbody>`
     )}
 </table>
 ${empty3}
@@ -42774,7 +42895,7 @@ init_parts();
 var terminal_default = ':root{--radius: 0px;--page: light-dark(#faf9f6, #0d0e10);--raised: light-dark(#f1efe9, #15171a);--line: light-dark(#d9d5ca, #2b2e33);--ink: light-dark(#1d1e20, #e8e6e1);--soft: light-dark(#5e5d58, #a09e98)}body{background:var(--page);color:var(--ink);font-size:.875rem}.window{max-width:84rem;margin:0 auto;padding:0 1.25rem 4rem}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;padding:1.25rem 0}h1{font-size:1.25rem;line-height:1.3}header p{flex:1 1 20rem;color:var(--soft)}.repository{color:var(--soft);text-underline-offset:.25em}.repository:hover{color:var(--accent-ink)}.mode{align-self:center;display:grid;place-items:center;width:2.25rem;height:2.25rem;background:none;border:1px solid var(--line)}.command{background:var(--raised);border:1px solid var(--line)}.command:focus-within{border-color:var(--accent)}.command label{display:flex;align-items:center;gap:.875rem;padding:0 1.125rem;border-bottom:1px solid var(--line)}.prompt{color:var(--accent-ink);font-size:1.25rem;font-weight:700}.search{flex:1;min-width:0;height:3.75rem;padding:0;background:none;border:0;outline:0;font-size:1.125rem;caret-color:var(--accent-ink)}.search::placeholder{color:var(--soft)}.keys{color:var(--soft);font-size:.75rem;white-space:nowrap}kbd{margin-left:.625rem;padding:.125rem .375rem;font:inherit;color:var(--ink);border:1px solid var(--line)}.options{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.625rem 1.125rem;font-size:.8125rem}.filters,.tabs{display:flex;flex-wrap:wrap;gap:.375rem}.filter,.export,.tabs button{min-height:2.125rem;padding:0 .75rem;background:none;border:1px solid var(--line);font-size:.8125rem}.filter:hover,.export:hover,.tabs button:hover{border-color:var(--soft)}.filter[aria-pressed=true],.tabs [aria-pressed=true]{border-color:var(--accent-ink);color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 12%,transparent)}.count{margin-left:auto;color:var(--soft)}.tabs{margin:.75rem 0}.panes{margin-top:.75rem;border:1px solid var(--line)}h2{padding:1.25rem 1.125rem .5rem;color:var(--accent-ink);font-size:.875rem}h2:before{content:attr(data-level) " "}main li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem 1rem;padding:.5625rem 1.125rem;border-left:2px solid transparent;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 2.5rem}main .cover{font-weight:500;text-decoration:none;outline-offset:-2px}.markers{display:flex;flex-wrap:wrap;gap:0 .875rem;color:var(--soft);font-size:.8125rem}.detail{flex-basis:100%}main .detail>:not(.text){display:none}.text{color:var(--soft);max-width:65ch}.empty{padding:2rem 1.125rem;color:var(--soft)}.empty button{margin-top:.75rem;padding:.5rem 1rem;background:none;border:1px solid var(--accent-ink);color:var(--accent-ink)}aside{display:none}@media(max-width:60rem){.keys{display:none}}@media(max-width:40rem){.search{font-size:1rem}.tabs{flex-wrap:nowrap;margin-inline:-1.25rem;padding-inline:1.25rem;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}}@media(min-width:60rem){.js .panes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.js main{border-right:1px solid var(--line)}.js main .detail{display:none}.js main [data-selected]{background:color-mix(in srgb,var(--accent) 12%,transparent);border-left-color:var(--accent)}.js main [data-selected] .cover{color:var(--accent-ink)}aside{position:sticky;top:0;display:grid;gap:1rem;padding:1.5rem}aside:empty{display:none}.path,.host{color:var(--soft);font-size:.8125rem}.name{font-size:1.375rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}aside .text{color:var(--ink);font-size:.9375rem;line-height:1.65}.open{justify-self:start;padding:.625rem 1rem;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}}';
 
 // src/themes/terminal.ts
-var row12 = (item, site) => html8`<li ${itemAttributes(item, site)}>
+var row13 = (item, site) => html8`<li ${itemAttributes(item, site)}>
 ${link3(item, "cover")}${markerList(item)}
 <div class="detail" data-detail>
 <p class="path">${item.sections.map(({ title }) => title).join(" / ")}</p>
@@ -42785,7 +42906,7 @@ ${markerList(item)}
 <a class="open" href="${item.url}" target="_blank" rel="noopener">Open link <span aria-hidden="true">↗</span></a>
 </div>
 </li>`;
-var list13 = (group, site) => html8`<section id="${group.id}" ${group.children.length === 0 && html8`data-group`}>${isGrouped(site) && html8`<h2 data-level="${"#".repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html8`<ul>${group.items.map((item) => row12(item, site))}</ul>`}</section>`;
+var list15 = (group, site) => html8`<section id="${group.id}" ${group.children.length === 0 && html8`data-group`}>${isGrouped(site) && html8`<h2 data-level="${"#".repeat(group.depth + 1)}">${group.title}</h2>`}${group.items.length > 0 && html8`<ul>${group.items.map((item) => row13(item, site))}</ul>`}</section>`;
 var TERMINAL = word(
   "terminals?|shell|bash|zsh|powershell|cli|command[- ]?line|tmux|n?vim\\d*|neovim|emacs|linux|unix|bsd|dotfiles|ric(?:es|ing)|termux|(?<!growth[ -])hacking|(?<!(?:growth|indie|for)[ -])hackers?(?![ -]news)|pentest\\w*|osint|malware|exploits?|exploitation|ctfs?|reversing|reverse engineering|red team\\w*|forensics?|sysadmin|git"
 );
@@ -42822,7 +42943,7 @@ ${site.sections.length > 1 && html8`<div class="tabs" role="group" aria-label="S
     ({ id, title, count: count2 }) => html8`<button type="button" data-section-filter value="${id}" aria-pressed="false">${title} ${count2}</button>`
   )}</div>`}
 <div class="panes">
-<main>${flatten(site.groups).map((group) => list13(group, site))}${empty3}</main>
+<main>${flatten(site.groups).map((group) => list15(group, site))}${empty3}</main>
 <aside data-pane data-js aria-label="Selected link"></aside>
 </div>
 </div>`
@@ -42859,75 +42980,75 @@ var iconSheet = (icons, names) => html8`<!-- Icons: Lucide, ISC License, https:/
 )}</svg>`;
 var drawIcon = (name) => html8`<svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
 var WORDS = {
-  ...list14("sparkles", "ai artificial llm prompt magic"),
-  ...list14("bot", "chatbot bot agent robot"),
-  ...list14("brain", "brain intelligence learning ml psychology"),
-  ...list14("palette", "color colour palette theme paint"),
-  ...list14("pen-tool", "design graphic drawing draw vector logo ui ux"),
-  ...list14("braces", "css json yaml xml"),
-  ...list14("code", "code coding html programming snippet developer development"),
-  ...list14("square-terminal", "terminal repl shell cli console command bash"),
-  ...list14("regex", "regex regexp regular"),
-  ...list14("database", "data database sql storage dataset"),
-  ...list14("chart-column", "chart graph visualization analytics statistic"),
-  ...list14("workflow", "diagram flowchart workflow automation uml"),
-  ...list14("image", "image picture svg wallpaper"),
-  ...list14("camera", "photo photography camera screenshot"),
-  ...list14("shapes", "icon shape emoji illustration"),
-  ...list14("type", "text typography font typeface string writing"),
-  ...list14(
+  ...list16("sparkles", "ai artificial llm prompt magic"),
+  ...list16("bot", "chatbot bot agent robot"),
+  ...list16("brain", "brain intelligence learning ml psychology"),
+  ...list16("palette", "color colour palette theme paint"),
+  ...list16("pen-tool", "design graphic drawing draw vector logo ui ux"),
+  ...list16("braces", "css json yaml xml"),
+  ...list16("code", "code coding html programming snippet developer development"),
+  ...list16("square-terminal", "terminal repl shell cli console command bash"),
+  ...list16("regex", "regex regexp regular"),
+  ...list16("database", "data database sql storage dataset"),
+  ...list16("chart-column", "chart graph visualization analytics statistic"),
+  ...list16("workflow", "diagram flowchart workflow automation uml"),
+  ...list16("image", "image picture svg wallpaper"),
+  ...list16("camera", "photo photography camera screenshot"),
+  ...list16("shapes", "icon shape emoji illustration"),
+  ...list16("type", "text typography font typeface string writing"),
+  ...list16(
     "file-text",
     "document pdf markdown note notepad editor documentation"
   ),
-  ...list14("refresh-cw", "converter conversion convert transform"),
-  ...list14("files", "file"),
-  ...list14("book-open", "guide book tutorial documentation reading wiki"),
-  ...list14("newspaper", "article blog news newsletter magazine"),
-  ...list14("graduation-cap", "course education study school training teaching"),
-  ...list14("list-checks", "productivity task todo checklist planning"),
-  ...list14("calendar", "calendar event conference schedule date"),
-  ...list14("timer", "time timer clock pomodoro"),
-  ...list14("search", "search seo"),
-  ...list14("globe", "web website browser internet domain"),
-  ...list14("network", "network networking api http dns"),
-  ...list14("server", "server hosting backend devops infrastructure"),
-  ...list14("cloud", "cloud serverless"),
-  ...list14("container", "docker container kubernetes"),
-  ...list14("video", "recording video screencast streaming"),
-  ...list14("film", "movie film animation cinema"),
-  ...list14("eighth-notes", "music audio sound song"),
-  ...list14("mic-signal", "podcast radio"),
-  ...list14("gamepad-2", "game gaming"),
-  ...list14("shield", "security privacy cryptography"),
-  ...list14("key-round", "password authentication auth login"),
-  ...list14("test-tube", "test testing"),
-  ...list14("bug", "bug debugging debug"),
-  ...list14("gauge", "performance speed benchmark monitoring"),
-  ...list14("person-wheelchair-mobility", "accessibility a11y"),
-  ...list14("smartphone", "mobile phone android ios app application"),
-  ...list14("puzzle", "plugin extension addon integration widget"),
-  ...list14("package", "package library framework module dependency"),
-  ...list14("layout-template", "template layout boilerplate component"),
-  ...list14("git-branch", "git version"),
-  ...list14("users", "community people team social forum"),
-  ...list14("message-circle", "communication chat messaging message discussion"),
-  ...list14("mail", "email mail"),
-  ...list14("wallet", "finance money budget payment"),
-  ...list14("briefcase", "business job career work"),
-  ...list14("shopping-cart", "shopping shop store ecommerce"),
-  ...list14("map", "map geography location"),
-  ...list14("plane", "travel trip"),
-  ...list14("utensils", "food recipe cooking restaurant"),
-  ...list14("heart-pulse", "health medicine fitness"),
-  ...list14("flask-conical", "science chemistry experiment research"),
-  ...list14("calculator", "math calculator mathematics"),
-  ...list14("languages", "language translation dictionary"),
-  ...list14("folder", "project example"),
-  ...list14("wrench", "tool utility toolbox helper"),
-  ...list14("library", "resource collection"),
-  ...list14("ellipsis", "other miscellaneous misc more uncategorized")
+  ...list16("refresh-cw", "converter conversion convert transform"),
+  ...list16("files", "file"),
+  ...list16("book-open", "guide book tutorial documentation reading wiki"),
+  ...list16("newspaper", "article blog news newsletter magazine"),
+  ...list16("graduation-cap", "course education study school training teaching"),
+  ...list16("list-checks", "productivity task todo checklist planning"),
+  ...list16("calendar", "calendar event conference schedule date"),
+  ...list16("timer", "time timer clock pomodoro"),
+  ...list16("search", "search seo"),
+  ...list16("globe", "web website browser internet domain"),
+  ...list16("network", "network networking api http dns"),
+  ...list16("server", "server hosting backend devops infrastructure"),
+  ...list16("cloud", "cloud serverless"),
+  ...list16("container", "docker container kubernetes"),
+  ...list16("video", "recording video screencast streaming"),
+  ...list16("film", "movie film animation cinema"),
+  ...list16("eighth-notes", "music audio sound song"),
+  ...list16("mic-signal", "podcast radio"),
+  ...list16("gamepad-2", "game gaming"),
+  ...list16("shield", "security privacy cryptography"),
+  ...list16("key-round", "password authentication auth login"),
+  ...list16("test-tube", "test testing"),
+  ...list16("bug", "bug debugging debug"),
+  ...list16("gauge", "performance speed benchmark monitoring"),
+  ...list16("person-wheelchair-mobility", "accessibility a11y"),
+  ...list16("smartphone", "mobile phone android ios app application"),
+  ...list16("puzzle", "plugin extension addon integration widget"),
+  ...list16("package", "package library framework module dependency"),
+  ...list16("layout-template", "template layout boilerplate component"),
+  ...list16("git-branch", "git version"),
+  ...list16("users", "community people team social forum"),
+  ...list16("message-circle", "communication chat messaging message discussion"),
+  ...list16("mail", "email mail"),
+  ...list16("wallet", "finance money budget payment"),
+  ...list16("briefcase", "business job career work"),
+  ...list16("shopping-cart", "shopping shop store ecommerce"),
+  ...list16("map", "map geography location"),
+  ...list16("plane", "travel trip"),
+  ...list16("utensils", "food recipe cooking restaurant"),
+  ...list16("heart-pulse", "health medicine fitness"),
+  ...list16("flask-conical", "science chemistry experiment research"),
+  ...list16("calculator", "math calculator mathematics"),
+  ...list16("languages", "language translation dictionary"),
+  ...list16("folder", "project example"),
+  ...list16("wrench", "tool utility toolbox helper"),
+  ...list16("library", "resource collection"),
+  ...list16("ellipsis", "other miscellaneous misc more uncategorized")
 };
-function list14(icon2, words) {
+function list16(icon2, words) {
   return Object.fromEntries(words.split(" ").map((word2) => [word2, icon2]));
 }
 var COMMON_ICONS = [...new Set(Object.values(WORDS))];
@@ -43077,7 +43198,7 @@ var trail2 = {
     {
       by: "subject",
       score: 90,
-      when: (list16) => isAboutLearning(list16) && list16.links <= 100,
+      when: (list18) => isAboutLearning(list18) && list18.links <= 100,
       reason: "It is about learning, and visitors can mark what they already did"
     }
   ],
@@ -43170,9 +43291,9 @@ var paint2 = (colors) => ["strip", "odd", "even"].map((name, index2) => {
   const color2 = colors[index2] ?? SLATE_OLIVE;
   return `--${name}:${color2};--${name}-ink:${textOn(color2) === "#ffffff" ? NAPLES_YELLOW : "#111111"}`;
 }).join(";");
-var row13 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
-var list15 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row13(item, site))}</ul>`}${group.children.map(
-  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list15(child, site)}</section>`
+var row14 = (item, site) => html8`<li ${itemAttributes(item, site)}><div>${link3(item, "cover")}<p class="text">${description(item)}</p></div>${markerList(item)}</li>`;
+var list17 = (group, site) => html8`${group.items.length > 0 && html8`<ul class="links">${group.items.map((item) => row14(item, site))}</ul>`}${group.children.map(
+  (child) => html8`<section id="${child.id}" data-group><h3>${child.title}</h3>${list17(child, site)}</section>`
 )}`;
 var wada = {
   name: "wada",
@@ -43202,7 +43323,7 @@ ${count(site)}
 </header>
 <main>
 ${site.groups.map(
-      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint2(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list15(group, site)}</div></section>`
+      (group, index2) => html8`<section class="strip" id="${group.id}" data-group data-sheet style="${paint2(palette[index2 % palette.length] ?? [])}">${isGrouped(site) && html8`<h2><a href="#${group.id}" data-open><span>${group.title}</span> <span class="number" data-group-count>${group.count}</span></a></h2>`}<div class="content">${list17(group, site)}</div></section>`
     )}
 ${empty3}
 </main>
@@ -43228,6 +43349,8 @@ var themes = [
   newspaper,
   elements,
   comic,
+  blueprint,
+  stamps,
   toolbox,
   swatch,
   profile,
@@ -43553,17 +43676,17 @@ async function findPreview(url, seen) {
     return void 0;
   }
 }
-function spread(list16, amount2) {
-  if (amount2 >= list16.length) return list16;
+function spread(list18, amount2) {
+  if (amount2 >= list18.length) return list18;
   const chosen = new Set(
     Array.from(
       { length: amount2 },
-      (_, index2) => Math.floor(index2 * list16.length / amount2)
+      (_, index2) => Math.floor(index2 * list18.length / amount2)
     )
   );
   return [
-    ...list16.filter((_, index2) => chosen.has(index2)),
-    ...list16.filter((_, index2) => !chosen.has(index2))
+    ...list18.filter((_, index2) => chosen.has(index2)),
+    ...list18.filter((_, index2) => !chosen.has(index2))
   ];
 }
 async function downloadPreviews(groups, amount2, pictures = noPictures()) {
@@ -43884,9 +44007,9 @@ async function readPublished(address) {
   return "";
 }
 async function readList(directory, file, repository, folder2 = "") {
-  const list16 = path2.join(directory, file);
-  const markdown = await readFile2(list16, "utf8").catch(() => {
-    throw new Error(`source: the list ${list16} could not be read`);
+  const list18 = path2.join(directory, file);
+  const markdown = await readFile2(list18, "utf8").catch(() => {
+    throw new Error(`source: the list ${list18} could not be read`);
   });
   const place = path2.posix.join(folder2, file);
   return {
