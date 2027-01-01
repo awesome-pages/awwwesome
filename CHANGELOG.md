@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.29.0
+
+Released on 2027-01-01.
+
+### Features
+
+- add the blueprint and stamps themes (#44) ([52c1f76](https://github.com/awesome-pages/awwwesome/commit/52c1f76bb9d6318f207428d2fbd472e670e0ad3a))
+
+### Other Changes
+
+- refactor: let each theme say which lists it is suggested for (#43) ([4686f72](https://github.com/awesome-pages/awwwesome/commit/4686f72195dc350560f938710824fcfb286d90ed))
+- Add a demo of the moodboard theme with real pictures (#42) ([e68787b](https://github.com/awesome-pages/awwwesome/commit/e68787b6764bbdefc3fa1852dcc7b9e63012592b))
+
+[Compare changes](https://github.com/awesome-pages/awwwesome/compare/v0.28.0...v0.29.0)
+
 ## v0.28.0
 
 Released on 2026-12-31.
