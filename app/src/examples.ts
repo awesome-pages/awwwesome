@@ -184,6 +184,18 @@ export const EXAMPLES: Example[] = [
 		demo: true,
 	},
 	{
+		repository: 'kitspace/awesome-electronics',
+		theme: 'blueprint',
+		title: 'Awesome Electronics',
+		description: 'Resources for electronic engineers and hobbyists',
+	},
+	{
+		repository: 'jonathandion/awesome-emails',
+		theme: 'stamps',
+		title: 'Awesome Emails',
+		description: 'Resources to build better emails',
+	},
+	{
 		repository: 'awesome-pages/awwwesome/tree/main/examples/profile',
 		theme: 'profile',
 		title: 'Awesome Pages',
